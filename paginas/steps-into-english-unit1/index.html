@@ -1,0 +1,199 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Steps into English · Unit 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Layout: aula proyectable — barra de unidades arriba, una diapositiva por ejercicio, fichas que se voltean al tocar */
+:root{
+  --bg:#f3f6fb; --paper:#ffffff; --ink:#1c2433; --muted:#5d6b80; --line:#dbe3ee;
+  --hidden:#e9eef6; --ok:#1f9d55; --no:#d64545; --warn:#b7791f; --warnbg:#fdf3e1;
+  --u1:#1f7fd1; --u2:#3f9a4a; --u3:#7a4fb0; --u4:#e2701c; --u5:#1597b8;
+  --f-display:"Baloo 2","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --accent:var(--u1);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121722; --paper:#1b2230; --ink:#eaf0f8; --muted:#9fb0c6; --line:#2c3647;
+  --hidden:#253043; --ok:#4cc97f; --no:#ff7b7b; --warn:#f0b75a; --warnbg:#3a2f1c;
+  --u1:#5aa8ec; --u2:#6cc176; --u3:#ad8ae0; --u4:#f39a52; --u5:#4cc3e0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121722; --paper:#1b2230; --ink:#eaf0f8; --muted:#9fb0c6; --line:#2c3647;
+  --hidden:#253043; --ok:#4cc97f; --no:#ff7b7b; --warn:#f0b75a; --warnbg:#3a2f1c;
+  --u1:#5aa8ec; --u2:#6cc176; --u3:#ad8ae0; --u4:#f39a52; --u5:#4cc3e0; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.45;padding-inline:16px}
+.wrap{max-width:1100px;margin:0 auto;padding-block:14px 28px;display:flex;flex-direction:column;gap:14px;min-height:100%}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;justify-content:space-between}
+h1{font-family:var(--f-display);font-weight:800;font-size:1.6rem;margin:0;line-height:1.1}
+h1 small{display:block;font-family:var(--f-body);font-weight:400;font-size:.85rem;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{font-family:var(--f-display);font-weight:700;font-size:1rem;border:2px solid var(--uc);color:var(--uc);background:transparent;border-radius:999px;padding:4px 14px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--uc);color:var(--paper)}
+.tab:focus-visible,.btn:focus-visible,.tile:focus-visible,.dot:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.stage{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;flex:1}
+.banner{background:var(--accent);color:#fff;padding:14px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;position:relative;
+  background-image:radial-gradient(circle at 92% 30%,rgba(255,255,255,.18) 0 18px,transparent 19px 28px,rgba(255,255,255,.12) 29px 34px,transparent 35px),
+  radial-gradient(circle at 78% 110%,rgba(255,255,255,.12) 0 26px,transparent 27px)}
+.unitnum{font-family:var(--f-display);font-weight:800;font-size:1.9rem;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--accent);display:grid;place-items:center;flex:none}
+.banner h2{font-family:var(--f-display);font-weight:800;font-size:1.9rem;margin:0;line-height:1}
+.banner .src{margin-left:auto;font-weight:700;background:rgba(0,0,0,.18);border-radius:8px;padding:4px 10px;font-size:.9rem}
+.slide{padding:22px;display:flex;flex-direction:column;gap:16px;flex:1}
+.ex{display:flex;align-items:flex-start;gap:12px}
+.exn{font-family:var(--f-display);font-weight:800;font-size:1.8rem;color:var(--accent);line-height:1;min-width:1.2em}
+.ex h3{font-family:var(--f-display);font-weight:700;font-size:1.45rem;margin:0;line-height:1.15;text-wrap:balance}
+.ex p{margin:4px 0 0;color:var(--muted);max-width:65ch}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:.78rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+.tag.audio{color:var(--warn);border-color:var(--warn);background:var(--warnbg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.grid.wide{grid-template-columns:1fr}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;border:2px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:4px;min-width:0;background:var(--paper);transition:border-color .2s,transform .15s}
+.tile:hover{border-color:var(--accent);transform:translateY(-1px)}
+.q{font-size:.95rem;color:var(--muted)}
+.a{font-family:var(--f-display);font-weight:700;font-size:1.3rem;line-height:1.2;border-radius:8px;padding:2px 8px;margin-left:-8px;
+   background:var(--hidden);color:transparent;user-select:none;transition:background .25s,color .25s;overflow-wrap:anywhere}
+.a::before{content:"?  toca para ver";color:var(--muted);font-family:var(--f-body);font-size:.85rem;font-weight:400}
+.tile.on{border-color:var(--accent)}
+.tile.on .a{background:transparent;color:var(--ink);user-select:text}
+.tile.on .a::before{content:none}
+.a .y{color:var(--ok)} .a .n{color:var(--no)}
+.prob{font-size:.75rem;font-weight:700;color:var(--warn);text-transform:uppercase;letter-spacing:.04em}
+.note{border-left:4px solid var(--warn);background:var(--warnbg);padding:8px 12px;border-radius:0 10px 10px 0;max-width:80ch}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 22px;border-top:1px solid var(--line)}
+.btn{font-family:var(--f-display);font-weight:700;font-size:1rem;border:2px solid var(--accent);color:var(--accent);background:transparent;border-radius:10px;padding:5px 14px;cursor:pointer}
+.btn.fill{background:var(--accent);color:#fff}
+.btn:disabled{opacity:.35;cursor:default}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-inline:auto}
+.dot{all:unset;cursor:pointer;width:26px;height:26px;border-radius:7px;font-size:.72rem;font-weight:700;display:grid;place-items:center;border:1.5px solid var(--line);color:var(--muted);font-variant-numeric:tabular-nums}
+.dot.pb{border-style:solid}.dot.ab{border-style:dashed}
+.dot.cur{background:var(--accent);border-color:var(--accent);color:#fff}
+.legend{font-size:.8rem;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.legend b{font-weight:700}
+.stage.big .a{font-size:1.7rem}.stage.big .ex h3{font-size:1.9rem}.stage.big .q{font-size:1.1rem}
+@media (max-width:560px){.banner h2{font-size:1.4rem}.banner .src{margin-left:0}.slide{padding:16px}.controls{padding:12px 16px}.dots{order:-1;width:100%;margin:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Unit 1 · Soluciones<small>Steps into English · Pupil's Book (pp. 10–11) y Activity Book (pp. 6–7)</small></h1>
+    <div class="tabs" role="tablist" id="tabs"></div>
+  </header>
+  <main class="stage" id="stage">
+    <div class="banner"><div class="unitnum">1</div><h2 id="utitle"></h2><span class="src" id="src"></span></div>
+    <section class="slide" id="slide" aria-live="polite"></section>
+    <div class="controls">
+      <button class="btn" id="prev" type="button">← Anterior</button>
+      <button class="btn fill" id="all" type="button">Revelar todo</button>
+      <button class="btn" id="hide" type="button">Ocultar</button>
+      <div class="dots" id="dots"></div>
+      <button class="btn" id="big" type="button">Letra grande</button>
+      <button class="btn" id="fs" type="button">Pantalla completa</button>
+      <button class="btn" id="next" type="button">Siguiente →</button>
+    </div>
+  </main>
+  <div class="legend"><span><b>PB</b> Pupil's Book</span><span><b>AB</b> Activity Book</span><span>Teclado: ← → cambiar · Espacio revelar siguiente · A revelar todo · H ocultar</span></div>
+</div>
+
+<script>
+const Y='<span class="y">✔</span>', N='<span class="n">✘</span>';
+const UNITS=[
+{t:"Good morning!",c:"--u1",ex:[
+ {b:"PB",p:10,n:1,h:"Look, listen and chant. Then play.",d:"Actividad oral. Vocabulario que debe salir en el chant y en los juegos.",k:"oral",it:[["Ropa","boots, glasses, shorts, socks, trainers, T-shirt"],["Tiempo","cloudy, cold, hot, rainy, sunny, windy"]]},
+ {b:"PB",p:10,n:2,h:"Look, trace and colour.",d:"Repasar las prendas de la escena y colorearlas como en el banner.",it:[["T-shirt","orange"],["shorts","grey"],["glasses","red"],["socks","light yellow"],["trainers","blue"],["boots","yellow"]]},
+ {b:"PB",p:10,n:3,h:"Listen and number. Then sing.",d:"Canción 'Get your clothes!'. Numerar las prendas de la escena en el orden en que suenan.",k:"audio",note:"El orden exacto depende del audio. Orden probable, siguiendo el banner: comprobar con el CD o la Teacher's Book.",it:[["1","T-shirt","p"],["2","shorts","p"],["3","glasses","p"],["4","socks","p"],["5","trainers","p"],["6","boots","p"]]},
+ {b:"PB",p:10,n:4,h:"Listen and circle. Then sing.",d:"Canción 'Good morning!'. Rodear en el banner los iconos del tiempo que se nombran.",k:"audio",note:"Respuesta según el audio. Iconos posibles del banner: sunny, cloudy, rainy, windy, hot, cold.",it:[["Iconos","sunny · cloudy · rainy · windy · hot · cold","p"]]},
+ {b:"PB",p:11,n:1,h:"Read, look and tick (✔).",d:"Marcar las palabras del banner que aparecen en la escena de Jack.",it:[["T-shirt",Y],["shorts",Y],["socks",Y],["trainers",Y],["glasses",N+" no aparecen"],["boots",Y]]},
+ {b:"PB",p:11,n:2,h:"Look again, listen and circle.",d:"Rodear las prendas que menciona Jack.",k:"audio",note:"Depende del audio. Solo puede mencionar prendas que están en la escena: T-shirt, shorts, socks, trainers, boots.",it:[["Candidatas","T-shirt · shorts · socks · trainers · boots","p"]]},
+ {b:"PB",p:11,n:3,h:"Read and colour. Then look and colour.",d:"Colorear las manchas y después el dibujo por números. Preguntas orales de la guía.",it:[["1","red · T-shirt"],["2","grey · clouds"],["3","blue · trainers"],["4","green"],["5","purple"],["Who's this?","It's Lisa."],["What's the weather like?","It's cloudy."],["What colour are Lisa's trainers?","They're blue."]]},
+ {b:"PB",p:11,n:4,h:"Go to page 67. Make and sing. Then play.",d:"Recortables de la p. 67. Sin respuesta cerrada: se cantan 'Get your clothes!' o 'Good morning!' usando las tarjetas.",k:"oral",it:[["Tarjetas","prendas y tiempo de la unidad"]]},
+ {b:"AB",p:6,n:1,h:"Read, match and colour.",d:"Unir palabra y dibujo y colorear con el color del punto.",it:[["1 boots","e · red"],["2 socks","d · orange"],["3 T-shirt","a · yellow"],["4 shorts","b · green"],["5 trainers","c · dark blue"],["6 glasses","f · pink"]]},
+ {b:"AB",p:6,n:2,h:"Look, read and match.",d:"What's the weather like?",it:[["1 ☀️🌡️","d · sunny and hot"],["2 ☁️🥶","c · cloudy and cold"],["3 💨🌧️","a · windy and rainy"],["4 🌡️☁️","b · hot and cloudy"]]},
+ {b:"AB",p:7,n:1,h:"Read, look and write.",d:"Banco: boots, glasses, shorts, trainers, T-shirt.",it:[["1 It's a…","T-shirt."],["2 They're…","shorts."],["3 They're…","glasses."],["4 They're…","boots."],["5 They're…","trainers."]]},
+ {b:"AB",p:7,n:2,h:"Read, look and colour.",d:"Buscar las prendas de las que habla Lisa y colorearlas.",it:[["T-shirt","red"],["trainers","orange"],["glasses","pink"],["socks","blue"]]}
+]},
+{t:"Time for sport",c:"--u2",ex:[
+ {b:"PB",p:10,n:1,h:"Listen and point. Then listen again and repeat.",k:"oral",d:"Vocabulario de la escena.",it:[["1","swim"],["2","play basketball"],["3","rollerblade"],["4","ride a bike"],["5","play football"],["6","play hockey"]]},
+ {b:"PB",p:10,n:2,h:"Listen and read. Then sing and act out.",k:"oral",d:"Canción con I can / I can't. Sin respuesta cerrada.",it:[["Estructura","I can… / I can't…"]]},
+ {b:"PB",p:11,n:1,h:"Play a memory game.",k:"oral",d:"Un alumno dice la acción y otro el número.",it:[["1","play football"],["2","swim"],["3","play hockey"],["4","rollerblade"],["5","play basketball"],["6","ride a bike"]]},
+ {b:"PB",p:11,n:2,h:"Listen to Hassan. Then say yes or no.",k:"audio",d:"¿Puede Hassan hacer cada deporte?",note:"Respuestas yes/no según el audio. Objetos: 1 football, 2 swimming pool, 3 hockey stick, 4 rollerblades, 5 basketball, 6 bike.",it:[["1–6","yes / no según el CD","p"]]},
+ {b:"PB",p:11,n:3,h:"Look at Activity 2 and say.",k:"oral",d:"Hablar como Hassan a partir de sus respuestas.",it:[["Modelo","I can play football. I can't swim."]]},
+ {b:"AB",p:6,n:1,h:"Read and match.",it:[["1 play hockey","e"],["2 ride a bike","d"],["3 swim","a"],["4 play basketball","f"],["5 rollerblade","c"],["6 play football","b"]]},
+ {b:"AB",p:6,n:2,h:"Listen and write.",d:"Completar la canción.",it:[["(1)","ride a bike"],["(2)","swim"],["(3)","rollerblade"],["(4)","play hockey"],["(5)","play basketball"],["(6)","play football"]]},
+ {b:"AB",p:7,n:1,h:"Write can or can't.",it:[["1 I ___ play football.","can"],["1 I ___ swim.","can't"],["2 I ___ ride a bike.","can't"],["2 I ___ play hockey.","can"],["3 I ___ rollerblade.","can't"],["3 I ___ play basketball.","can"]]},
+ {b:"AB",p:7,n:2,h:"Write the sentences. Then write the number.",it:[["a","I can rollerblade. → 1"],["b","I can swim. → 2"],["c","I can play football. → 4"],["d","I can't play basketball. → 5"],["e","I can't play hockey. → 3"],["f","I can ride a bike. → 6"]]},
+ {b:"AB",p:7,n:3,h:"Write about you.",k:"libre",d:"Respuesta personal.",it:[["1 I can…","play football. (ejemplo)"],["2 I can't…","rollerblade. (ejemplo)"]]}
+]},
+{t:"At school",c:"--u3",ex:[
+ {b:"PB",p:10,n:1,h:"Listen and point. Then listen again and repeat.",k:"oral",it:[["1","maths"],["2","art"],["3","music"],["4","science"],["5","English"],["6","geography"],["7","history"],["8","PE"]]},
+ {b:"PB",p:10,n:2,h:"Listen and say. Then sing.",d:"Huecos de la canción.",it:[["(1)","maths"],["(2)","geography"],["(3)","music"],["(4)","history"],["(5)","English"],["(6)","PE"]]},
+ {b:"PB",p:11,n:1,h:"Look at Activity 1 on page 10. Then play a memory game.",k:"oral",d:"On Monday → Maths!",it:[["Monday","maths"],["Tuesday","art, geography"],["Wednesday","music"],["Thursday","science, history"],["Friday","English, PE"]]},
+ {b:"PB",p:11,n:2,h:"Listen to Natalie. Then copy the timetable and complete.",k:"audio",d:"Dados: Mon maths · Tue art · Fri English · Thu history.",note:"Depende del audio. Propuesta coherente con la canción y con la Act. 3 (science on Wednesday and Thursday). Verificar con el CD.",it:[["Monday","maths · ?","p"],["Tuesday","art · geography","p"],["Wednesday","music · science","p"],["Thursday","science · history","p"],["Friday","English · PE","p"]]},
+ {b:"PB",p:11,n:3,h:"Look at Activity 2. Then take turns and act out.",k:"oral",it:[["Modelo","I've got science on Wednesday and Thursday."],["Negativa","I haven't got maths on Tuesday."]]},
+ {b:"AB",p:6,n:1,h:"Match.",it:[["1 ✏️ Hello","English"],["2 🌍 globe","geography"],["3 🔍 plant","science"],["4 🎷 saxophone","music"],["5 2+3 board","maths"],["6 🏀 ball & trainer","PE"],["7 🎨 palette","art"],["8 📚 books","history"]]},
+ {b:"AB",p:6,n:2,h:"Listen and write.",it:[["(1)","maths"],["(2)","geography"],["(3)","music"],["(4)","history"],["(5)","English"]]},
+ {b:"AB",p:7,n:1,h:"Write the sentences. Then look and tick (✔) or cross (✘).",d:"Comprobar con el horario de la página.",it:[["1","I've got English on Monday. "+Y],["2","I've got music on Tuesday morning. "+N+" (afternoon)"],["3","I haven't got history on Wednesday. "+N],["4","I've got art and history on Thursday. "+N+" (no history)"],["5","I haven't got PE on Friday afternoon. "+Y]]},
+ {b:"AB",p:7,n:2,h:"Look again at the timetable in Activity 1. Then complete.",it:[["1","I've got English on Monday."],["2","I've got history on Tuesday and Wednesday."],["3","I've got art on Monday, but I haven't got art on Tuesday."],["4","I've got science on Thursday and Friday."],["5","I've got PE on Tuesday, but I haven't got PE on Friday."]]}
+]},
+{t:"Free time",c:"--u4",ex:[
+ {b:"PB",p:10,n:1,h:"Listen, find and point. Then listen and say.",k:"oral",it:[["1","I play the guitar."],["2","I play video games."],["3","I ride my bike."],["4","I walk the dog."],["5","I play table tennis."],["6","I listen to music."],["7","I watch TV."],["8","I dance to music."]]},
+ {b:"PB",p:10,n:2,h:"Listen and repeat the words in orange in Activity 1.",k:"oral",it:[["Palabras","play the guitar · play video games · ride my bike · walk the dog · play table tennis · listen to music · watch TV · dance to music"]]},
+ {b:"PB",p:10,n:3,h:"Play. In turns, draw and your partner guesses.",k:"oral",it:[["Modelo","Play the guitar. – Yes!"]]},
+ {b:"PB",p:11,n:2,h:"Read again and say Tim or Kate.",it:[["1 ⚽ football","Tim"],["2 🎧 music","Kate"],["3 🎸 guitar","Kate"],["4 🏓 table tennis","Tim"],["5 📺 TV","Kate"]]},
+ {b:"PB",p:11,n:4,h:"Talk about your free time. Tell your partner.",k:"oral",it:[["Modelo","I play football in my free time. I don't play video games at the weekend."]]},
+ {b:"AB",p:6,n:1,h:"Look at the photos. Then write the words.",it:[["1","play the guitar"],["2","walk the dog"],["3","dance to music"],["4","play table tennis"],["5","watch TV"],["6","play video games"],["7","ride my bike"],["8","listen to music"]]},
+ {b:"AB",p:6,n:2,h:"Look and complete Phil's text.",d:"🏓 ✘ · 🎧 ✔ · ⚽ ✘ · 🐕 ✔",it:[["(1)","don't play"],["(2)","listen"],["(3)","walk"],["(4)","don't play"]]},
+ {b:"AB",p:7,n:1,h:"Complete the sentences.",it:[["1 ✔","I play football in my free time."],["2 ✘","I don't play table tennis at the weekend."],["3 ✘","I don't watch TV at the weekend."],["4 ✔","I play the guitar in my free time."],["5 ✔","I walk the dog at the weekend."],["6 ✔","I ride my bike at the weekend."],["7 ✘","I don't play football on Sunday. I play table tennis."],["8 ✔","I listen to music in my free time."]]},
+ {b:"AB",p:7,n:2,h:"Listen. Write yes or no.",k:"audio",d:"Objetos: kite, table tennis, computer, bike, TV, music.",note:"Solo la primera casilla viene resuelta (niña · kite → no). El resto depende del audio.",it:[["Niña · kite","no"],["Resto","según el CD","p"]]},
+ {b:"AB",p:7,n:3,h:"Write sentences about what you do and don't do in your free time.",k:"libre",it:[["Modelo","I ride my bike at the weekend. I don't play video games."]]}
+]},
+{t:"On screen",c:"--u5",ex:[
+ {b:"PB",p:10,n:1,h:"Listen and choose the correct numbers.",k:"audio",note:"Cada tarjeta tiene dos números. La opción correcta depende del audio.",it:[["animated films","25 / 50","p"],["science fiction films","14 / 40","p"],["horror films","63 / 73","p"],["sports programmes","55 / 550","p"],["action films","46 / 64","p"],["comedies","12 / 20","p"],["TV series","46 / 460","p"],["the news","18 / 80","p"]]},
+ {b:"PB",p:10,n:3,h:"Play. Say a name. Your partner says the kind of film.",k:"oral",it:[["Star Wars","A science fiction film."],["Despicable Me","An animated film."]]},
+ {b:"PB",p:11,n:2,h:"Read again and say.",it:[["1 Name of the film trailer","Black House"],["2 Kind of films Tim likes","horror films"],["3 Kind of films Clare likes","animated films"],["4 Clare's opinion about animated films","They're fun!"]]},
+ {b:"PB",p:11,n:4,h:"Say sentences about you using the adverbs of frequency.",k:"oral",it:[["Modelo","I always watch TV series. I never watch science fiction films."]]},
+ {b:"AB",p:6,n:1,h:"Look and write the kinds of films or TV programmes.",d:"Crucigrama.",it:[["1","sports programmes"],["2","horror films"],["3","animated films"],["4","action films"],["5","comedies"],["6","science fiction films"],["7","TV series"],["8","the news"]]},
+ {b:"AB",p:6,n:2,h:"Complete the sentences with the words from Activity 1.",it:[["a","sports programmes"],["b","comedies"],["c","animated films"],["d","science fiction films"],["e","action films"]]},
+ {b:"AB",p:6,n:3,h:"Answer about you.",k:"libre",it:[["Modelo","My favourite film is… because it's funny."]]},
+ {b:"AB",p:7,n:1,h:"Complete the graph with the adverbs of frequency.",it:[["Animated films (100%)","always"],["Horror films (≈70%)","usually"],["Science fiction films (≈35%)","sometimes"],["The news (0%)","never"]]},
+ {b:"AB",p:7,n:2,h:"Look at the graph and complete the sentences.",it:[["1","Young people always watch animated films."],["2","Young people usually watch horror films."],["3","Young people sometimes watch science fiction films but they never watch the news."]]},
+ {b:"AB",p:7,n:3,h:"Write the sentences.",it:[["1","I sometimes watch comedies on Friday."],["2","I never watch the news in the morning."],["3","I usually watch sports programmes at the weekend."],["4","I always watch TV series at night."],["5","I sometimes watch action films in the evening."]]}
+]}
+];
+const $=s=>document.querySelector(s);
+let u=0,e=0;
+try{const s=JSON.parse(localStorage.getItem("u1sol")||"{}");if(UNITS[s.u]){u=s.u;e=Math.min(s.e||0,UNITS[s.u].ex.length-1)}}catch(_){}
+const save=()=>{try{localStorage.setItem("u1sol",JSON.stringify({u,e}))}catch(_){}};
+const tabs=$("#tabs");
+UNITS.forEach((x,i)=>{const b=document.createElement("button");b.className="tab";b.type="button";b.role="tab";b.id="tab"+i;b.textContent=x.t;b.style.setProperty("--uc",`var(${x.c})`);b.onclick=()=>{u=i;e=0;render()};tabs.appendChild(b)});
+function render(){
+  const U=UNITS[u],X=U.ex[e];
+  document.documentElement.style.setProperty("--accent",`var(${U.c})`);
+  [...tabs.children].forEach((b,i)=>b.setAttribute("aria-selected",i===u));
+  $("#utitle").textContent=U.t;
+  $("#src").textContent=(X.b==="PB"?"Pupil's Book":"Activity Book")+" · p. "+X.p;
+  const tag=X.k==="audio"?'<span class="tag audio">Depende del audio</span>':X.k==="oral"?'<span class="tag">Oral</span>':X.k==="libre"?'<span class="tag">Respuesta libre</span>':'';
+  const wide=X.it.some(i=>i[1].length>44);
+  $("#slide").innerHTML=`<div class="ex"><div class="exn">${X.n}</div><div><h3>${X.h}</h3>${X.d?`<p>${X.d}</p>`:""}<div class="tags"><span class="tag">${X.b} ${X.p}</span>${tag}</div></div></div>
+  ${X.note?`<div class="note">${X.note}</div>`:""}
+  <div class="grid${wide?" wide":""}">${X.it.map((i,k)=>`<button class="tile" type="button" id="t${k}" aria-pressed="false"><span class="q">${i[0]}</span><span class="a">${i[1]}</span>${i[2]?'<span class="prob">Probable · verificar</span>':""}</button>`).join("")}</div>`;
+  document.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{t.classList.toggle("on");t.setAttribute("aria-pressed",t.classList.contains("on"))});
+  const d=$("#dots");d.innerHTML="";
+  U.ex.forEach((x,i)=>{const b=document.createElement("button");b.className="dot "+x.b.toLowerCase()+(i===e?" cur":"");b.type="button";b.title=`${x.b} p.${x.p} · ${x.n}`;b.textContent=x.n;b.onclick=()=>{e=i;render()};d.appendChild(b)});
+  $("#prev").disabled=u===0&&e===0;$("#next").disabled=u===UNITS.length-1&&e===U.ex.length-1;
+  save();
+}
+function go(s){const n=UNITS[u].ex.length;e+=s;if(e<0){if(u>0){u--;e=UNITS[u].ex.length-1}else e=0}else if(e>=n){if(u<UNITS.length-1){u++;e=0}else e=n-1}render()}
+const setAll=v=>document.querySelectorAll(".tile").forEach(t=>{t.classList.toggle("on",v);t.setAttribute("aria-pressed",v)});
+$("#prev").onclick=()=>go(-1);$("#next").onclick=()=>go(1);
+$("#all").onclick=()=>setAll(true);$("#hide").onclick=()=>setAll(false);
+$("#big").onclick=()=>$("#stage").classList.toggle("big");
+$("#fs").onclick=()=>{const el=document.documentElement;try{(document.fullscreenElement?document.exitFullscreen():el.requestFullscreen()).catch(()=>{})}catch(_){}};
+document.addEventListener("keydown",k=>{if(k.target.closest&&k.target.closest("input,textarea"))return;
+  if(k.key==="ArrowRight")go(1);else if(k.key==="ArrowLeft")go(-1);
+  else if(k.key===" "){k.preventDefault();const t=document.querySelector(".tile:not(.on)");if(t)t.click();}
+  else if(k.key==="a"||k.key==="A")setAll(true);else if(k.key==="h"||k.key==="H")setAll(false);});
+render();
+</script>
+
+</body></html>

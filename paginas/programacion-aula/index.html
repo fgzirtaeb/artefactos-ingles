@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Programación de Aula — Inglés — C.R.A. Jimena Muñiz</title>
+<style>
+:root{
+  --ink:#1f2937; --sub:#6b7280; --line:#d1d5db; --bg:#ffffff; --panel:#f8fafc;
+  --accent:#2563eb; --accent-soft:#eff6ff; --fixed-bg:#f1f5f9; --ok:#059669;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e5e7eb; --sub:#9ca3af; --line:#374151; --bg:#111827; --panel:#1f2937;
+    --accent:#60a5fa; --accent-soft:#1e293b; --fixed-bg:#1a2333; --ok:#34d399;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e5e7eb; --sub:#9ca3af; --line:#374151; --bg:#111827; --panel:#1f2937;
+  --accent:#60a5fa; --accent-soft:#1e293b; --fixed-bg:#1a2333; --ok:#34d399;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; font-family:var(--font); background:var(--bg); color:var(--ink);
+  line-height:1.5;
+}
+header{
+  padding:20px 20px 0 20px; max-width:980px; margin:0 auto;
+}
+h1{font-size:1.35rem; margin:0 0 2px 0;}
+.subtitle{color:var(--sub); font-size:0.92rem; margin-bottom:14px;}
+.savebar{
+  display:flex; align-items:center; gap:10px; font-size:0.85rem; color:var(--sub);
+  padding:8px 0; border-top:1px solid var(--line); margin-top:10px;
+}
+.savebar button{
+  background:var(--accent); color:white; border:none; border-radius:6px;
+  padding:6px 14px; font-size:0.85rem; cursor:pointer;
+}
+.savebar button:hover{opacity:0.9;}
+#saveStatus{color:var(--ok);}
+nav{
+  max-width:980px; margin:0 auto; display:flex; gap:6px; flex-wrap:wrap;
+  padding:10px 20px; border-bottom:1px solid var(--line);
+}
+nav button{
+  background:none; border:1px solid var(--line); color:var(--ink);
+  border-radius:999px; padding:6px 14px; font-size:0.85rem; cursor:pointer;
+}
+nav button.active{background:var(--accent); border-color:var(--accent); color:white;}
+main{max-width:980px; margin:0 auto; padding:20px;}
+section.tab{display:none;}
+section.tab.active{display:block;}
+h2{font-size:1.1rem; border-bottom:2px solid var(--accent); padding-bottom:6px; margin-top:28px;}
+h2:first-child{margin-top:0;}
+h3{font-size:0.98rem; color:var(--accent); margin-top:20px; margin-bottom:8px;}
+h4{font-size:0.88rem; margin-bottom:4px; margin-top:14px; color:var(--ink);}
+.fixed{
+  background:var(--fixed-bg); border:1px solid var(--line); border-radius:8px;
+  padding:10px 12px; font-size:0.87rem; color:var(--ink); margin-bottom:10px;
+}
+.fixed .tag{
+  font-size:0.7rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--sub);
+  display:block; margin-bottom:4px;
+}
+table{width:100%; border-collapse:collapse; margin-bottom:14px; font-size:0.87rem;}
+th,td{border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top;}
+th{background:var(--panel); font-size:0.8rem;}
+td input[type=text]{
+  width:100%; border:1px solid transparent; background:transparent; color:var(--ink);
+  font-size:0.87rem; padding:3px 4px; border-radius:4px; font-family:inherit;
+}
+td input[type=text]:hover{border-color:var(--line);}
+td input[type=text]:focus{border-color:var(--accent); background:var(--accent-soft); outline:none;}
+textarea{
+  width:100%; min-height:70px; border:1px solid var(--line); border-radius:6px;
+  background:var(--bg); color:var(--ink); font-family:inherit; font-size:0.87rem;
+  padding:8px; resize:vertical;
+}
+textarea:focus{border-color:var(--accent); background:var(--accent-soft); outline:none;}
+.field-label{font-size:0.78rem; color:var(--sub); margin:8px 0 3px 0; display:block;}
+.trim-block{border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:18px; background:var(--panel);}
+.badge{
+  display:inline-block; font-size:0.7rem; padding:2px 8px; border-radius:999px;
+  background:var(--accent-soft); color:var(--accent); margin-left:6px;
+}
+footer{max-width:980px; margin:20px auto 40px; padding:0 20px; color:var(--sub); font-size:0.78rem;}
+</style>
+</head>
+<body>
+<header>
+  <h1>Programación de Aula — Lengua Extranjera: Inglés</h1>
+  <div class="subtitle">C.R.A. Jimena Muñiz · Curso 2026/2027 · Desdoble 1 (2.º-3.º-4.º) y Desdoble 2 (5.º-6.º)</div>
+</header>
+
+<nav id="tabNav"></nav>
+<main id="mainContent"></main>
+
+<footer>
+  Documento vivo conforme al artículo 18 del Decreto 38/2022. Los recuadros grises son contenido ya fijado en la programación didáctica; los campos en blanco son los que se van completando durante el curso.
+</footer>
+
+<div class="savebar" style="max-width:980px;margin:0 auto;padding:0 20px 20px 20px;">
+  <button id="saveBtn">Guardar cambios</button>
+  <button id="wordBtn" style="background:#0f766e;">Descargar en Word</button>
+  <span id="saveStatus"></span>
+</div>
+
+<script type="application/json" id="state-data">{"grupo":{"d1":[{"curso":"2.º Primaria","alumnos":"1","obs":""},{"curso":"3.º Primaria","alumnos":"","obs":""},{"curso":"4.º Primaria","alumnos":"","obs":""}],"d2":[{"curso":"5.º Primaria","alumnos":"","obs":""},{"curso":"6.º Primaria","alumnos":"","obs":""}]},"evalInicial":{"d1":[{"curso":"2.º","nivel":"","medidas":""},{"curso":"3.º","nivel":"","medidas":""},{"curso":"4.º","nivel":"","medidas":""}],"d2":[{"curso":"5.º","nivel":"","medidas":""},{"curso":"6.º","nivel":"","medidas":""}]},"trimestres":{"t1":{"d1":{"situacion":"Situación de aprendizaje de apertura de curso: \"Hello, C.R.A. Jimena Muñiz!\" — feria de presentación tipo gallery walk. Temporalización: septiembre, 1 sesión. Contenido por curso: 2.º (nombre, color favorito, un juguete o animal que le gusta); 3.º (+ edad, un deporte o comida que le gusta); 4.º (+ tiempo que hace hoy y una asignatura favorita).","medidas":"Alumnado de incorporación tardía o de origen búlgaro/rumano: acogida lingüística inicial, apoyos visuales. Alumnado ACNEAE: medidas conforme al informe/dictamen, en coordinación con el EOEP de Villafranca del Bierzo.","puesta":""},"d2":{"situacion":"Situación de aprendizaje de apertura de curso: \"Hello, C.R.A. Jimena Muñiz!\" — feria de presentación tipo gallery walk. Temporalización: septiembre, 1 sesión. Contenido por curso: 5.º (+ estación del año favorita, algo que sabe o no sabe hacer); 6.º (+ dato biográfico a modo de \"famous person\").","medidas":"Alumnado de incorporación tardía o de origen búlgaro/rumano: acogida lingüística inicial, apoyos visuales. Alumnado ACNEAE: medidas conforme al informe/dictamen, en coordinación con el EOEP de Villafranca del Bierzo.","puesta":""}},"t2":{"d1":{"situacion":"","medidas":"","puesta":""},"d2":{"situacion":"","medidas":"","puesta":""}},"t3":{"d1":{"situacion":"Situación de aprendizaje de cierre de curso: \"English Market Day\" — mercadillo del centro. Temporalización: junio, 1 sesión. Puesto por curso: 2.º (juguetes/comida); 3.º (ropa); 4.º (material escolar).","medidas":"","puesta":""},"d2":{"situacion":"Situación de aprendizaje de cierre de curso: \"English Market Day\" — mercadillo del centro. Temporalización: junio, 1 sesión. Puesto por curso: 5.º (agencia de viajes); 6.º (organización general + souvenirs del mundo).","medidas":"","puesta":""}}},"evaluacion":{"d1":[{"trim":"1er trimestre","pct":"","obs":""},{"trim":"2º trimestre","pct":"","obs":""},{"trim":"3er trimestre","pct":"","obs":""}],"d2":[{"trim":"1er trimestre","pct":"","obs":""},{"trim":"2º trimestre","pct":"","obs":""},{"trim":"3er trimestre","pct":"","obs":""}]},"revision":[{"trim":"1er trimestre","cumplimiento":"","ajustes":"","mejoras":""},{"trim":"2º trimestre","cumplimiento":"","ajustes":"","mejoras":""},{"trim":"3er trimestre","cumplimiento":"","ajustes":"","mejoras":""}]}</script>
+
+<script>
+const FIXED = {
+  aperturaD1: [
+    ['Momento','2.º','3.º','4.º'],
+    ['Saludo (0-1 min)','Good morning! – Good morning, teacher!','+ How are you?',"+ adjetivo: I'm happy/tired"],
+    ['Calendario (1-2 min)',"It's Monday",'the 5th','mes completo: 5th of October'],
+    ['Panel del tiempo (2-3 min)',"It's sunny","It's cloudy today","It's sunny and cold"],
+    ['Palabra del día (3-4 min)','Flashcard de su unidad','Flashcard de su unidad','Flashcard de su unidad'],
+    ['Transición (4-5 min)',"Ready? Let's start!",'',''],
+  ],
+  cierreD1: [
+    ['Momento','2.º','3.º','4.º'],
+    ['Ronda oral (1,5-3 min)','Una palabra suelta','Frase corta: I learnt "elephant"','Frase completa con contexto'],
+    ['Semáforo PEL / Despedida','Autoevaluación + Goodbye! See you next time!','',''],
+  ],
+  aperturaD2: [
+    ['Momento','5.º','6.º'],
+    ['Saludo (0-1 min)',"Good morning, everyone! How are you?","+ justificación: I'm tired because..."],
+    ['Calendario (1-2 min)',"Fecha completa: Monday, 5th of October, 2026","+ pasado: Yesterday was Sunday"],
+    ['Panel del tiempo (2-3 min)',"Comparativo: It's sunnier than yesterday","Predicción: It's sunny, but it's going to rain later"],
+    ['Palabra del día (3-4 min)','Flashcard de su unidad','Flashcard de su unidad'],
+  ],
+  cierreD2: [
+    ['Momento','5.º','6.º'],
+    ['Ronda oral (1,5-3 min)','Frase con comparativo','Frase con pasado'],
+    ['Semáforo PEL / Despedida','Autoevaluación + Goodbye! See you next time!',''],
+  ],
+  unidades: {
+    t1: { d1: [['2.º','Hello! (repaso y evaluación inicial) · U1 Good morning! · U2 The art lesson · Consolidation 1-2'],
+                ['3.º','Hello! · U1 Time for sport · U2 Animal watch · Consolidation 1 y 2'],
+                ['4.º',"Evaluación inicial + Hello! · U1 At school · U2 What's the weather like? · Consolidation 1 y 2"]],
+           d2: [['5.º','Hello! (repaso e introducción) · Unidad 1 Free time · Unidad 2 Animals everywhere'],
+                ['6.º','Hello! · Unidad 1 On screen · Unidad 2 Famous people · Consolidation 1 & 2']] },
+    t2: { d1: [['2.º',"U3 When's your birthday? · U4 What's for lunch? · Consolidation 3-4 · Cross-curricular English"],
+                ['3.º','U3 Lunchtime · U4 The clothes box · Consolidation 3 y 4 · Cross-curricular 1 (The water cycle)'],
+                ['4.º','U3 Having fun! · U4 Time for bed · Consolidation 3 y 4 · Cross-curricular 1']],
+           d2: [['5.º','Unidad 3 Around the world · Unidad 4 In the city'],
+                ['6.º','Unidad 3 Friends · Unidad 4 Wonders of the world · Consolidation 3 & 4']] },
+    t3: { d1: [['2.º',"U5 Let's play! · U6 Let's go to the farm! · Consolidation 5-6 · Everyday English · Goodbye!"],
+                ['3.º','U5 Machines · U6 On the beach · Consolidation 5 y 6 · Cross-curricular 2 y 3 · Everyday English'],
+                ['4.º','U5 Our town · U6 Adventure Camp · Consolidation 5 y 6 · Cross-curricular · Everyday English']],
+           d2: [['5.º','Unidad 5 Problems in my environment · Unidad 6 When I was small · Cross-curricular English · Everyday English'],
+                ['6.º','Unidad 5 In space · Unidad 6 Tell me a story! · Consolidation 5 & 6 · Cross-curricular English · Everyday English']] },
+  },
+  proyectoInicio: 'Situación de aprendizaje de apertura de curso: "Hello, C.R.A. Jimena Muñiz!" — feria de presentación tipo gallery walk. Temporalización: septiembre, 1 sesión.',
+  proyectoCierre: 'Situación de aprendizaje de cierre de curso: "English Market Day" — mercadillo del centro. Temporalización: junio, 1 sesión.',
+};
+
+const DEFAULT_STATE = {
+  grupo: {
+    d1: [ {curso:'2.º Primaria', alumnos:'', obs:''}, {curso:'3.º Primaria', alumnos:'', obs:''}, {curso:'4.º Primaria', alumnos:'', obs:''} ],
+    d2: [ {curso:'5.º Primaria', alumnos:'', obs:''}, {curso:'6.º Primaria', alumnos:'', obs:''} ],
+  },
+  evalInicial: {
+    d1: [ {curso:'2.º', nivel:'', medidas:''}, {curso:'3.º', nivel:'', medidas:''}, {curso:'4.º', nivel:'', medidas:''} ],
+    d2: [ {curso:'5.º', nivel:'', medidas:''}, {curso:'6.º', nivel:'', medidas:''} ],
+  },
+  trimestres: {
+    t1: {
+      d1: { situacion: FIXED.proyectoInicio + ' Contenido por curso: 2.º (nombre, color favorito, un juguete o animal que le gusta); 3.º (+ edad, un deporte o comida que le gusta); 4.º (+ tiempo que hace hoy y una asignatura favorita).', medidas: 'Alumnado de incorporación tardía o de origen búlgaro/rumano: acogida lingüística inicial, apoyos visuales. Alumnado ACNEAE: medidas conforme al informe/dictamen, en coordinación con el EOEP de Villafranca del Bierzo.', puesta: '' },
+      d2: { situacion: FIXED.proyectoInicio + ' Contenido por curso: 5.º (+ estación del año favorita, algo que sabe o no sabe hacer); 6.º (+ dato biográfico a modo de "famous person").', medidas: 'Alumnado de incorporación tardía o de origen búlgaro/rumano: acogida lingüística inicial, apoyos visuales. Alumnado ACNEAE: medidas conforme al informe/dictamen, en coordinación con el EOEP de Villafranca del Bierzo.', puesta: '' },
+    },
+    t2: {
+      d1: { situacion: '', medidas: '', puesta: '' },
+      d2: { situacion: '', medidas: '', puesta: '' },
+    },
+    t3: {
+      d1: { situacion: FIXED.proyectoCierre + ' Puesto por curso: 2.º (juguetes/comida); 3.º (ropa); 4.º (material escolar).', medidas: '', puesta: '' },
+      d2: { situacion: FIXED.proyectoCierre + ' Puesto por curso: 5.º (agencia de viajes); 6.º (organización general + souvenirs del mundo).', medidas: '', puesta: '' },
+    },
+  },
+  evaluacion: {
+    d1: [ {trim:'1er trimestre', pct:'', obs:''}, {trim:'2º trimestre', pct:'', obs:''}, {trim:'3er trimestre', pct:'', obs:''} ],
+    d2: [ {trim:'1er trimestre', pct:'', obs:''}, {trim:'2º trimestre', pct:'', obs:''}, {trim:'3er trimestre', pct:'', obs:''} ],
+  },
+  revision: [
+    {trim:'1er trimestre', cumplimiento:'', ajustes:'', mejoras:''},
+    {trim:'2º trimestre', cumplimiento:'', ajustes:'', mejoras:''},
+    {trim:'3er trimestre', cumplimiento:'', ajustes:'', mejoras:''},
+  ],
+};
+
+function readInitialState(){
+  const el = document.getElementById('state-data');
+  if(!el) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+  try{
+    const parsed = JSON.parse(el.textContent);
+    return parsed === null ? JSON.parse(JSON.stringify(DEFAULT_STATE)) : parsed;
+  }catch(e){
+    return JSON.parse(JSON.stringify(DEFAULT_STATE));
+  }
+}
+const PRISTINE_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+let STATE = readInitialState();
+let activeTab = 'ab';
+let dirty = false;
+let saveTimer = null;
+
+const TABS = [
+  {id:'ab', label:'Grupo y evaluación inicial'},
+  {id:'t1', label:'1er trimestre'},
+  {id:'t2', label:'2º trimestre'},
+  {id:'t3', label:'3er trimestre'},
+  {id:'de', label:'Evaluación y revisión'},
+];
+
+function fixedTable(rows){
+  let html = '<table>';
+  rows.forEach((r,i)=>{
+    html += '<tr>';
+    r.forEach(c=>{ html += (i===0? '<th>':'<td>') + c + (i===0?'</th>':'</td>'); });
+    html += '</tr>';
+  });
+  return html + '</table>';
+}
+
+function editableGroupTable(list, keyPath){
+  let html = '<table><tr><th>Curso</th><th>Nº de alumnos</th><th>Observaciones</th></tr>';
+  list.forEach((row,i)=>{
+    html += `<tr><td>${row.curso}</td>
+      <td><input type="text" data-path="${keyPath}.${i}.alumnos" value="${escapeAttr(row.alumnos)}" placeholder="—"></td>
+      <td><input type="text" data-path="${keyPath}.${i}.obs" value="${escapeAttr(row.obs)}" placeholder="—"></td></tr>`;
+  });
+  return html + '</table>';
+}
+
+function editableEvalTable(list, keyPath){
+  let html = '<table><tr><th>Curso</th><th>Nivel de partida observado</th><th>Medidas iniciales</th></tr>';
+  list.forEach((row,i)=>{
+    html += `<tr><td>${row.curso}</td>
+      <td><input type="text" data-path="${keyPath}.${i}.nivel" value="${escapeAttr(row.nivel)}" placeholder="—"></td>
+      <td><input type="text" data-path="${keyPath}.${i}.medidas" value="${escapeAttr(row.medidas)}" placeholder="—"></td></tr>`;
+  });
+  return html + '</table>';
+}
+
+function editableEvaluacionTable(list, keyPath){
+  let html = '<table><tr><th>Trimestre</th><th>% criterios superados</th><th>Observaciones</th></tr>';
+  list.forEach((row,i)=>{
+    html += `<tr><td>${row.trim}</td>
+      <td><input type="text" data-path="${keyPath}.${i}.pct" value="${escapeAttr(row.pct)}" placeholder="—"></td>
+      <td><input type="text" data-path="${keyPath}.${i}.obs" value="${escapeAttr(row.obs)}" placeholder="—"></td></tr>`;
+  });
+  return html + '</table>';
+}
+
+function escapeAttr(s){ return (s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+function escapeHtml(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function trimestreBlock(tKey, tLabel){
+  const t = STATE.trimestres[tKey];
+  const un = FIXED.unidades[tKey];
+  function desdobleBlock(dKey, dLabel, apertura, cierre){
+    const data = t[dKey];
+    let html = `<div class="trim-block"><h3>${dLabel}</h3>`;
+    if(tKey==='t1'){
+      html += `<span class="field-label">Rutina de apertura (fija todo el curso)</span>` + fixedTable(apertura);
+      html += `<span class="field-label">Rutina de cierre</span>` + fixedTable(cierre);
+    }
+    html += `<span class="field-label">Unidades didácticas del trimestre</span>` + fixedTable([['Curso','Unidades']].concat(un[dKey]));
+    html += `<span class="field-label">Diseño de la situación de aprendizaje</span>
+      <textarea data-path="trimestres.${tKey}.${dKey}.situacion" placeholder="Describe la situación de aprendizaje de este trimestre...">${escapeHtml(data.situacion)}</textarea>`;
+    html += `<span class="field-label">Medidas de planes específicos y adaptaciones curriculares</span>
+      <textarea data-path="trimestres.${tKey}.${dKey}.medidas" placeholder="Medidas que afectan a esta situación de aprendizaje...">${escapeHtml(data.medidas)}</textarea>`;
+    html += `<span class="field-label">Puesta en práctica <span class="badge">a completar durante el trimestre</span></span>
+      <textarea data-path="trimestres.${tKey}.${dKey}.puesta" placeholder="Fechas reales, incidencias, ajustes...">${escapeHtml(data.puesta)}</textarea>`;
+    html += '</div>';
+    return html;
+  }
+  let html = `<h2>${tLabel}</h2>`;
+  html += desdobleBlock('d1', 'Desdoble 1 (2.º-3.º-4.º)', FIXED.aperturaD1, FIXED.cierreD1);
+  html += desdobleBlock('d2', 'Desdoble 2 (5.º-6.º)', FIXED.aperturaD2, FIXED.cierreD2);
+  return html;
+}
+
+function render(){
+  const nav = document.getElementById('tabNav');
+  nav.innerHTML = TABS.map(t=>`<button data-tab="${t.id}" class="${t.id===activeTab?'active':''}">${t.label}</button>`).join('');
+  nav.querySelectorAll('button').forEach(b=>b.addEventListener('click', ()=>{ activeTab=b.dataset.tab; render(); }));
+
+  const main = document.getElementById('mainContent');
+  let html = '';
+
+  if(activeTab==='ab'){
+    html += '<h2>a) Características del grupo clase</h2>';
+    html += '<h3>Desdoble 1: 2.º, 3.º y 4.º de Educación Primaria</h3>' + editableGroupTable(STATE.grupo.d1, 'grupo.d1');
+    html += '<h3>Desdoble 2: 5.º y 6.º de Educación Primaria</h3>' + editableGroupTable(STATE.grupo.d2, 'grupo.d2');
+    html += '<div class="fixed"><span class="tag">Fijo</span>C.R.A. con sede en Corullón (León). Interculturalidad (alumnado de origen búlgaro y rumano) como rasgo cotidiano. En cada desdoble, el rol de "encargado/a del día" rota entre los cursos del grupo.</div>';
+    html += '<h2>b) Resultados de la evaluación inicial</h2>';
+    html += '<div class="fixed"><span class="tag">Fijo</span>Evaluación inicial durante las dos primeras semanas de septiembre (9-20 sept. 2026), mediante prueba de rendimiento cualitativa y observación directa.</div>';
+    html += '<h3>Desdoble 1 (2.º-3.º-4.º)</h3>' + editableEvalTable(STATE.evalInicial.d1, 'evalInicial.d1');
+    html += '<h3>Desdoble 2 (5.º-6.º)</h3>' + editableEvalTable(STATE.evalInicial.d2, 'evalInicial.d2');
+  } else if(activeTab==='t1'){
+    html += trimestreBlock('t1', '1er trimestre (9 sept. – 22/23 dic. 2026)');
+  } else if(activeTab==='t2'){
+    html += trimestreBlock('t2', '2º trimestre (10/11 ene. – 19/20 mar. 2027)');
+  } else if(activeTab==='t3'){
+    html += trimestreBlock('t3', '3er trimestre (31 mar. – 24 jun. 2027)');
+  } else if(activeTab==='de'){
+    html += '<h2>d) Resultados del proceso de evaluación de los aprendizajes</h2>';
+    html += '<h3>Desdoble 1 (2.º-3.º-4.º)</h3>' + editableEvaluacionTable(STATE.evaluacion.d1, 'evaluacion.d1');
+    html += '<h3>Desdoble 2 (5.º-6.º)</h3>' + editableEvaluacionTable(STATE.evaluacion.d2, 'evaluacion.d2');
+    html += '<h2>e) Revisión de la programación de aula</h2>';
+    html += '<table><tr><th>Trimestre</th><th>Grado de cumplimiento</th><th>Ajustes introducidos</th><th>Propuestas de mejora</th></tr>';
+    STATE.revision.forEach((row,i)=>{
+      html += `<tr><td>${row.trim}</td>
+        <td><input type="text" data-path="revision.${i}.cumplimiento" value="${escapeAttr(row.cumplimiento)}" placeholder="—"></td>
+        <td><input type="text" data-path="revision.${i}.ajustes" value="${escapeAttr(row.ajustes)}" placeholder="—"></td>
+        <td><input type="text" data-path="revision.${i}.mejoras" value="${escapeAttr(row.mejoras)}" placeholder="—"></td></tr>`;
+    });
+    html += '</table>';
+  }
+
+  main.innerHTML = html;
+  main.querySelectorAll('input[data-path], textarea[data-path]').forEach(el=>{
+    el.addEventListener('change', onFieldChange);
+  });
+}
+
+function setByPath(obj, path, value){
+  const parts = path.split('.');
+  let cur = obj;
+  for(let i=0;i<parts.length-1;i++){
+    const key = isNaN(parts[i]) ? parts[i] : Number(parts[i]);
+    cur = cur[key];
+  }
+  const lastKey = isNaN(parts[parts.length-1]) ? parts[parts.length-1] : Number(parts[parts.length-1]);
+  cur[lastKey] = value;
+}
+
+function onFieldChange(e){
+  setByPath(STATE, e.target.dataset.path, e.target.value);
+  dirty = true;
+  document.getElementById('saveStatus').textContent = 'Cambios sin guardar…';
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveState, 1200);
+}
+
+function buildFullHTML(){
+  const stateJson = JSON.stringify(STATE).replace(/</g,'\\u003c');
+  return PRISTINE_HTML.replace(
+    /(<script type="application\/json" id="state-data">)([\s\S]*?)(<\/script>)/,
+    '$1' + stateJson + '$3'
+  );
+}
+
+async function saveState(){
+  if(!dirty) return;
+  const status = document.getElementById('saveStatus');
+  try{
+    const artifact = await claude.use('artifact');
+    if(!artifact){ status.textContent = 'Guardado no disponible en esta vista.'; return; }
+    const fullHtml = buildFullHTML();
+    await artifact.publish(fullHtml);
+    dirty = false;
+    status.textContent = 'Guardado ' + new Date().toLocaleTimeString('es-ES', {hour:'2-digit', minute:'2-digit'});
+  }catch(err){
+    status.textContent = 'No se pudo guardar. Intenta de nuevo.';
+    console.error(err);
+  }
+}
+
+// ==================== Exportar a Word (.docx) ====================
+function crc32(buf) {
+  let table = crc32.table;
+  if (!table) {
+    table = crc32.table = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      table[n] = c >>> 0;
+    }
+  }
+  let crc = 0xFFFFFFFF;
+  for (let i = 0; i < buf.length; i++) crc = table[(crc ^ buf[i]) & 0xFF] ^ (crc >>> 8);
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+function u16(v){ return [v & 0xFF, (v >>> 8) & 0xFF]; }
+function u32(v){ return [v & 0xFF, (v >>> 8) & 0xFF, (v >>> 16) & 0xFF, (v >>> 24) & 0xFF]; }
+function makeZip(files){
+  const enc = new TextEncoder();
+  const localParts = [], centralParts = [];
+  let offset = 0; const dosTime = 0, dosDate = 0x21;
+  for (const f of files) {
+    const nameBytes = enc.encode(f.name);
+    const data = f.data;
+    const crc = crc32(data);
+    const size = data.length;
+    const localHeader = new Uint8Array([
+      0x50,0x4b,0x03,0x04, 20,0, 0,0, 0,0,
+      ...u16(dosTime), ...u16(dosDate), ...u32(crc), ...u32(size), ...u32(size),
+      ...u16(nameBytes.length), ...u16(0),
+    ]);
+    localParts.push(localHeader, nameBytes, data);
+    const centralHeader = new Uint8Array([
+      0x50,0x4b,0x01,0x02, 20,0, 20,0, 0,0, 0,0,
+      ...u16(dosTime), ...u16(dosDate), ...u32(crc), ...u32(size), ...u32(size),
+      ...u16(nameBytes.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(offset),
+    ]);
+    centralParts.push(centralHeader, nameBytes);
+    offset += localHeader.length + nameBytes.length + data.length;
+  }
+  const centralStart = offset;
+  let centralSize = 0; for (const p of centralParts) centralSize += p.length;
+  const end = new Uint8Array([
+    0x50,0x4b,0x05,0x06, 0,0,0,0, ...u16(files.length), ...u16(files.length),
+    ...u32(centralSize), ...u32(centralStart), ...u16(0),
+  ]);
+  const all = [...localParts, ...centralParts, end];
+  let total = 0; for (const p of all) total += p.length;
+  const out = new Uint8Array(total); let pos = 0;
+  for (const p of all) { out.set(p, pos); pos += p.length; }
+  return out;
+}
+
+function xmlEscape(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function docxRun(text, opts={}){
+  const props = [];
+  if(opts.bold) props.push('<w:b/>');
+  if(opts.color) props.push(`<w:color w:val="${opts.color}"/>`);
+  if(opts.size) props.push(`<w:sz w:val="${opts.size}"/><w:szCs w:val="${opts.size}"/>`);
+  const rpr = props.length ? `<w:rPr>${props.join('')}</w:rPr>` : '';
+  const lines = String(text==null?'':text).split('\n');
+  return lines.map((line,i)=> (i>0?'<w:br/>':'') + `<w:r>${rpr}<w:t xml:space="preserve">${xmlEscape(line)}</w:t></w:r>`).join('');
+}
+function docxP(text, opts={}){
+  const spacing = `<w:spacing w:before="${opts.spacingBefore||0}" w:after="${opts.spacingAfter!=null?opts.spacingAfter:120}"/>`;
+  return `<w:p><w:pPr>${spacing}</w:pPr>${docxRun(text, opts)}</w:p>`;
+}
+function docxH(text, level){
+  const sizes = {1:32, 2:26, 3:22, 4:20};
+  const colors = {1:'1F4E79', 2:'2E74B5', 3:'2E74B5', 4:'444444'};
+  return docxP(text, {bold:true, size:sizes[level]||24, color:colors[level]||'000000', spacingBefore: level===1?260:180, spacingAfter:120});
+}
+function docxTable(rows){
+  const colCount = rows[0].length;
+  const colW = Math.floor(9000/colCount);
+  const gridCols = Array(colCount).fill(`<w:gridCol w:w="${colW}"/>`).join('');
+  const borders = `<w:tblBorders>
+    <w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+    <w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+    <w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+    <w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+    <w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+    <w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+  </w:tblBorders>`;
+  let rowsXml = '';
+  rows.forEach((row, ri) => {
+    let cellsXml = '';
+    row.forEach(cell => {
+      cellsXml += `<w:tc><w:tcPr><w:tcW w:w="${colW}" w:type="dxa"/></w:tcPr>${docxP(cell, {bold: ri===0, spacingAfter:40})}</w:tc>`;
+    });
+    rowsXml += `<w:tr>${cellsXml}</w:tr>`;
+  });
+  return `<w:tbl><w:tblPr><w:tblW w:w="9000" w:type="dxa"/>${borders}<w:tblLook w:val="04A0"/></w:tblPr><w:tblGrid>${gridCols}</w:tblGrid>${rowsXml}</w:tbl>`;
+}
+
+function buildDocumentBodyXml(){
+  let x = '';
+  x += docxH('C.R.A. JIMENA MUÑIZ', 1);
+  x += docxP('Programación de Aula — Lengua Extranjera: Inglés — Curso 2026/2027', {bold:true, spacingAfter:60});
+  x += docxP('Desdoble 1 (2.º-3.º-4.º) y Desdoble 2 (5.º-6.º) — documento vivo, artículo 18 del Decreto 38/2022.', {spacingAfter:200});
+
+  x += docxH('a) Las características del grupo clase', 1);
+  x += docxH('Desdoble 1: 2.º, 3.º y 4.º de Educación Primaria', 3);
+  x += docxTable([['Curso','Nº de alumnos','Observaciones']].concat(STATE.grupo.d1.map(r=>[r.curso, r.alumnos||'—', r.obs||'—'])));
+  x += docxH('Desdoble 2: 5.º y 6.º de Educación Primaria', 3);
+  x += docxTable([['Curso','Nº de alumnos','Observaciones']].concat(STATE.grupo.d2.map(r=>[r.curso, r.alumnos||'—', r.obs||'—'])));
+
+  x += docxH('b) Los resultados y conclusiones más significativas de la evaluación inicial', 1);
+  x += docxH('Desdoble 1 (2.º-3.º-4.º)', 3);
+  x += docxTable([['Curso','Nivel de partida observado','Medidas iniciales']].concat(STATE.evalInicial.d1.map(r=>[r.curso, r.nivel||'—', r.medidas||'—'])));
+  x += docxH('Desdoble 2 (5.º-6.º)', 3);
+  x += docxTable([['Curso','Nivel de partida observado','Medidas iniciales']].concat(STATE.evalInicial.d2.map(r=>[r.curso, r.nivel||'—', r.medidas||'—'])));
+
+  x += docxH('c) Las unidades temporales de programación', 1);
+  const trimLabels = {t1:'1er trimestre (9 sept. – 22/23 dic. 2026)', t2:'2º trimestre (10/11 ene. – 19/20 mar. 2027)', t3:'3er trimestre (31 mar. – 24 jun. 2027)'};
+  const desdobles = [['d1','Desdoble 1 (2.º-3.º-4.º)', FIXED.aperturaD1, FIXED.cierreD1], ['d2','Desdoble 2 (5.º-6.º)', FIXED.aperturaD2, FIXED.cierreD2]];
+  ['t1','t2','t3'].forEach(tKey=>{
+    x += docxH(trimLabels[tKey], 2);
+    desdobles.forEach(([dKey, dLabel, apertura, cierre])=>{
+      const data = STATE.trimestres[tKey][dKey];
+      x += docxH(dLabel, 3);
+      if(tKey==='t1'){
+        x += docxP('Rutina de apertura (fija todo el curso):', {bold:true, spacingAfter:40});
+        x += docxTable(apertura);
+        x += docxP('Rutina de cierre:', {bold:true, spacingAfter:40});
+        x += docxTable(cierre);
+      }
+      x += docxP('Unidades didácticas del trimestre:', {bold:true, spacingAfter:40});
+      x += docxTable([['Curso','Unidades']].concat(FIXED.unidades[tKey][dKey]));
+      x += docxP('1.º Diseño de la situación de aprendizaje', {bold:true, spacingAfter:40});
+      x += docxP(data.situacion || '— a completar —');
+      x += docxP('2.º Medidas de planes específicos y adaptaciones curriculares', {bold:true, spacingAfter:40});
+      x += docxP(data.medidas || '— a completar —');
+      x += docxP('3.º Puesta en práctica', {bold:true, spacingAfter:40});
+      x += docxP(data.puesta || '— a completar —');
+    });
+  });
+
+  x += docxH('d) Los resultados del proceso de evaluación de los aprendizajes del alumnado', 1);
+  x += docxH('Desdoble 1 (2.º-3.º-4.º)', 3);
+  x += docxTable([['Trimestre','% criterios superados','Observaciones']].concat(STATE.evaluacion.d1.map(r=>[r.trim, r.pct||'—', r.obs||'—'])));
+  x += docxH('Desdoble 2 (5.º-6.º)', 3);
+  x += docxTable([['Trimestre','% criterios superados','Observaciones']].concat(STATE.evaluacion.d2.map(r=>[r.trim, r.pct||'—', r.obs||'—'])));
+
+  x += docxH('e) Los datos más significativos de la revisión de la programación de aula', 1);
+  x += docxTable([['Trimestre','Grado de cumplimiento','Ajustes introducidos','Propuestas de mejora']].concat(
+    STATE.revision.map(r=>[r.trim, r.cumplimiento||'—', r.ajustes||'—', r.mejoras||'—'])
+  ));
+
+  return x;
+}
+
+function buildDocxBytes(){
+  const enc = new TextEncoder();
+  const bodyXml = buildDocumentBodyXml();
+  const sectPr = '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1417" w:right="1417" w:bottom="1417" w:left="1417" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr>';
+  const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${bodyXml}${sectPr}</w:body></w:document>`;
+  const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`;
+  const rootRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
+  const files = [
+    {name:'[Content_Types].xml', data: enc.encode(contentTypes)},
+    {name:'_rels/.rels', data: enc.encode(rootRels)},
+    {name:'word/document.xml', data: enc.encode(documentXml)},
+  ];
+  return makeZip(files);
+}
+
+async function downloadWord(){
+  const status = document.getElementById('saveStatus');
+  try{
+    const downloads = await claude.use('downloads');
+    if(!downloads){ status.textContent = 'Descarga no disponible en esta vista.'; return; }
+    const bytes = buildDocxBytes();
+    const blob = new Blob([bytes], {type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+    const result = await downloads.save({filename:'Programacion_de_Aula_Ingles_2026-2027.docx', data: blob});
+    status.textContent = result.status === 'saved' ? 'Documento Word descargado' : 'Documento entregado';
+  }catch(err){
+    if(err && err.code === 'declined'){ status.textContent = ''; return; }
+    status.textContent = 'No se pudo generar el Word.';
+    console.error(err);
+  }
+}
+document.getElementById('wordBtn').addEventListener('click', downloadWord);
+
+document.getElementById('saveBtn').addEventListener('click', saveState);
+window.addEventListener('beforeunload', (e)=>{ if(dirty){ e.preventDefault(); e.returnValue=''; } });
+
+render();
+</script>
+</body>
+</html>

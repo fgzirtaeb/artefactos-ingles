@@ -1,0 +1,283 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Halloween Auditions Karaoke</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Creepster&family=Nunito:ital,wght@0,600;0,800;0,900;1,600&display=swap">
+<style>
+/* Layout: a dark stage. The video sits on top like the screen; under it the karaoke "teleprompter" with the line to say; controls in one row. Deliberately single dark theme (a theatre at night). */
+:root {
+  color-scheme: dark;
+  --bg: #120c1c;
+  --stage: #1d1430;
+  --panel: #251a3b;
+  --line: #3b2c57;
+  --ink: #f6f0ff;
+  --muted: #a898c2;
+  --accent: #f08a2a;
+  --accent-ink: #1a1026;
+  --lit: #ffd166;
+  --unlit: #6f6290;
+  --go: #3fbf7f;
+  --font-display: "Creepster", "Impact", "Arial Black", sans-serif;
+  --font-body: "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; }
+.wrap { max-width: 980px; margin: 0 auto; padding-inline: 16px; padding-block: 16px 32px; display: grid; gap: 14px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+h1 { font-family: var(--font-display); font-weight: 400; color: var(--accent); font-size: clamp(28px, 6vw, 42px); letter-spacing: 0.04em; margin: 0; }
+header p { margin: 0; color: var(--muted); font-size: 14px; max-width: 46ch; }
+
+.screen { position: relative; border-radius: 14px; overflow: hidden; background: #000; border: 3px solid var(--line); aspect-ratio: 16 / 9; max-width: 100%; }
+.screen video { width: 100%; height: 100%; display: block; }
+.screen .badge { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.65); color: var(--ink); font-weight: 800; font-size: 13px; padding: 5px 10px; border-radius: 999px; }
+.screen .badge.wait { background: var(--accent); color: var(--accent-ink); }
+.overlay { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(18, 12, 28, 0.72); }
+.overlay[hidden] { display: none !important; }
+.overlay .big { font: inherit; font-weight: 900; font-size: 20px; padding: 16px 28px; border-radius: 16px; border: 0; background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+
+.prompt { background: var(--panel); border: 2px solid var(--line); border-radius: 16px; padding: 16px 18px 18px; display: grid; gap: 10px; min-height: 150px; }
+.prompt.turn { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(240, 138, 42, 0.18); }
+.prompt-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.who { background: var(--accent); color: var(--accent-ink); font-weight: 900; font-size: 14px; letter-spacing: 0.05em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; }
+.who.dim { background: var(--line); color: var(--muted); }
+.pos { color: var(--muted); font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
+.status { margin: 0; font-weight: 800; color: var(--muted); font-size: 15px; }
+.status.turn { color: var(--lit); }
+.say { margin: 0; font-size: clamp(24px, 4.6vw, 38px); font-weight: 900; line-height: 1.25; text-wrap: balance; overflow-wrap: anywhere; }
+.say .w { color: var(--unlit); transition: color 0.15s; }
+.say .w.on { color: var(--lit); }
+.say.plain .w { color: var(--ink); }
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.btn { font: inherit; font-weight: 800; font-size: 15px; border-radius: 12px; padding: 11px 16px; cursor: pointer; border: 2px solid var(--line); background: var(--stage); color: var(--ink); }
+.btn.primary { background: var(--go); border-color: var(--go); color: #08160f; font-size: 17px; padding: 12px 20px; }
+.btn:disabled { opacity: 0.4; cursor: default; }
+.btn:focus-visible, select:focus-visible, .big:focus-visible { outline: 3px solid var(--lit); outline-offset: 2px; }
+.spacer { flex: 1; }
+
+.settings { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; font-size: 14px; color: var(--muted); }
+.settings label { display: flex; gap: 8px; align-items: center; }
+select { font: inherit; font-weight: 700; color: var(--ink); background: var(--stage); border: 2px solid var(--line); border-radius: 10px; padding: 7px 10px; }
+.hint { margin: 0; font-size: 13px; color: var(--muted); }
+kbd { font-family: inherit; font-weight: 800; background: var(--stage); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 0 6px; }
+@media (prefers-reduced-motion: reduce) { .say .w { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Halloween Auditions · Karaoke</h1>
+    <p>El vídeo se para en cada frase. Cuando el niño o la niña la haya dicho, pulsa «Ya lo ha dicho» para seguir.</p>
+  </header>
+
+  <div class="screen">
+    <video id="vid" src="halloween.mp4" playsinline preload="auto" muted></video>
+    <span class="badge" id="badge">Escena 1</span>
+    <div class="overlay" id="startOv"><button class="big" id="startBtn" type="button">▶ Empezar karaoke</button></div>
+  </div>
+
+  <section class="prompt" id="prompt" aria-live="polite">
+    <div class="prompt-top">
+      <span class="who dim" id="who">Preparados</span>
+      <span class="pos" id="pos">39 frases · 6 escenas</span>
+    </div>
+    <p class="status" id="status">Pulsa «Empezar karaoke». El vídeo avanzará hasta la primera frase y esperará.</p>
+    <p class="say plain" id="say">Liam! Halloween is tomorrow! We need the best monsters right now!</p>
+  </section>
+
+  <div class="controls">
+    <button class="btn primary" id="nextBtn" type="button" disabled>✔ Ya lo ha dicho · Siguiente</button>
+    <button class="btn" id="modelBtn" type="button" disabled>🔊 Escuchar modelo</button>
+    <button class="btn" id="againBtn" type="button" disabled>↺ Repetir frase</button>
+    <span class="spacer"></span>
+    <button class="btn" id="prevBtn" type="button" disabled>← Frase anterior</button>
+  </div>
+
+  <div class="settings">
+    <label for="mode">Se para en
+      <select id="mode">
+        <option value="all">Todas las frases</option>
+        <option value="role">Solo las de un personaje</option>
+      </select>
+    </label>
+    <label for="role" id="roleWrap" hidden>Personaje
+      <select id="role"></select>
+    </label>
+    <label for="scene">Ir a
+      <select id="scene"></select>
+    </label>
+  </div>
+  <p class="hint">Teclado: <kbd>Espacio</kbd> o <kbd>Enter</kbd> = siguiente · <kbd>M</kbd> = escuchar modelo · <kbd>R</kbd> = repetir frase. En el modo «Solo un personaje», las demás frases se oyen con la voz del vídeo.</p>
+</div>
+
+<script>
+const SCENES = ["The Directors", "Frankenstein & the Mummy", "The Vampire & the Skeletons", "The Zombies", "The Pumpkin", "The Ghosts' Surprise"];
+const SCENE_START = [0, 21, 51.5, 94.5, 128.5, 157];
+const END = 215.5;
+const RAW = [[1, ["ASHLEY"], "Liam! Halloween is tomorrow! We need the best monsters right now!", 4.0, 9.5], [1, ["LIAM"], "Yes, boss! The monsters are ready. Let's start!", 11.5, 16.0], [1, ["LIAM"], "NEXT!", 16.4, 19.2], [2, ["FRANK"], "Hello! I am Frankenstein. I am big, green and very strong!", 29.0, 33.6], [2, ["MUMMY"], "I am the Mummy. I am white.", 34.0, 36.8], [2, ["FRANK", "MUMMY"], "BOO!", 38.2, 40.4], [2, ["ASHLEY"], "Wow, you walk very slowly, but you are scary.", 40.8, 45.2], [2, ["LIAM"], "Good job! Next, please!", 45.6, 49.4], [3, ["VLAD"], "Good evening... I am the Vampire. I sleep all day and I love the dark night.", 59.9, 65.5], [3, ["BONES"], "And we are the Skeletons!", 65.9, 68.3], [3, ["SKELLY"], "We have no skin, we have no hair...", 68.7, 71.7], [3, ["RATTLES"], "...but we can dance everywhere!", 72.1, 74.9], [3, ["BONES", "SKELLY", "RATTLES"], "Shake, shake, rattle and roll!", 80.5, 83.7], [3, ["ASHLEY"], "Great rhythm!", 84.1, 86.7], [3, ["LIAM"], "Excellent dance, Skeletons!", 87.1, 89.9], [3, ["LIAM"], "NEXT!", 90.1, 92.5], [4, ["ZACK", "ZOE", "ZOLA", "ZED"], "Uuuuuh... Uuuuuh...", 98.3, 102.7], [4, ["ZACK"], "We are the Zombies. We walk at night.", 103.3, 106.7], [4, ["ZOE"], "We don't run, we don't jump, we only walk like this!", 107.1, 111.3], [4, ["ZOLA"], "And we are always very, very hungry...", 111.7, 115.1], [4, ["ZED"], "I am hungry!", 115.5, 117.5], [4, ["ZACK", "ZOE", "ZOLA", "ZED"], "Mmm... dinner!", 118.1, 120.7], [4, ["LIAM"], "Er... thank you, Zombies!", 121.3, 124.5], [4, ["LIAM"], "NEXT!", 124.9, 127.1], [5, ["PUMPKIN"], "Hello! I am the Halloween Pumpkin! I am orange and round, and I smile in the dark with a candle inside!", 135.1, 142.1], [5, ["ASHLEY"], "Oh... you are very cute, but you are not scary.", 143.3, 147.7], [5, ["LIAM"], "We need a real fright for the show!", 148.1, 151.3], [5, ["LIAM"], "Is there anyone else left?", 151.7, 155.1], [6, ["ASHLEY"], "Well, I think the audition is finished...", 165.6, 169.6], [6, ["GHOST1"], "Excuse me... have you seen any ghosts around here?", 170.3, 174.0], [6, ["GHOST2"], "Psst! Somebody has stolen your notebook...", 175.2, 178.8], [6, ["GHOST1", "GHOST2", "GHOST3", "LITTLE"], "SURPRISE! BOOOO!", 180.2, 182.7], [6, ["ASHLEY", "LIAM"], "AHHHHHHH! FANTASMAS!", 182.9, 186.3], [6, ["LITTLE"], "Haha! I am a ghost!", 187.7, 190.3], [6, ["GHOST1"], "We love playing tricks on people, especially on directors!", 190.7, 194.9], [6, ["GHOST2"], "We hid your papers, we stole your notebook... and you didn't notice anything!", 195.3, 200.0], [6, ["GHOST3"], "Don't worry, we always give everything back... well, almost everything!", 200.4, 204.8], [6, ["ASHLEY"], "Hey! That's my hat! You really scared us!", 205.2, 208.6], [6, ["LIAM"], "That was amazing! You are all in the show!", 209.0, 213.2]];
+const NAMES = { ASHLEY: "Ashley", LIAM: "Liam", FRANK: "Frankenstein", MUMMY: "Mummy", VLAD: "Vlad", BONES: "Bones", SKELLY: "Skelly", RATTLES: "Rattles", ZACK: "Zack", ZOE: "Zoe", ZOLA: "Zola", ZED: "Zed", PUMPKIN: "Pumpkin", GHOST1: "Ghost 1", GHOST2: "Ghost 2", GHOST3: "Ghost 3", LITTLE: "Little Ghost" };
+const LINES = RAW.map(([scene, who, text, a, b], i) => {
+  const d = b - a;
+  const pause = Math.min(b - 0.3, a + Math.max(0.5, d * 0.72));
+  let label;
+  if (who.length === 4 && who[0].startsWith("Z")) label = "Los zombis";
+  else if (who.length === 4) label = "Todos los fantasmas";
+  else if (who.length === 3) label = "Los esqueletos";
+  else label = who.map(w => NAMES[w]).join(" y ");
+  return { i, scene, who, text, a, b, pause, label };
+});
+
+const $ = (id) => document.getElementById(id);
+const vid = $("vid");
+const S = { idx: -1, target: null, state: "idle", mode: "all", role: "ASHLEY", stopAt: Infinity, hlTimer: null };
+
+function isStop(l) { return S.mode === "all" || l.who.includes(S.role); }
+function nextStop(from) { for (let j = from; j < LINES.length; j++) if (isStop(LINES[j])) return LINES[j]; return null; }
+function prevStop(from) { for (let j = from; j >= 0; j--) if (isStop(LINES[j])) return LINES[j]; return null; }
+function stopCount() { return LINES.filter(isStop).length; }
+function stopNumber(l) { return LINES.filter(isStop).indexOf(l) + 1; }
+
+function sceneAt(t) { let s = 1; SCENE_START.forEach((st, k) => { if (t >= st) s = k + 1; }); return s; }
+
+function renderWords(text, plain) {
+  const say = $("say");
+  say.className = "say" + (plain ? " plain" : "");
+  say.innerHTML = "";
+  text.split(" ").forEach((w, k, arr) => {
+    const s = document.createElement("span"); s.className = "w"; s.textContent = w;
+    say.appendChild(s); if (k < arr.length - 1) say.appendChild(document.createTextNode(" "));
+  });
+}
+function highlight(duration) {
+  clearInterval(S.hlTimer);
+  const words = [...document.querySelectorAll("#say .w")];
+  words.forEach(w => w.classList.remove("on"));
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { words.forEach(w => w.classList.add("on")); return; }
+  const weights = words.map(w => Math.max(2, w.textContent.length));
+  const total = weights.reduce((x, y) => x + y, 0);
+  const start = performance.now(); let k = 0;
+  S.hlTimer = setInterval(() => {
+    const el = (performance.now() - start) / 1000;
+    let acc = 0;
+    for (k = 0; k < words.length; k++) { acc += weights[k] / total * duration; if (el < acc) break; words[k].classList.add("on"); }
+    if (el >= duration) { words.forEach(w => w.classList.add("on")); clearInterval(S.hlTimer); }
+  }, 60);
+}
+
+function setButtons() {
+  const waiting = S.state === "waiting";
+  $("nextBtn").disabled = !waiting;
+  $("modelBtn").disabled = !waiting;
+  $("againBtn").disabled = !waiting;
+  $("prevBtn").disabled = !(waiting && prevStop(S.target.i - 1));
+  $("nextBtn").textContent = waiting && !nextStop(S.target.i + 1) ? "✔ Ya lo ha dicho · Ver el final" : "✔ Ya lo ha dicho · Siguiente";
+}
+
+function showUpcoming(l) {
+  $("prompt").classList.remove("turn");
+  $("who").className = "who dim"; $("who").textContent = "Prepárate: " + l.label;
+  $("pos").textContent = `Frase ${stopNumber(l)} de ${stopCount()} · Escena ${l.scene}`;
+  $("status").className = "status"; $("status").textContent = "Mirad el vídeo...";
+  renderWords(l.text, false);
+}
+function showTurn(l) {
+  $("prompt").classList.add("turn");
+  $("who").className = "who"; $("who").textContent = l.label;
+  $("status").className = "status turn"; $("status").textContent = `¡Te toca, ${l.label}! Di la frase en voz alta.`;
+  renderWords(l.text, false);
+  highlight((l.b - l.a) * 0.85);
+}
+
+// main playback: play from current time to target.pause, then wait
+function goTo(l, fromTime) {
+  S.target = l;
+  if (!l) { S.state = "outro"; S.stopAt = END; setButtons(); finishText(); vid.play(); return; }
+  S.state = "playing"; S.stopAt = l.pause;
+  showUpcoming(l); setButtons();
+  if (fromTime != null) vid.currentTime = fromTime;
+  vid.play().catch(() => {});
+}
+function finishText() {
+  $("prompt").classList.remove("turn");
+  $("who").className = "who"; $("who").textContent = "¡Fin!";
+  $("status").className = "status turn"; $("status").textContent = "¡Bravo! Habéis dicho todas las frases.";
+  renderWords("You are all in the show!", true);
+  $("pos").textContent = `${stopCount()} de ${stopCount()} frases`;
+}
+
+function updateMute() {
+  const t = vid.currentTime;
+  if (S.state === "model") { vid.muted = false; return; }
+  const inStop = LINES.some(l => isStop(l) && t >= l.a - 0.1 && t <= l.b + 0.1);
+  vid.muted = S.mode === "all" ? true : inStop;
+}
+
+function tick() {
+  const t = vid.currentTime;
+  $("badge").textContent = `Escena ${sceneAt(t)} · ${SCENES[sceneAt(t) - 1]}`;
+  updateMute();
+  if (S.state === "playing" && t >= S.stopAt) {
+    vid.pause(); vid.currentTime = S.stopAt;
+    S.state = "waiting"; $("badge").classList.add("wait");
+    showTurn(S.target); setButtons();
+  } else if (S.state === "model" && t >= S.target.b) {
+    vid.pause(); vid.currentTime = S.target.pause; S.state = "waiting"; vid.muted = true;
+    $("status").textContent = `Ahora tú, ${S.target.label}. Di la frase en voz alta.`;
+    setButtons();
+  } else if (S.state === "outro" && (vid.ended || t >= END - 0.05)) {
+    S.state = "done"; setButtons();
+  }
+  if (S.state !== "waiting") $("badge").classList.remove("wait");
+  requestAnimationFrame(tick);
+}
+
+function next() { if (S.state !== "waiting") return; clearInterval(S.hlTimer); goTo(nextStop(S.target.i + 1)); }
+function model() {
+  if (S.state !== "waiting") return;
+  S.state = "model"; setButtons(); vid.muted = false;
+  $("status").textContent = "Escucha cómo se dice...";
+  vid.currentTime = Math.max(0, S.target.a - 0.15);
+  highlight((S.target.b - S.target.a) * 0.85);
+  vid.play().catch(() => {});
+}
+function again() { if (S.state !== "waiting") return; goTo(S.target, Math.max(0, S.target.a - 1.5)); }
+function prev() {
+  if (S.state !== "waiting") return;
+  const p = prevStop(S.target.i - 1); if (!p) return;
+  goTo(p, Math.max(0, p.a - 1.5));
+}
+
+$("startBtn").onclick = () => { $("startOv").hidden = true; goTo(nextStop(0), 0); };
+$("nextBtn").onclick = next;
+$("modelBtn").onclick = model;
+$("againBtn").onclick = again;
+$("prevBtn").onclick = prev;
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "SELECT") return;
+  if (e.key === " " || e.key === "Enter") { if (S.state === "waiting") { e.preventDefault(); next(); } }
+  else if (e.key === "m" || e.key === "M") model();
+  else if (e.key === "r" || e.key === "R") again();
+});
+
+// settings
+const roleSel = $("role");
+roleSel.innerHTML = Object.entries(NAMES).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+const sceneSel = $("scene");
+sceneSel.innerHTML = `<option value="">Escena...</option>` + SCENES.map((s, k) => `<option value="${k + 1}">Escena ${k + 1}: ${s}</option>`).join("");
+function restartFrom(sceneN) {
+  $("startOv").hidden = true; clearInterval(S.hlTimer);
+  const first = LINES.find(l => l.scene >= sceneN && isStop(l));
+  goTo(first || null, SCENE_START[sceneN - 1]);
+}
+$("mode").onchange = (e) => {
+  S.mode = e.target.value; $("roleWrap").hidden = S.mode !== "role";
+  if (S.state !== "idle") restartFrom(sceneAt(vid.currentTime));
+  else $("pos").textContent = `${stopCount()} frases`;
+};
+roleSel.onchange = (e) => { S.role = e.target.value; if (S.state !== "idle") restartFrom(sceneAt(vid.currentTime)); else $("pos").textContent = `${stopCount()} frases`; };
+sceneSel.onchange = (e) => { if (e.target.value) restartFrom(+e.target.value); e.target.value = ""; };
+
+vid.addEventListener("error", () => { $("status").textContent = "No se ha podido cargar el vídeo. Recarga la página."; });
+requestAnimationFrame(tick);
+</script>
+
+</body></html>

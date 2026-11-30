@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Evaluación del alumnado — Inglés — C.R.A. Jimena Muñiz</title>
+<style>
+:root{
+  --ink:#1f2937; --sub:#6b7280; --line:#d1d5db; --bg:#ffffff; --panel:#f8fafc;
+  --accent:#2563eb; --accent-soft:#eff6ff; --ok:#059669; --warn:#d97706; --bad:#dc2626;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e5e7eb; --sub:#9ca3af; --line:#374151; --bg:#111827; --panel:#1f2937;
+    --accent:#60a5fa; --accent-soft:#1e293b; --ok:#34d399; --warn:#fbbf24; --bad:#f87171;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e5e7eb; --sub:#9ca3af; --line:#374151; --bg:#111827; --panel:#1f2937;
+  --accent:#60a5fa; --accent-soft:#1e293b; --ok:#34d399; --warn:#fbbf24; --bad:#f87171;
+}
+*{box-sizing:border-box;}
+body{margin:0; font-family:var(--font); background:var(--bg); color:var(--ink); line-height:1.5;}
+header{padding:20px 20px 0 20px; max-width:1040px; margin:0 auto;}
+h1{font-size:1.3rem; margin:0 0 2px 0;}
+.subtitle{color:var(--sub); font-size:0.9rem; margin-bottom:10px;}
+nav{max-width:1040px; margin:0 auto; display:flex; gap:6px; flex-wrap:wrap; padding:10px 20px; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+nav button{background:none; border:1px solid var(--line); color:var(--ink); border-radius:999px; padding:6px 14px; font-size:0.85rem; cursor:pointer;}
+nav button.active{background:var(--accent); border-color:var(--accent); color:white;}
+main{max-width:1040px; margin:0 auto; padding:20px;}
+h2{font-size:1.05rem; margin-top:0; border-bottom:2px solid var(--accent); padding-bottom:6px;}
+h3{font-size:0.95rem; color:var(--accent); margin-top:18px;}
+.row{display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; margin-bottom:14px;}
+.field{display:flex; flex-direction:column; gap:3px;}
+.field label{font-size:0.75rem; color:var(--sub);}
+input[type=text], select, textarea{
+  border:1px solid var(--line); border-radius:6px; padding:6px 8px; font-size:0.87rem;
+  background:var(--bg); color:var(--ink); font-family:inherit;
+}
+textarea{width:100%; min-height:50px; resize:vertical;}
+button.btn{background:var(--accent); color:white; border:none; border-radius:6px; padding:7px 14px; font-size:0.85rem; cursor:pointer;}
+button.btn:hover{opacity:0.9;}
+button.btn.secondary{background:none; border:1px solid var(--line); color:var(--ink);}
+button.btn.danger{background:var(--bad);}
+table{width:100%; border-collapse:collapse; margin-bottom:16px; font-size:0.85rem;}
+th,td{border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:middle;}
+th{background:var(--panel); font-size:0.78rem;}
+.card{border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:14px; background:var(--panel); cursor:pointer;}
+.card:hover{border-color:var(--accent);}
+.card .meta{font-size:0.78rem; color:var(--sub); margin-top:4px;}
+.pill{display:inline-block; padding:2px 9px; border-radius:999px; font-size:0.72rem; margin-right:4px;}
+.pill.d1{background:#dbeafe; color:#1e40af;}
+.pill.d2{background:#fde68a; color:#92400e;}
+:root[data-theme="dark"] .pill.d1, @media (prefers-color-scheme:dark){.pill.d1{background:#1e3a5f;color:#93c5fd;}}
+:root[data-theme="dark"] .pill.d2, @media (prefers-color-scheme:dark){.pill.d2{background:#4a3410;color:#fcd34d;}}
+.level-btns{display:flex; gap:5px; flex-wrap:wrap;}
+.level-btn{border:1px solid var(--line); border-radius:6px; padding:5px 10px; font-size:0.78rem; cursor:pointer; background:var(--bg); color:var(--ink);}
+.level-btn[data-level="Iniciado"].sel{background:var(--bad); border-color:var(--bad); color:white;}
+.level-btn[data-level="En proceso"].sel{background:var(--warn); border-color:var(--warn); color:white;}
+.level-btn[data-level="Logrado"].sel{background:#3b82f6; border-color:#3b82f6; color:white;}
+.level-btn[data-level="Avanzado"].sel{background:var(--ok); border-color:var(--ok); color:white;}
+.evalrow{display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--line);}
+.evalrow .name{flex:0 0 140px; font-size:0.87rem;}
+.evalrow textarea{flex:1; min-height:34px; font-size:0.8rem;}
+.backlink{font-size:0.8rem; color:var(--accent); cursor:pointer; margin-bottom:10px; display:inline-block;}
+.empty{color:var(--sub); font-size:0.85rem; padding:20px; text-align:center;}
+.status{font-size:0.8rem; color:var(--ok); margin-left:8px;}
+footer{max-width:1040px; margin:20px auto 40px; padding:0 20px; color:var(--sub); font-size:0.78rem;}
+</style>
+</head>
+<body>
+<header>
+  <h1>Evaluación del alumnado — Lengua Extranjera: Inglés</h1>
+  <div class="subtitle">C.R.A. Jimena Muñiz · Curso 2026/2027 · valoración actividad a actividad, con su criterio de evaluación</div>
+</header>
+<nav id="tabNav"></nav>
+<main id="mainContent"></main>
+<footer>Escala: Iniciado / En proceso / Logrado / Avanzado. Los datos se guardan automáticamente en este artefacto.</footer>
+
+<script>
+let ALUMNOS = [];      // {id, nombre, curso, desdoble}
+let ACTIVIDADES = [];  // {id, titulo, curso, criterio, competencia, trimestre, fecha}
+let VALORACIONES = {}; // key: actividadId+"_"+alumnoId -> {nivel, notas}
+let activeTab = 'actividades';
+let selectedActividadId = null;
+let selectedAlumnoId = null;
+let dbNS = null;
+
+const CURSOS = ['2.º','3.º','4.º','5.º','6.º'];
+function cursoToDesdoble(curso){
+  return (curso==='2.º'||curso==='3.º'||curso==='4.º') ? 'Desdoble 1' : 'Desdoble 2';
+}
+
+const TABS = [
+  {id:'actividades', label:'Actividades'},
+  {id:'evaluar', label:'Evaluar'},
+  {id:'alumnos', label:'Alumnado'},
+  {id:'resumen', label:'Resumen por alumno'},
+];
+
+function esc(s){ return (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function escAttr(s){ return (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+
+// ==================== DB WIRING ====================
+async function initDb(){
+  dbNS = await claude.use('db');
+  if(!dbNS){
+    document.getElementById('mainContent').innerHTML = '<div class="empty">El almacenamiento no está disponible en esta vista.</div>';
+    return;
+  }
+  dbNS.collection('alumnos').onSnapshot(snap=>{
+    ALUMNOS = snap.docs.map(d=>({id:d.id, ...d.data()}));
+    ALUMNOS.sort((a,b)=> (a.curso+a.nombre).localeCompare(b.curso+b.nombre));
+    render();
+  }, err=>console.error('alumnos', err));
+  dbNS.collection('actividades').onSnapshot(snap=>{
+    ACTIVIDADES = snap.docs.map(d=>({id:d.id, ...d.data()}));
+    ACTIVIDADES.sort((a,b)=> (b.fecha||'').localeCompare(a.fecha||''));
+    render();
+  }, err=>console.error('actividades', err));
+  dbNS.collection('valoraciones').onSnapshot(snap=>{
+    VALORACIONES = {};
+    snap.docs.forEach(d=>{ VALORACIONES[d.id] = d.data(); });
+    render();
+  }, err=>console.error('valoraciones', err));
+}
+
+async function addAlumno(nombre, curso){
+  if(!nombre.trim() || !dbNS) return;
+  await dbNS.collection('alumnos').add({nombre: nombre.trim(), curso, desdoble: cursoToDesdoble(curso)});
+}
+async function deleteAlumno(id){
+  if(!dbNS) return;
+  await dbNS.doc('alumnos/'+id).delete();
+}
+async function addActividad(data){
+  if(!dbNS) return;
+  const ref = await dbNS.collection('actividades').add(data);
+  return ref.id;
+}
+async function deleteActividad(id){
+  if(!dbNS) return;
+  await dbNS.doc('actividades/'+id).delete();
+  const snap = await dbNS.collection('valoraciones').where('actividadId','==',id).get();
+  for(const d of snap.docs){ await dbNS.doc('valoraciones/'+d.id).delete(); }
+}
+async function setValoracion(actividadId, alumnoId, patch){
+  if(!dbNS) return;
+  const key = actividadId+'_'+alumnoId;
+  const existing = VALORACIONES[key] || {};
+  const data = {actividadId, alumnoId, nivel: existing.nivel||'', notas: existing.notas||'', ...patch, actualizado: new Date().toISOString()};
+  await dbNS.doc('valoraciones/'+key).set(data);
+}
+
+// ==================== RENDER ====================
+function render(){
+  const nav = document.getElementById('tabNav');
+  nav.innerHTML = TABS.map(t=>`<button data-tab="${t.id}" class="${t.id===activeTab?'active':''}">${t.label}</button>`).join('');
+  nav.querySelectorAll('button').forEach(b=>b.addEventListener('click', ()=>{ activeTab=b.dataset.tab; if(activeTab!=='evaluar') selectedActividadId=null; render(); }));
+
+  const main = document.getElementById('mainContent');
+  if(activeTab==='actividades') main.innerHTML = renderActividades();
+  else if(activeTab==='evaluar') main.innerHTML = renderEvaluar();
+  else if(activeTab==='alumnos') main.innerHTML = renderAlumnos();
+  else if(activeTab==='resumen') main.innerHTML = renderResumen();
+
+  wireEvents();
+}
+
+function renderActividades(){
+  let html = '<h2>Nueva actividad</h2>';
+  html += `<div class="row">
+    <div class="field"><label>Título de la actividad</label><input type="text" id="actTitulo" placeholder="p. ej. Mini project U2 The art lesson"></div>
+    <div class="field"><label>Curso(s)</label><select id="actCurso" multiple size="5">${CURSOS.map(c=>`<option value="${c}">${c}</option>`).join('')}</select></div>
+    <div class="field"><label>Trimestre</label><select id="actTrimestre"><option>1er</option><option>2º</option><option>3er</option></select></div>
+    <div class="field"><label>Fecha</label><input type="text" id="actFecha" placeholder="AAAA-MM-DD"></div>
+  </div>
+  <div class="row">
+    <div class="field" style="flex:1; min-width:260px;"><label>Criterio de evaluación asociado</label><input type="text" id="actCriterio" placeholder='p. ej. 1.1 Reconocer e interpretar el sentido global...' style="width:100%;"></div>
+    <div class="field"><label>Competencia específica</label><select id="actCompetencia"><option value="">—</option>${[1,2,3,4,5,6].map(n=>`<option>${n}</option>`).join('')}</select></div>
+  </div>
+  <button class="btn" id="btnAddActividad">Crear actividad</button>
+  <h2 style="margin-top:26px;">Actividades creadas</h2>`;
+
+  if(ACTIVIDADES.length===0){
+    html += '<div class="empty">Todavía no has creado ninguna actividad.</div>';
+  } else {
+    ACTIVIDADES.forEach(a=>{
+      const n = Object.values(VALORACIONES).filter(v=>v.actividadId===a.id && v.nivel).length;
+      const total = ALUMNOS.filter(al=> (a.curso||[]).includes(al.curso)).length;
+      html += `<div class="card" data-open-actividad="${a.id}">
+        <strong>${esc(a.titulo)}</strong>
+        <button class="btn danger" style="float:right; padding:3px 9px;" data-delete-actividad="${a.id}">Eliminar</button>
+        <div class="meta">${(a.curso||[]).join(', ')} · Trimestre ${esc(a.trimestre||'—')} · ${esc(a.fecha||'sin fecha')} · Criterio: ${esc(a.criterio||'—')}${a.competencia?(' (CE'+a.competencia+')'):''}</div>
+        <div class="meta">Evaluados: ${n} / ${total}</div>
+      </div>`;
+    });
+  }
+  return html;
+}
+
+function renderEvaluar(){
+  if(!selectedActividadId){
+    let html = '<h2>Elige una actividad para evaluar</h2>';
+    if(ACTIVIDADES.length===0) return html + '<div class="empty">Crea primero una actividad en la pestaña "Actividades".</div>';
+    ACTIVIDADES.forEach(a=>{
+      html += `<div class="card" data-open-actividad="${a.id}">
+        <strong>${esc(a.titulo)}</strong>
+        <div class="meta">${(a.curso||[]).join(', ')} · Trimestre ${esc(a.trimestre||'—')} · Criterio: ${esc(a.criterio||'—')}</div>
+      </div>`;
+    });
+    return html;
+  }
+  const a = ACTIVIDADES.find(x=>x.id===selectedActividadId);
+  if(!a){ selectedActividadId=null; return renderEvaluar(); }
+  const alumnos = ALUMNOS.filter(al => (a.curso||[]).includes(al.curso));
+  let html = `<span class="backlink" id="backToActividades">&larr; Volver a actividades</span>
+    <h2>${esc(a.titulo)}</h2>
+    <div class="meta" style="margin-bottom:14px;">${(a.curso||[]).join(', ')} · Trimestre ${esc(a.trimestre||'—')} · Criterio: ${esc(a.criterio||'—')}${a.competencia?(' (CE'+a.competencia+')'):''}</div>`;
+  if(alumnos.length===0){
+    html += '<div class="empty">No hay alumnos dados de alta en los cursos de esta actividad. Añádelos en la pestaña "Alumnado".</div>';
+    return html;
+  }
+  const levels = ['Iniciado','En proceso','Logrado','Avanzado'];
+  alumnos.forEach(al=>{
+    const key = a.id+'_'+al.id;
+    const v = VALORACIONES[key] || {};
+    html += `<div class="evalrow">
+      <div class="name">${esc(al.nombre)} <span class="meta">(${al.curso})</span></div>
+      <div class="level-btns" data-alumno="${al.id}">
+        ${levels.map(l=>`<button type="button" class="level-btn ${v.nivel===l?'sel':''}" data-level="${l}" data-alumno="${al.id}">${l}</button>`).join('')}
+      </div>
+      <textarea placeholder="Nota (opcional)" data-notas-alumno="${al.id}">${esc(v.notas||'')}</textarea>
+      <span class="status" id="status-${al.id}"></span>
+    </div>`;
+  });
+  return html;
+}
+
+function renderAlumnos(){
+  let html = '<h2>Añadir alumno</h2>';
+  html += `<div class="row">
+    <div class="field"><label>Nombre</label><input type="text" id="alNombre" placeholder="Nombre y apellido"></div>
+    <div class="field"><label>Curso</label><select id="alCurso">${CURSOS.map(c=>`<option value="${c}">${c}</option>`).join('')}</select></div>
+    <button class="btn" id="btnAddAlumno">Añadir</button>
+  </div>
+  <h2>Alumnado (${ALUMNOS.length})</h2>`;
+  if(ALUMNOS.length===0){
+    html += '<div class="empty">Todavía no has añadido ningún alumno.</div>';
+  } else {
+    html += '<table><tr><th>Nombre</th><th>Curso</th><th>Desdoble</th><th></th></tr>';
+    ALUMNOS.forEach(al=>{
+      const dtag = al.desdoble==='Desdoble 1' ? 'd1' : 'd2';
+      html += `<tr><td>${esc(al.nombre)}</td><td>${esc(al.curso)}</td><td><span class="pill ${dtag}">${esc(al.desdoble)}</span></td>
+        <td><button class="btn danger" style="padding:3px 9px;" data-delete-alumno="${al.id}">Eliminar</button></td></tr>`;
+    });
+    html += '</table>';
+  }
+  return html;
+}
+
+function renderResumen(){
+  let html = '<h2>Resumen por alumno</h2>';
+  html += `<div class="row"><div class="field" style="min-width:220px;"><label>Alumno</label>
+    <select id="resumenAlumno"><option value="">— elegir —</option>${ALUMNOS.map(a=>`<option value="${a.id}" ${a.id===selectedAlumnoId?'selected':''}>${esc(a.nombre)} (${a.curso})</option>`).join('')}</select></div></div>`;
+
+  if(!selectedAlumnoId){
+    return html + '<div class="empty">Elige un alumno para ver su historial de evaluaciones.</div>';
+  }
+  const al = ALUMNOS.find(a=>a.id===selectedAlumnoId);
+  if(!al) return html + '<div class="empty">Este alumno ya no existe.</div>';
+
+  const registros = ACTIVIDADES
+    .map(a=>({a, v: VALORACIONES[a.id+'_'+al.id]}))
+    .filter(r=>r.v && r.v.nivel);
+
+  html += `<button class="btn" id="btnExportAlumno" style="margin-bottom:14px;">Descargar informe en Word</button>`;
+
+  if(registros.length===0){
+    html += '<div class="empty">Este alumno todavía no tiene evaluaciones registradas.</div>';
+    return html;
+  }
+  const counts = {Iniciado:0,'En proceso':0,Logrado:0,Avanzado:0};
+  registros.forEach(r=>counts[r.v.nivel]++);
+  html += `<div class="meta" style="margin-bottom:10px;">Iniciado: ${counts['Iniciado']} · En proceso: ${counts['En proceso']} · Logrado: ${counts['Logrado']} · Avanzado: ${counts['Avanzado']}</div>`;
+  html += '<table><tr><th>Fecha</th><th>Actividad</th><th>Criterio</th><th>Trimestre</th><th>Nivel</th><th>Nota</th></tr>';
+  registros.forEach(r=>{
+    html += `<tr><td>${esc(r.a.fecha||'—')}</td><td>${esc(r.a.titulo)}</td><td>${esc(r.a.criterio||'—')}</td><td>${esc(r.a.trimestre||'—')}</td><td>${esc(r.v.nivel)}</td><td>${esc(r.v.notas||'')}</td></tr>`;
+  });
+  html += '</table>';
+  return html;
+}
+
+// ==================== EVENTS ====================
+function wireEvents(){
+  const main = document.getElementById('mainContent');
+
+  const btnAddActividad = document.getElementById('btnAddActividad');
+  if(btnAddActividad) btnAddActividad.addEventListener('click', async ()=>{
+    const titulo = document.getElementById('actTitulo').value.trim();
+    const cursoSel = Array.from(document.getElementById('actCurso').selectedOptions).map(o=>o.value);
+    const trimestre = document.getElementById('actTrimestre').value;
+    const fecha = document.getElementById('actFecha').value.trim();
+    const criterio = document.getElementById('actCriterio').value.trim();
+    const competencia = document.getElementById('actCompetencia').value;
+    if(!titulo || cursoSel.length===0){ alert('Indica al menos el título y un curso.'); return; }
+    await addActividad({titulo, curso: cursoSel, trimestre, fecha, criterio, competencia});
+  });
+
+  main.querySelectorAll('[data-delete-actividad]').forEach(b=>b.addEventListener('click', async (e)=>{
+    e.stopPropagation();
+    if(confirm('¿Eliminar esta actividad y sus evaluaciones asociadas?')) await deleteActividad(b.dataset.deleteActividad);
+  }));
+  main.querySelectorAll('[data-open-actividad]').forEach(b=>b.addEventListener('click', ()=>{
+    selectedActividadId = b.dataset.openActividad; activeTab='evaluar'; render();
+  }));
+
+  const back = document.getElementById('backToActividades');
+  if(back) back.addEventListener('click', ()=>{ selectedActividadId=null; render(); });
+
+  main.querySelectorAll('.level-btn').forEach(b=>b.addEventListener('click', async ()=>{
+    const alumnoId = b.dataset.alumno;
+    const status = document.getElementById('status-'+alumnoId);
+    if(status) status.textContent = 'Guardando…';
+    await setValoracion(selectedActividadId, alumnoId, {nivel: b.dataset.level});
+    if(status) status.textContent = 'Guardado';
+  }));
+  main.querySelectorAll('[data-notas-alumno]').forEach(t=>t.addEventListener('change', async ()=>{
+    const alumnoId = t.dataset.notasAlumno;
+    const status = document.getElementById('status-'+alumnoId);
+    if(status) status.textContent = 'Guardando…';
+    await setValoracion(selectedActividadId, alumnoId, {notas: t.value});
+    if(status) status.textContent = 'Guardado';
+  }));
+
+  const btnAddAlumno = document.getElementById('btnAddAlumno');
+  if(btnAddAlumno) btnAddAlumno.addEventListener('click', async ()=>{
+    const nombre = document.getElementById('alNombre').value;
+    const curso = document.getElementById('alCurso').value;
+    if(!nombre.trim()) return;
+    await addAlumno(nombre, curso);
+    document.getElementById('alNombre').value='';
+  });
+  main.querySelectorAll('[data-delete-alumno]').forEach(b=>b.addEventListener('click', async ()=>{
+    if(confirm('¿Eliminar este alumno?')) await deleteAlumno(b.dataset.deleteAlumno);
+  }));
+
+  const resumenSel = document.getElementById('resumenAlumno');
+  if(resumenSel) resumenSel.addEventListener('change', ()=>{ selectedAlumnoId = resumenSel.value || null; render(); });
+
+  const btnExport = document.getElementById('btnExportAlumno');
+  if(btnExport) btnExport.addEventListener('click', exportAlumnoWord);
+}
+
+// ==================== EXPORT TO WORD ====================
+function crc32(buf){
+  let table = crc32.table;
+  if(!table){ table = crc32.table = new Uint32Array(256);
+    for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1); table[n]=c>>>0; } }
+  let crc = 0xFFFFFFFF;
+  for(let i=0;i<buf.length;i++) crc = table[(crc^buf[i])&0xFF]^(crc>>>8);
+  return (crc^0xFFFFFFFF)>>>0;
+}
+function u16(v){return [v&0xFF,(v>>>8)&0xFF];}
+function u32(v){return [v&0xFF,(v>>>8)&0xFF,(v>>>16)&0xFF,(v>>>24)&0xFF];}
+function makeZip(files){
+  const enc = new TextEncoder();
+  const localParts=[], centralParts=[]; let offset=0; const dosTime=0, dosDate=0x21;
+  for(const f of files){
+    const nameBytes = enc.encode(f.name); const data=f.data; const crc=crc32(data); const size=data.length;
+    const localHeader = new Uint8Array([0x50,0x4b,0x03,0x04,20,0,0,0,0,0,...u16(dosTime),...u16(dosDate),...u32(crc),...u32(size),...u32(size),...u16(nameBytes.length),...u16(0)]);
+    localParts.push(localHeader, nameBytes, data);
+    const centralHeader = new Uint8Array([0x50,0x4b,0x01,0x02,20,0,20,0,0,0,0,0,...u16(dosTime),...u16(dosDate),...u32(crc),...u32(size),...u32(size),...u16(nameBytes.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(offset)]);
+    centralParts.push(centralHeader, nameBytes);
+    offset += localHeader.length+nameBytes.length+data.length;
+  }
+  const centralStart=offset; let centralSize=0; for(const p of centralParts) centralSize+=p.length;
+  const end = new Uint8Array([0x50,0x4b,0x05,0x06,0,0,0,0,...u16(files.length),...u16(files.length),...u32(centralSize),...u32(centralStart),...u16(0)]);
+  const all=[...localParts,...centralParts,end]; let total=0; for(const p of all) total+=p.length;
+  const out=new Uint8Array(total); let pos=0; for(const p of all){ out.set(p,pos); pos+=p.length; }
+  return out;
+}
+function xmlEscape(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function docxRun(text, opts={}){
+  const props=[]; if(opts.bold) props.push('<w:b/>'); if(opts.color) props.push(`<w:color w:val="${opts.color}"/>`);
+  if(opts.size) props.push(`<w:sz w:val="${opts.size}"/><w:szCs w:val="${opts.size}"/>`);
+  const rpr = props.length?`<w:rPr>${props.join('')}</w:rPr>`:'';
+  return `<w:r>${rpr}<w:t xml:space="preserve">${xmlEscape(text)}</w:t></w:r>`;
+}
+function docxP(text, opts={}){
+  const spacing = `<w:spacing w:before="${opts.spacingBefore||0}" w:after="${opts.spacingAfter!=null?opts.spacingAfter:120}"/>`;
+  return `<w:p><w:pPr>${spacing}</w:pPr>${docxRun(text,opts)}</w:p>`;
+}
+function docxH(text, level){
+  const sizes={1:32,2:26,3:22}; const colors={1:'1F4E79',2:'2E74B5',3:'2E74B5'};
+  return docxP(text,{bold:true, size:sizes[level]||24, color:colors[level]||'000000', spacingBefore: level===1?200:140, spacingAfter:100});
+}
+function docxTable(rows){
+  const colCount = rows[0].length; const colW = Math.floor(9000/colCount);
+  const gridCols = Array(colCount).fill(`<w:gridCol w:w="${colW}"/>`).join('');
+  const borders = `<w:tblBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/><w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/><w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/></w:tblBorders>`;
+  let rowsXml='';
+  rows.forEach((row,ri)=>{
+    let cellsXml='';
+    row.forEach(cell=>{ cellsXml += `<w:tc><w:tcPr><w:tcW w:w="${colW}" w:type="dxa"/></w:tcPr>${docxP(cell,{bold:ri===0, spacingAfter:40})}</w:tc>`; });
+    rowsXml += `<w:tr>${cellsXml}</w:tr>`;
+  });
+  return `<w:tbl><w:tblPr><w:tblW w:w="9000" w:type="dxa"/>${borders}<w:tblLook w:val="04A0"/></w:tblPr><w:tblGrid>${gridCols}</w:tblGrid>${rowsXml}</w:tbl>`;
+}
+function buildDocxBytes(bodyXml){
+  const enc = new TextEncoder();
+  const sectPr = '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1417" w:right="1417" w:bottom="1417" w:left="1417" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr>';
+  const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${bodyXml}${sectPr}</w:body></w:document>`;
+  const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`;
+  const rootRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
+  const files = [
+    {name:'[Content_Types].xml', data: enc.encode(contentTypes)},
+    {name:'_rels/.rels', data: enc.encode(rootRels)},
+    {name:'word/document.xml', data: enc.encode(documentXml)},
+  ];
+  return makeZip(files);
+}
+
+async function exportAlumnoWord(){
+  const al = ALUMNOS.find(a=>a.id===selectedAlumnoId);
+  if(!al) return;
+  const registros = ACTIVIDADES.map(a=>({a, v: VALORACIONES[a.id+'_'+al.id]})).filter(r=>r.v && r.v.nivel)
+    .sort((x,y)=>(x.a.fecha||'').localeCompare(y.a.fecha||''));
+
+  let x = '';
+  x += docxH('C.R.A. Jimena Muñiz — Informe de evaluación individual', 1);
+  x += docxP(`Alumno/a: ${al.nombre}  ·  Curso: ${al.curso}  ·  ${al.desdoble}`, {bold:true, spacingAfter:200});
+  if(registros.length===0){
+    x += docxP('Este alumno todavía no tiene evaluaciones registradas.');
+  } else {
+    x += docxTable([['Fecha','Actividad','Criterio','Trimestre','Nivel','Nota']].concat(
+      registros.map(r=>[r.a.fecha||'—', r.a.titulo, r.a.criterio||'—', r.a.trimestre||'—', r.v.nivel, r.v.notas||''])
+    ));
+  }
+  const bytes = buildDocxBytes(x);
+  const blob = new Blob([bytes], {type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+  try{
+    const downloads = await claude.use('downloads');
+    if(!downloads){ alert('La descarga no está disponible en esta vista.'); return; }
+    await downloads.save({filename:`Informe_${al.nombre.replace(/\s+/g,'_')}.docx`, data: blob});
+  }catch(err){ console.error(err); }
+}
+
+initDb();
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,457 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Morning Circle Grammar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* Layout: barra superior (pasos + temporizador) · escena grande para proyectar · navegación inferior */
+:root{
+  --bg:#eaf2f6; --surface:#ffffff; --ink:#15324a; --muted:#5b7488; --line:#cddbe5;
+  --accent:#f26b3a; --teal:#1f9688; --sun:#f5b521; --ok:#2e9e5b; --bad:#d9443b;
+  --c2:#f5b521; --c3:#1f9688; --c4:#f26b3a; --c5:#1f9688; --c6:#f26b3a;
+  --display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1c28; --surface:#16293a; --ink:#e6f0f6; --muted:#9db3c4; --line:#294257;
+  --accent:#ff8a5c; --teal:#3cc2b1; --sun:#ffcb4d; --ok:#4cc27c; --bad:#ff6b61;
+  --c2:#ffcb4d; --c3:#3cc2b1; --c4:#ff8a5c; --c5:#3cc2b1; --c6:#ff8a5c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1c28; --surface:#16293a; --ink:#e6f0f6; --muted:#9db3c4; --line:#294257;
+  --accent:#ff8a5c; --teal:#3cc2b1; --sun:#ffcb4d; --ok:#4cc27c; --bad:#ff6b61;
+  --c2:#ffcb4d; --c3:#3cc2b1; --c4:#ff8a5c; --c5:#3cc2b1; --c6:#ff8a5c; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;display:flex;flex-direction:column;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font-family:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:12px;border-bottom:2px solid var(--line)}
+.brand{font-family:var(--display);font-weight:700;font-size:1.15rem;margin-right:auto}
+.brand small{display:block;font-family:var(--body);font-weight:700;font-size:.72rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.dsd{display:flex;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:3px;gap:3px}
+.dsd button{border:none;background:transparent;border-radius:10px;padding:7px 12px;font-family:var(--display);font-weight:700;font-size:.92rem}
+.dsd button.on{background:var(--accent);color:#fff}
+.steps button{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-weight:800;font-size:.8rem}
+.steps button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.timer{display:flex;align-items:center;gap:8px;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:4px 6px 4px 12px}
+.timer b{font-family:var(--display);font-size:1.5rem;font-variant-numeric:tabular-nums;min-width:4.2ch}
+.timer.end b{color:var(--bad)}
+.timer button{border:none;background:var(--bg);border-radius:10px;padding:6px 10px;font-weight:800;font-size:.8rem}
+main{flex:1;overflow:auto;padding-block:20px;display:flex;flex-direction:column;align-items:center}
+.scene{width:100%;max-width:1150px;display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center}
+.q{font-family:var(--display);font-weight:700;font-size:clamp(2rem,5.5vw,3.6rem);line-height:1.05;margin:0;text-wrap:balance}
+.hint{color:var(--muted);font-weight:700;font-size:.9rem;margin:0}
+.answer{font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,4vw,2.6rem);background:var(--surface);border:3px solid var(--line);border-radius:22px;padding:14px 24px;min-height:1.5em;text-wrap:balance}
+.answer .neg{color:var(--bad)} .answer .pos{color:var(--ok)}
+.grid{display:grid;gap:12px;width:100%;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.tile{background:var(--surface);border:3px solid var(--line);border-radius:20px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:1.05rem;transition:transform .15s}
+.tile .em{font-size:2.6rem;line-height:1}
+.tile .count{font-family:var(--display);font-size:.85rem;background:var(--bg);border-radius:999px;padding:1px 10px;font-variant-numeric:tabular-nums}
+.tile.on{border-color:var(--accent);transform:translateY(-3px)}
+.tile.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--surface))}
+.tile.wrong{border-color:var(--bad);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.small .tile{padding:10px 6px;font-size:.95rem}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{border:none;background:var(--accent);color:#fff;border-radius:14px;padding:12px 20px;font-weight:800;font-size:1rem}
+.btn.ghost{background:var(--surface);color:var(--ink);border:2px solid var(--line)}
+.levels{display:grid;gap:12px;width:100%;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));text-align:left}
+.lv{background:var(--surface);border-radius:16px;padding:12px 16px;border-top:6px solid var(--lc)}
+.lv h4{margin:0 0 4px;font-family:var(--display);font-size:1rem;color:var(--lc)}
+.lv p{margin:0;font-weight:700;font-size:1.15rem}
+/* repaso */
+.ctabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.ctabs button{border:3px solid var(--lc,var(--line));background:var(--surface);border-radius:999px;padding:7px 18px;font-family:var(--display);font-weight:700;font-size:1.05rem}
+.ctabs button.on{background:var(--lc,var(--ink));color:var(--bg)}
+.rule{background:color-mix(in srgb,var(--lc) 16%,var(--surface));border:2px dashed var(--lc);border-radius:16px;padding:10px 18px;font-weight:800;font-size:1.2rem}
+.cards{display:grid;gap:12px;width:100%;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));text-align:left}
+.card{background:var(--surface);border:3px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card .tag{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--lc)}
+.card .p{font-family:var(--display);font-weight:600;font-size:1.55rem;line-height:1.2}
+.card .a{font-family:var(--display);font-weight:600;font-size:1.4rem;color:var(--ok);border-top:2px dashed var(--line);padding-top:8px}
+.card .a .mark{background:color-mix(in srgb,var(--sun) 45%,transparent);border-radius:6px;padding:0 3px;color:var(--ink)}
+.card button{align-self:flex-start;border:2px solid var(--lc);background:transparent;border-radius:10px;padding:5px 12px;font-weight:800;font-size:.85rem}
+.links{display:grid;gap:12px;width:100%;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.lk{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);background:var(--surface);border:3px solid var(--line);border-radius:18px;padding:12px 16px;text-align:left;font-weight:800;min-width:0}
+.lk:hover,.lk:focus-visible{border-color:var(--accent);outline:none}
+.lk .ic{font-size:2rem;line-height:1;flex:none}
+.lk small{display:block;color:var(--muted);font-weight:700;font-size:.78rem}
+.clock{font-family:var(--display);font-weight:700;font-size:clamp(2.4rem,7vw,4.4rem);font-variant-numeric:tabular-nums}
+.deck{width:100%;max-width:760px;display:flex;flex-direction:column;gap:14px;align-items:center}
+.bigcard{width:100%;background:var(--surface);border:4px solid var(--lc);border-radius:28px;padding:22px 20px;display:flex;flex-direction:column;gap:12px;align-items:center;min-height:300px;justify-content:center}
+.bigcard .tag{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--lc)}
+.bigcard .em{font-size:clamp(3.5rem,11vw,6.5rem);line-height:1.1}
+.bigcard .p{font-family:var(--display);font-weight:600;font-size:clamp(1.6rem,4.5vw,2.6rem);line-height:1.2;text-wrap:balance}
+.bigcard .a{font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,4vw,2.3rem);color:var(--ok);border-top:3px dashed var(--line);padding-top:12px;width:100%}
+.bigcard .a .mark{background:color-mix(in srgb,var(--sun) 45%,transparent);border-radius:6px;padding:0 4px;color:var(--ink)}
+.bigcard.back{border-style:dashed;color:var(--muted)}
+.prog{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.prog i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.prog i.done{background:var(--lc)}
+.teams{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.team{display:flex;align-items:center;gap:10px;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:6px 8px 6px 14px;font-weight:800}
+.team b{font-family:var(--display);font-size:1.6rem;font-variant-numeric:tabular-nums;min-width:2ch}
+.team button{border:none;background:var(--ok);color:#fff;border-radius:10px;padding:8px 12px;font-weight:800}
+.scale{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;border-radius:18px;overflow:hidden;border:3px solid var(--line)}
+.scale button{border:none;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;font-size:.95rem;background:color-mix(in srgb,var(--c) 22%,var(--surface))}
+.scale button b{font-family:var(--display);font-size:1.4rem;font-variant-numeric:tabular-nums}
+.scale button.on{background:var(--c);color:#fff}
+.scale button:nth-child(1){--c:#4f8fd6}.scale button:nth-child(2){--c:#3fa7c7}.scale button:nth-child(3){--c:var(--teal)}.scale button:nth-child(4){--c:var(--sun)}.scale button:nth-child(5){--c:var(--accent)}.scale button:nth-child(6){--c:var(--bad)}
+@media (max-width:520px){.scale{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.banner{width:100%;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;background:linear-gradient(90deg,color-mix(in srgb,var(--teal) 20%,var(--surface)),color-mix(in srgb,var(--sun) 24%,var(--surface)));border:3px solid var(--teal);border-radius:22px;padding:10px 16px}
+.bplace{font-family:var(--display);font-weight:700;font-size:1.3rem;text-align:left}
+.bplace small{display:block;font-family:var(--body);font-size:.72rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.btemp{display:flex;align-items:center;gap:8px}
+.btemp b{font-family:var(--display);font-size:clamp(2rem,6vw,3rem);font-variant-numeric:tabular-nums;min-width:4ch}
+.btemp button{border:2px solid var(--line);background:var(--surface);border-radius:12px;width:44px;height:44px;font-size:1.4rem;font-weight:800}
+.bsay{font-family:var(--display);font-weight:600;font-size:clamp(1.1rem,3vw,1.6rem);flex:1 1 260px;min-width:0;text-wrap:balance}
+.bsay .pos{color:var(--ok)}
+button.baemet{font-family:inherit;cursor:pointer}
+.baemet{font-weight:800;color:var(--ink);text-decoration:none;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 12px}
+.chat{width:100%;max-width:820px;display:flex;flex-direction:column;gap:10px;text-align:left}
+.bub{max-width:min(92%,640px);border-radius:22px;padding:10px 16px;border:3px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:6px;opacity:.6}
+.bub.now{opacity:1;animation:pop .25s ease-out}
+.bub.t{align-self:flex-start;border-color:var(--teal);border-bottom-left-radius:6px}
+.bub.s{align-self:flex-end;border-color:var(--accent);border-bottom-right-radius:6px;background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+.bub.empty{align-self:center;opacity:1;font-weight:700;color:var(--muted);text-align:center}
+.bub .who{font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.bub .say{font-family:var(--display);font-weight:600;font-size:clamp(1.4rem,3.8vw,2.2rem);line-height:1.2}
+.bub .opts{display:flex;flex-wrap:wrap;gap:8px}
+.bub .opts span{font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,3vw,1.7rem);border:2px dashed var(--accent);border-radius:14px;padding:4px 12px;background:var(--surface)}
+@keyframes pop{from{transform:translateY(8px);opacity:0}}
+.bub{position:relative;overflow:hidden}
+.bub .bar{position:absolute;left:0;bottom:0;height:5px;width:100%;background:currentColor;opacity:.25;transform-origin:left;animation:hbar var(--dur,4s) linear forwards}
+.bub.t .bar{color:var(--teal)} .bub.s .bar{color:var(--accent)}
+@keyframes hbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.speed{display:flex;background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.speed button{border:none;background:transparent;border-radius:9px;padding:7px 10px;font-weight:800;font-size:.85rem}
+.speed button.on{background:var(--ink);color:var(--bg)}
+.mgrid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));margin-top:4px}
+.mt{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;font-size:.9rem;color:var(--ink)}
+.mt span{font-size:2rem;line-height:1}
+.mt b{font-family:var(--display);font-size:.8rem;background:var(--bg);border-radius:999px;padding:0 8px;font-variant-numeric:tabular-nums}
+.mt.on{border-color:var(--accent)}
+.mans{font-family:var(--display);font-weight:600;font-size:clamp(1.2rem,3vw,1.7rem)}
+.mans .pos{color:var(--ok)} .mans .neg{color:var(--bad)}
+.mlv{display:flex;flex-wrap:wrap;gap:6px}
+.mlv span{border-left:5px solid var(--lc);background:var(--bg);border-radius:8px;padding:3px 8px;font-weight:700;font-size:.85rem;color:var(--ink)}
+footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-block:10px;border-top:2px solid var(--line)}
+footer .info{color:var(--muted);font-weight:700;font-size:.8rem;text-align:center}
+@media (max-width:720px){body{font-size:16px}.steps{order:3;width:100%}.dsd{order:2}}
+/* cabecera y banner compactos */
+header{gap:8px;padding-block:6px}
+.brand{font-size:.95rem}
+.brand small{font-size:.62rem}
+.dsd{border-radius:11px;padding:2px;gap:2px}
+.dsd button{padding:4px 9px;font-size:.78rem;border-radius:8px}
+.steps{gap:4px}
+.steps button{padding:3px 9px;font-size:.72rem}
+.timer{padding:2px 4px 2px 9px;gap:5px;border-radius:11px}
+.timer b{font-size:1.05rem}
+.timer{flex:none}
+.timer button{padding:4px 8px;font-size:.72rem;white-space:nowrap}
+main{padding-block:12px}
+@media (min-width:1000px){header{flex-wrap:nowrap}.brand{min-width:0;flex:1 1 auto}.brand small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.steps{flex-wrap:nowrap}.steps button,.dsd button{white-space:nowrap}}
+.banner{gap:10px;padding:5px 12px;border-width:2px;border-radius:16px}
+.bplace{font-size:1rem}
+.bplace small{font-size:.62rem}
+.btemp{gap:6px}
+.btemp b{font-size:clamp(1.4rem,3.5vw,1.9rem)}
+.btemp button{width:34px;height:34px;font-size:1.1rem;border-radius:10px}
+.bsay{font-size:clamp(.95rem,2.2vw,1.2rem)}
+.baemet{padding:5px 9px;font-size:.85rem;border-radius:10px}
+/* pie mínimo */
+footer{padding-block:3px;border-top-width:1px;gap:6px}
+footer .btn{padding:3px 12px;font-size:.78rem;border-radius:9px;border-width:1px}
+footer .info{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header>
+  <div class="brand">Morning Circle · Grammar<small id="sub"></small></div>
+  <nav class="dsd" id="dsd"><button type="button" data-ds="1">Desdoble 1 · 2º 3º 4º</button><button type="button" data-ds="2">Desdoble 2 · 5º 6º</button></nav>
+  <nav class="steps" id="steps"></nav>
+  <div class="timer" id="timer"><b id="tm">5:00</b><button id="tPlay" type="button">▶ Empezar</button><button id="tReset" type="button">↺</button></div>
+</header>
+<main><div class="scene" id="scene"></div></main>
+<footer>
+  <button class="btn ghost" id="prev" type="button">← Back</button>
+  <div class="info" id="info">Flechas ← → del teclado para avanzar</div>
+  <button class="btn" id="next" type="button">Next →</button>
+</footer>
+
+<script>
+const ALL = {"1": {"advanced": false, "helloLevels": [["2", "Hello! / Good morning!"], ["3", "Good morning, teacher! I'm fine, thank you."], ["4", "Good morning, teacher! I'm fine, thanks. And you?"]], "moodLevels": [["2", "I'm happy. 😀"], ["3", "I'm happy. I'm not tired."], ["4", "I'm happy today. I'm not tired."]], "weatherLevels": [["2", "It's sunny."], ["3", "It's cloudy. It isn't sunny."], ["4", "It's cold and windy. It isn't rainy."]], "exitQ": "Tell me about your things and your week!", "exitLevels": [["2", "It's my hat. The hat is on the chair."], ["3", "It's her ball. I play football in the park."], ["4", "It's our school. I've got PE on Friday."]], "courses": [{"id": "2", "name": "2º", "title": "my · your · 's · in · on · at", "rule": "[[my]] = mío · [[your]] = tuyo · Lisa[['s]] = de Lisa · [[in]] dentro · [[on]] encima · [[at]] school / home", "items": [{"t": "Possessive", "e": "👆 👕", "q": "It's ___ T-shirt.", "a": "It's [[my]] T-shirt."}, {"t": "Possessive", "e": "👉 🧢", "q": "It's ___ hat.", "a": "It's [[your]] hat."}, {"t": "Possessive", "e": "👧 Lisa 🕶️", "q": "They're ___ glasses.", "a": "They're Lisa[['s]] glasses."}, {"t": "Possessive", "e": "👦 Jack 👟", "q": "They're ___ trainers.", "a": "They're Jack[['s]] trainers."}, {"t": "at · in · on", "e": "🧦 📦", "q": "The socks are ___ the box.", "a": "The socks are [[in]] the box."}, {"t": "at · in · on", "e": "🧢 🪑", "q": "The hat is ___ the chair.", "a": "The hat is [[on]] the chair."}, {"t": "at · in · on", "e": "👢 🛏️", "q": "The boots are ___ the bed.", "a": "The boots are [[on]] the bed."}, {"t": "at · in · on", "e": "🏫", "q": "I'm ___ school.", "a": "I'm [[at]] school."}, {"t": "at · in · on", "e": "🏠", "q": "I'm ___ home.", "a": "I'm [[at]] home."}]}, {"id": "3", "name": "3º", "title": "his · her · 's · in · on · at", "rule": "[[his]] = de él · [[her]] = de ella · Hassan[['s]] · [[in]] the park / pool · [[on]] + día · [[at]] the weekend", "items": [{"t": "Possessive", "e": "👦 Tom 🚲", "q": "It's ___ bike.", "a": "It's [[his]] bike."}, {"t": "Possessive", "e": "👧 Ana 🏀", "q": "It's ___ ball.", "a": "It's [[her]] ball."}, {"t": "Possessive", "e": "👦 Hassan 🛼", "q": "They're ___ rollerblades.", "a": "They're Hassan[['s]] rollerblades."}, {"t": "Possessive", "e": "👆 🏒", "q": "It's ___ hockey stick.", "a": "It's [[my]] hockey stick."}, {"t": "at · in · on", "e": "🏊", "q": "I swim ___ the swimming pool.", "a": "I swim [[in]] the swimming pool."}, {"t": "at · in · on", "e": "⚽ 🌳", "q": "I play football ___ the park.", "a": "I play football [[in]] the park."}, {"t": "at · in · on", "e": "🏒 📅", "q": "I play hockey ___ Saturday.", "a": "I play hockey [[on]] Saturday."}, {"t": "at · in · on", "e": "🛼", "q": "I rollerblade ___ the weekend.", "a": "I rollerblade [[at]] the weekend."}, {"t": "Correct it", "e": "👧 Ana 🚲", "q": "It's his bike.", "a": "It's [[her]] bike."}]}, {"id": "4", "name": "4º", "title": "our · his · her · on · in · at", "rule": "[[on]] + día · [[in]] + the morning / afternoon · [[at]] + hora · [[our]] = nuestro", "items": [{"t": "at · in · on", "e": "📅", "q": "I've got maths ___ Monday.", "a": "I've got maths [[on]] Monday."}, {"t": "at · in · on", "e": "🌅", "q": "I've got art ___ the morning.", "a": "I've got art [[in]] the morning."}, {"t": "at · in · on", "e": "🌇", "q": "I've got PE ___ the afternoon.", "a": "I've got PE [[in]] the afternoon."}, {"t": "at · in · on", "e": "🕘", "q": "I've got English ___ nine o'clock.", "a": "I've got English [[at]] nine o'clock."}, {"t": "at · in · on", "e": "🕐", "q": "School finishes ___ two o'clock.", "a": "School finishes [[at]] two o'clock."}, {"t": "Possessive", "e": "👧 Natalie 📋", "q": "It's ___ timetable.", "a": "It's [[her]] timetable. / It's Natalie[['s]] timetable."}, {"t": "Possessive", "e": "👦 Tom 🎒", "q": "It's ___ schoolbag.", "a": "It's [[his]] schoolbag."}, {"t": "Possessive", "e": "👫 we 🏫", "q": "It's ___ school.", "a": "It's [[our]] school."}, {"t": "Correct it", "e": "", "q": "I've got music in Wednesday.", "a": "I've got music [[on]] Wednesday."}]}], "sub": "Possessives · at/in/on · Desdoble 1 · 2º · 3º · 4º · C.R.A. Jimena Muñiz"}, "2": {"advanced": true, "helloLevels": [["5", "Good morning, teacher! I'm fine, thanks. How are you?"], ["6", "Good morning! I'm great, thanks. What about you?"]], "moodLevels": [["5", "I'm happy. I'm not tired."], ["6", "I'm happy because it's sunny. I'm not tired."]], "weatherLevels": [["5", "It's sunny and warm. It isn't cold."], ["6", "Today it's cool and windy, but it isn't freezing. It's about twelve degrees."]], "exitQ": "Tell me about your things and your week!", "exitLevels": [["5", "I walk my dog in the evening. My birthday is in May."], ["6", "I watch TV at night. It's my brother's favourite film."]], "courses": [{"id": "5", "name": "5º", "title": "their · our · on · in · at", "rule": "[[on]] día / fecha · [[in]] mes / the evening / my free time · [[at]] night / the weekend · [[their]] = de ellos", "items": [{"t": "at · in · on", "e": "🌆 🐕", "q": "I walk the dog ___ the evening.", "a": "I walk the dog [[in]] the evening."}, {"t": "at · in · on", "e": "🌙 📺", "q": "I watch TV ___ night.", "a": "I watch TV [[at]] night."}, {"t": "at · in · on", "e": "🏓", "q": "I play table tennis ___ Sunday.", "a": "I play table tennis [[on]] Sunday."}, {"t": "at · in · on", "e": "🚲", "q": "I ride my bike ___ the weekend.", "a": "I ride my bike [[at]] the weekend."}, {"t": "at · in · on", "e": "🎂", "q": "My birthday is ___ October.", "a": "My birthday is [[in]] October."}, {"t": "at · in · on", "e": "🎂", "q": "My birthday is ___ the 25th of October.", "a": "My birthday is [[on]] the 25th of October."}, {"t": "Possessive", "e": "👦 Phil 🐕", "q": "It's ___ dog.", "a": "It's [[his]] dog. / It's Phil[['s]] dog."}, {"t": "Possessive", "e": "👧 Kate 🎸", "q": "It's ___ guitar.", "a": "It's [[her]] guitar. / It's Kate[['s]] guitar."}, {"t": "Possessive", "e": "👫 they 🏓", "q": "It's ___ table tennis bat.", "a": "It's [[their]] table tennis bat."}, {"t": "Correct it", "e": "", "q": "This is Tims guitar.", "a": "This is Tim[['s]] guitar."}]}, {"id": "6", "name": "6º", "title": "its · their · s' · at · in · on", "rule": "[[its]] = de una cosa / animal · [[it's]] = it is · my parents[[']] car · [[at]] the cinema · [[on]] TV", "items": [{"t": "at · in · on", "e": "📰 🌅", "q": "I always watch the news ___ the morning.", "a": "I always watch the news [[in]] the morning."}, {"t": "at · in · on", "e": "😂 📅", "q": "I sometimes watch comedies ___ Friday.", "a": "I sometimes watch comedies [[on]] Friday."}, {"t": "at · in · on", "e": "👻 🌙", "q": "I never watch horror films ___ night.", "a": "I never watch horror films [[at]] night."}, {"t": "at · in · on", "e": "🎬 🍿", "q": "I watch action films ___ the cinema.", "a": "I watch action films [[at]] the cinema."}, {"t": "at · in · on", "e": "📺", "q": "I watch sports programmes ___ TV.", "a": "I watch sports programmes [[on]] TV."}, {"t": "Possessive", "e": "🐕 🦴", "q": "The dog has got a bone. It's ___ bone.", "a": "It's [[its]] bone."}, {"t": "Possessive", "e": "👦👧 Tim & Clare 🎬", "q": "It's ___ favourite film.", "a": "It's [[their]] favourite film."}, {"t": "Possessive", "e": "👨👩 🚗", "q": "It's my ___ car. (parents)", "a": "It's my parents[[']] car."}, {"t": "its / it's", "e": "", "q": "___ a horror film. ___ trailer is scary.", "a": "[[It's]] a horror film. [[Its]] trailer is scary."}, {"t": "Correct it", "e": "", "q": "Its Clare's favourite film.", "a": "[[It's]] Clare's favourite film."}]}], "sub": "Possessives · at/in/on · Desdoble 2 · 5º · 6º · C.R.A. Jimena Muñiz"}};
+let dsd="1"; try{const v=localStorage.getItem("mcg-dsd"); if(ALL[v]) dsd=v}catch(e){}
+let CFG=ALL[dsd];
+
+const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const NUMW=["","first","second","third","fourth","fifth","sixth","seventh","eighth","ninth","tenth","eleventh","twelfth","thirteenth","fourteenth","fifteenth","sixteenth","seventeenth","eighteenth","nineteenth","twentieth","twenty-first","twenty-second","twenty-third","twenty-fourth","twenty-fifth","twenty-sixth","twenty-seventh","twenty-eighth","twenty-ninth","thirtieth","thirty-first"];
+const ord=n=>n+((n%100>=11&&n%100<=13)?"th":({1:"st",2:"nd",3:"rd"}[n%10]||"th"));
+const season=m=>[11,0,1].includes(m)?"winter":[2,3,4].includes(m)?"spring":[5,6,7].includes(m)?"summer":"autumn";
+
+const MOODS=[["😀","happy"],["😢","sad"],["😴","tired"],["😠","angry"],["🤩","excited"],["😋","hungry"],["🤒","ill"],["😌","calm"]];
+const AEMET="https://www.aemet.es/en/eltiempo/prediccion/municipios/grafica/todas/corullon-id24059";
+const todayKey=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+let AUTO=null;
+function autoNow(){if(!AUTO||AUTO.date!==todayKey()||!AUTO.hours)return null;const ks=Object.keys(AUTO.hours).map(Number).sort((a,b)=>a-b);if(!ks.length)return null;const h=new Date().getHours();let k=ks[0];for(const x of ks){if(x<=h)k=x}return {t:Math.round(AUTO.hours[k]),h:k}}
+(async()=>{try{const db=await window.claude?.use?.("db");if(!db)return;db.doc("weather/corullon").onSnapshot(sn=>{AUTO=sn.exists?sn.data():null;if(STEPS[state.step].id==="weather")render()},()=>{})}catch(e){}})();
+let corT=null; try{const v=JSON.parse(localStorage.getItem("mc-corullon")||"null"); if(v&&v.d===todayKey()) corT=v.t}catch(e){}
+const saveT=()=>{try{localStorage.setItem("mc-corullon",JSON.stringify({d:todayKey(),t:corT}))}catch(e){}};
+const tWord=t=>t<=0?"freezing":t<=8?"cold":t<=15?"cool":t<=24?"warm":t<=32?"hot":"boiling";
+const NUMS=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+const TENS={20:"twenty",30:"thirty",40:"forty"};
+const nWord=n=>{const a=Math.abs(n);let w=a<20?NUMS[a]:TENS[a-a%10]+(a%10?"-"+NUMS[a%10]:"");return (n<0?"minus ":"")+w};
+function corBanner(){
+  const au=autoNow(); const cur=corT!==null?corT:(au?au.t:null); const has=cur!==null, w=has?tWord(cur):"";
+  const say=!has?"Cargando AEMET… o ajústala con − / +":CFG.advanced
+    ?`In Corullón it's ${nWord(cur)} degree${Math.abs(cur)===1?"":"s"}. It's <span class="pos">${w}</span>.`
+    :`In Corullón it's ${nWord(cur)} degree${Math.abs(cur)===1?"":"s"}.${["cold","freezing"].includes(w)?' It\'s <span class="pos">cold</span>.':["hot","boiling"].includes(w)?' It\'s <span class="pos">hot</span>.':""}`;
+  return `<div class="banner"><div class="bplace">📍 Corullón<small>${corT!==null?"ajustada a mano":au?`AEMET · ${au.h}:00`:"today"}</small></div>
+    <div class="btemp"><button type="button" id="tMinus" aria-label="Bajar un grado">−</button><b>${has?cur:"–"}°C</b><button type="button" id="tPlus" aria-label="Subir un grado">+</button></div>
+    <div class="bsay">${say}</div>
+    ${corT!==null&&au?`<button type="button" class="baemet" id="tAuto">↺ AEMET</button>`:""}<a class="baemet" href="${AEMET}" target="_blank" rel="noopener">AEMET ↗</a></div>`;
+}
+const DIALOGS={"2": [["T", "{G}, class! 👋"], ["S", "{G}, teacher!"], ["T", "How are you today?"], ["S", "I'm fine, thank you. / I'm happy! / I'm tired."], ["T", "What's the weather like?"], ["S", "It's sunny. / It's cloudy. / It's rainy."], ["T", "Great! What are you wearing?"], ["S", "I'm wearing a T-shirt. / I've got trainers."], ["T", "Very good! Let's start!"], ["S", "Yes! 🎉"]], "3": [["T", "{G}, class! How are you today?"], ["S", "I'm fine, thank you. And you?"], ["T", "I'm very well, thanks. What's your name?"], ["S", "My name is …"], ["T", "Nice to meet you! Can you ride a bike?"], ["S", "Yes, I can. / No, I can't."], ["T", "Can you play hockey?"], ["S", "Yes, I can. / No, I can't."], ["T", "Fantastic! Let's start!"]], "4": [["T", "{G}, class! How are you?"], ["S", "I'm fine, thanks. And you?"], ["T", "I'm great, thank you. What day is it today?"], ["S", "It's {D}."], ["T", "What subjects have you got today?"], ["S", "I've got maths and English. / I've got PE."], ["T", "Have you got art today?"], ["S", "Yes, I have. / No, I haven't."], ["T", "OK! Let's start!"]], "5": [["T", "{G}, everyone! How are you today?"], ["S", "I'm great, thanks. How are you?"], ["T", "I'm fine, thank you. What do you do in your free time?"], ["S", "I play football. / I walk the dog. / I listen to music."], ["T", "Do you play video games at the weekend?"], ["S", "Yes, I do. / No, I don't."], ["T", "What do you do in the evening?"], ["S", "I watch TV in the evening. / I read comics."], ["T", "Sounds good! Let's start!"]], "6": [["T", "{G}, everyone! How's it going?"], ["S", "Not bad, thanks. I'm a bit tired. What about you?"], ["T", "I'm great, thanks. What do you usually watch on TV?"], ["S", "I usually watch comedies because they're funny."], ["T", "Do you ever watch horror films?"], ["S", "Yes, sometimes. / No, I never watch horror films."], ["T", "What's your favourite film?"], ["S", "My favourite film is … because it's exciting."], ["T", "Interesting! Let's start!"]]};
+function moodBox(){const m=state.mood;
+  return `<div class="mgrid">${MOODS.map(([e,w])=>`<button type="button" class="mt ${m===w?"on":""}" data-m="${w}"><span>${e}</span>${w}<b>${state.moodCount[w]||0}</b></button>`).join("")}</div>
+  ${m?`<div class="mans">I'm <span class="pos">${m}</span>. <span class="neg">I'm not ${m==="tired"?"sad":"tired"}</span>.</div>`:""}
+  <div class="mlv">${CFG.moodLevels.map(r=>{const c=CFG.courses.find(x=>x.id===r[0]);return `<span style="--lc:var(--c${c.id})"><b>${esc(c.name)}</b> ${esc(r[1])}</span>`}).join("")}</div>`}
+function helloScene(greet,now){
+  const cid=state.hcourse&&CFG.courses.some(x=>x.id===state.hcourse)?state.hcourse:CFG.courses[0].id; state.hcourse=cid;
+  const lines=DIALOGS[cid], pos=state.hpos, sw=state.hswap;
+  const who=w=>(w==="T")!==sw?{n:"Teacher",ic:"👩‍🏫",cls:"t"}:{n:"Pupils",ic:"🧒",cls:"s"};
+  const txt=l=>l.replace(/\{G\}/g,greet).replace(/\{D\}/g,DAYS[now.getDay()]);
+  const bub=(l,i)=>{const w=who(l[0]);const parts=txt(l[1]).split(" / ");
+    return `<div class="bub ${w.cls} ${i===pos?"now":""}" ${i===pos&&hTimer?`style="--dur:${hDelay(l)}ms"`:""}><span class="who">${w.ic} ${w.n}</span>${parts.length>1?`<div class="opts">${parts.map(p=>`<span>${esc(p)}</span>`).join("")}</div>`:`<div class="say">${esc(parts[0])}</div>`}${i===moodIdx(lines)?moodBox():""}${i===pos&&hTimer?`<i class="bar"></i>`:""}</div>`};
+  const done=pos>=lines.length-1, nxt=done?null:who(lines[pos+1][0]);
+  return `<p class="hint">SALUDO · diálogo automático profesor ⇄ alumnos (barra espaciadora = pausa)</p>
+  <div class="ctabs">${CFG.courses.map(x=>`<button type="button" style="--lc:var(--c${x.id})" class="${x.id===cid?"on":""}" data-hc="${x.id}">${esc(x.name)}</button>`).join("")}</div>
+  <div class="chat" id="chat">${pos<0?`<div class="bub empty">👋 ${esc(greet)}!</div>`:lines.slice(0,pos+1).map(bub).join("")}</div>
+  <div class="row">
+    ${done?`<button class="btn" id="hAgain" type="button">↺ Otra vez</button>`:`<button class="btn" id="hPlay" type="button">${hTimer?"⏸ Pausa":pos===moodIdx(lines)?"▶ Seguir con el saludo":"▶ Seguir"}</button><button class="btn ghost" id="hNext" type="button">Siguiente ⏭</button>`}
+    <div class="speed" role="group" aria-label="Velocidad">${[["lento",1.5],["normal",1],["rápido",0.65]].map(([n,f])=>`<button type="button" class="${state.hspeed===f?"on":""}" data-sp="${f}">${n}</button>`).join("")}</div>
+    <button class="btn ghost" id="hSwap" type="button">⇄ Cambiar papeles</button>
+  </div>
+  ${pos===moodIdx(lines)&&!hTimer?`<p class="hint">😀 Cada alumno toca su cara (suma un voto). Después, Seguir.</p>`:""}
+  <p class="hint">${sw?"Ahora pregunta un alumno y responde el profe (o otro alumno).":"Las respuestas con varias opciones: cada alumno elige la suya."}</p>`;
+}
+const WEATHER_PLUS=[["🌤️","warm"],["🍃","cool"],["🧊","freezing"],["🔥","boiling"]];
+const TEMPS=["cold","hot","warm","cool","freezing","boiling"];
+const SCALE=[["-5°","freezing","🧊"],["5°","cold","🥶"],["12°","cool","🍃"],["20°","warm","🌤️"],["28°","hot","🥵"],["38°","boiling","🔥"]];
+const WEATHER=[["☀️","sunny"],["☁️","cloudy"],["🌧️","rainy"],["💨","windy"],["❄️","snowy"],["🌫️","foggy"],["🥶","cold"],["🥵","hot"]];
+
+const state={step:0,mood:null,moodCount:{},weather:[],day:null,month:null,dateShown:false,course:CFG.courses[0].id,shown:{},deck:{},score:{A:0,B:0},hpos:-1,hswap:false,hcourse:null,hspeed:1};
+
+const SONGS=[["https://www.youtube.com/watch?v=26gvR2GYMJ4","Song 1"],["https://www.youtube.com/watch?v=6r3NdUC5g5g","Song 2"],["https://www.youtube.com/watch?v=8lrtTd-JfG8","Song 3"]];
+const GAMES=[["https://www.twinkl.co.uk/learn-and-go/portal/resource/tg-ga-178-whats-the-time-mr-wolf-game","🐺","What's the time, Mr Wolf?","o'clock · half past"],["https://www.twinkl.co.uk/learn-and-go/portal/resource/5-minute-intervals-time-telling-game-t-m-1732121292","🕔","5-minute intervals","past · to"]];
+const linkCard=(u,ic,t,sub)=>`<a class="lk" href="${u}" target="_blank" rel="noopener"><span class="ic">${ic}</span><span>${esc(t)}<small>${esc(sub)} ↗</small></span></a>`;
+const NUM=["twelve","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"];
+function timeWords(d){let h=d.getHours()%12,m=Math.round(d.getMinutes()/5)*5;if(m===60){m=0;h=(h+1)%12}
+  const H=NUM[h],N=NUM[(h+1)%12];
+  if(m===0)return `It's ${H} o'clock.`; if(m===15)return `It's quarter past ${H}.`; if(m===30)return `It's half past ${H}.`; if(m===45)return `It's quarter to ${N}.`;
+  const mw=x=>x===20?"twenty":x===25?"twenty-five":NUM[x];
+  return m<30?`It's ${mw(m)} past ${H}.`:`It's ${mw(60-m)} to ${N}.`;}
+const STEPS=[
+  {id:"hello",label:"Hello"},
+  {id:"date",label:"Date"},
+  {id:"weather",label:"Weather"},
+  {id:"time",label:"Time"},
+  {id:"review",label:"Grammar cards"},
+  {id:"bye",label:"Goodbye"}
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=s=>esc(s).replace(/\[\[(.+?)\]\]/g,'<span class="mark">$1</span>');
+
+function levels(rows){
+  return `<div class="levels">${rows.map(r=>{const c=CFG.courses.find(x=>x.id===r[0]);return `<div class="lv" style="--lc:var(--c${c.id})"><h4>${esc(c.name)}</h4><p>${esc(r[1])}</p></div>`}).join("")}</div>`;
+}
+
+function renderDsd(){
+  document.querySelectorAll("[data-ds]").forEach(b=>b.classList.toggle("on",b.dataset.ds===dsd));
+  $("#sub").textContent=CFG.sub;
+}
+document.querySelectorAll("[data-ds]").forEach(b=>b.onclick=()=>{
+  if(b.dataset.ds===dsd) return; dsd=b.dataset.ds; CFG=ALL[dsd];
+  try{localStorage.setItem("mcg-dsd",dsd)}catch(e){}
+  state.course=CFG.courses[0].id; go(STEPS.length);
+});
+function renderSteps(){
+  renderDsd();
+  $("#steps").innerHTML=STEPS.map((s,i)=>`<button type="button" class="${i===state.step?"on":""}" data-i="${i}">${i+1}. ${s.label}</button>`).join("");
+  $("#steps").querySelectorAll("button").forEach(b=>b.onclick=()=>go(+b.dataset.i));
+  $("#prev").disabled=state.step===0; $("#next").textContent=state.step===STEPS.length-1?"Start again ↺":"Next →";
+}
+
+function getDeck(c){
+  if(!state.deck[c.id]){const o=c.items.map((_,k)=>k);for(let k=o.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[o[k],o[r]]=[o[r],o[k]]}state.deck[c.id]={order:o,pos:-1,open:false}}
+  return state.deck[c.id];
+}
+function render(){
+  renderSteps();
+  const now=new Date(), h=now.getHours();
+  const greet=h<14?"Good morning":"Good afternoon";
+  const sc=$("#scene"); let html="";
+  const id=STEPS[state.step].id;
+
+  if(id==="hello"){ html=helloScene(greet,now); }
+
+  if(id==="mood"){
+    const m=state.mood;
+    let ans="I'm …";
+    if(m){ans=`I'm <span class="pos">${m}</span>.`;
+      const other=MOODS.find(x=>x[1]!==m&&x[1]!=="ill")[1];
+      ans+=` <span class="neg">I'm not ${m==="tired"?"sad":"tired"}</span>.`;}
+    html=`<p class="hint">ESTADO DE ÁNIMO · toca una cara (cada toque suma un voto)</p><h1 class="q">How are you today?</h1>
+    <div class="grid">${MOODS.map(([e,w])=>`<button type="button" class="tile ${state.mood===w?"on":""}" data-m="${w}"><span class="em">${e}</span>${w}<span class="count">${state.moodCount[w]||0}</span></button>`).join("")}</div>
+    <div class="answer">${ans}</div>
+    ${levels(CFG.moodLevels)}
+    <div class="row"><button class="btn ghost" id="moodReset" type="button">Borrar votos</button></div>`;
+  }
+
+  if(id==="date"){
+    const d=now.getDay(), mo=now.getMonth(), n=now.getDate(), y=now.getFullYear();
+    const yd=new Date(now); yd.setDate(n-1); const tm=new Date(now); tm.setDate(n+1);
+    html=`<p class="hint">FECHA · que adivinen; la buena se pone en verde</p><h1 class="q">What day is it today?</h1>
+    <div class="grid small">${[1,2,3,4,5,6,0].map(i=>`<button type="button" class="tile ${state.day===i?(i===d?"right":"wrong"):""}" data-d="${i}">${DAYS[i]}</button>`).join("")}</div>
+    <h1 class="q" style="font-size:clamp(1.6rem,4vw,2.6rem)">What month is it?</h1>
+    <div class="grid small">${MONTHS.map((x,i)=>`<button type="button" class="tile ${state.month===i?(i===mo?"right":"wrong"):""}" data-mo="${i}">${x}</button>`).join("")}</div>
+    <p class="hint">🎵 DAYS OF THE WEEK · canción (se abre en YouTube)</p>
+    <div class="links">${SONGS.map(([u,t])=>linkCard(u,"▶️","Days of the week",t)).join("")}</div>
+    <div class="row"><button class="btn" id="showDate" type="button">${state.dateShown?"Ocultar":"Mostrar"} la fecha completa</button></div>
+    ${state.dateShown?`<div class="answer">Today is <span class="pos">${DAYS[d]}</span>, the ${ord(n)} of ${MONTHS[mo]}, ${y}.</div>
+    ${CFG.advanced?`<div class="levels">
+      <div class="lv" style="--lc:var(--teal)"><h4>Yesterday was…</h4><p>${DAYS[yd.getDay()]}, the ${NUMW[yd.getDate()]} of ${MONTHS[yd.getMonth()]}.</p></div>
+      <div class="lv" style="--lc:var(--accent)"><h4>Tomorrow is…</h4><p>${DAYS[tm.getDay()]}, the ${NUMW[tm.getDate()]} of ${MONTHS[tm.getMonth()]}.</p></div>
+      <div class="lv" style="--lc:var(--sun)"><h4>Season</h4><p>It's ${season(mo)}.</p></div></div>`
+    :`<div class="levels">
+      <div class="lv" style="--lc:var(--sun)"><h4>Number</h4><p>It's the ${ord(n)} (${NUMW[n]}).</p></div>
+      <div class="lv" style="--lc:var(--teal)"><h4>Tomorrow is…</h4><p>${DAYS[tm.getDay()]}.</p></div>
+      <div class="lv" style="--lc:var(--accent)"><h4>Season</h4><p>It's ${season(mo)}.</p></div></div>`}`:""}`;
+  }
+
+  if(id==="weather"){
+    const ws=state.weather; let ans="It's …";
+    if(ws.length){
+      const pos=ws.length===1?ws[0]:ws.slice(0,-1).join(", ")+" and "+ws[ws.length-1];
+      const hasT=ws.some(w=>TEMPS.includes(w)); const notW=WEATHER.map(x=>x[1]).find(w=>!ws.includes(w)&&!(hasT&&TEMPS.includes(w)));
+      ans=`It's <span class="pos">${pos}</span>. <span class="neg">It isn't ${notW}</span>.`;
+    }
+    html=`${corBanner()}<p class="hint">EL TIEMPO · se pueden marcar varias (sunny + cold…)</p><h1 class="q">What's the weather like today?</h1>
+    <div class="grid">${(CFG.advanced?WEATHER.concat(WEATHER_PLUS):WEATHER).map(([e,w])=>`<button type="button" class="tile ${ws.includes(w)?"on":""}" data-w="${w}"><span class="em">${e}</span>${w}</button>`).join("")}</div>
+    ${CFG.advanced?`<p class="hint">🌡️ HOW HOT IS IT? · toca la temperatura</p><div class="scale">${SCALE.map(([d,w,e])=>`<button type="button" class="${ws.includes(w)?"on":""}" data-w="${w}"><span>${e}</span><b>${d}</b>${w}</button>`).join("")}</div>`:""}
+    <div class="answer">${ans}</div>${levels(CFG.weatherLevels)}`;
+  }
+
+  if(id==="time"){
+    const hh=now.getHours(), mm=now.getMinutes();
+    html=`<p class="hint">LA HORA · que la digan antes de mostrarla</p><h1 class="q">What time is it?</h1>
+    <div class="clock">${String(hh%12||12)}:${String(mm).padStart(2,"0")}</div>
+    <div class="row"><button class="btn" id="showTime" type="button">${state.timeShown?"Ocultar":"Mostrar"} en palabras</button></div>
+    ${state.timeShown?`<div class="answer">${timeWords(now)}</div>`:""}
+    <p class="hint">🎲 JUEGOS (se abren en Twinkl)</p>
+    <div class="links">${GAMES.map(g=>linkCard(...g)).join("")}</div>`;
+  }
+
+  if(id==="review"){
+    const c=CFG.courses.find(x=>x.id===state.course);
+    const d=getDeck(c), it=d.pos>=0?c.items[d.order[d.pos]]:null;
+    html=`<p class="hint">REPASO · possessives y at / in / on · saca una carta, que la digan en voz alta y revela</p>
+    <div class="ctabs">${CFG.courses.map(x=>`<button type="button" style="--lc:var(--c${x.id})" class="${x.id===state.course?"on":""}" data-c="${x.id}">${esc(x.name)} · ${esc(x.title)}</button>`).join("")}</div>
+    <div class="rule" style="--lc:var(--c${c.id})">${fmt(c.rule)}</div>
+    <div class="deck" style="--lc:var(--c${c.id})">
+      ${it?`<div class="bigcard"><span class="tag">${esc(it.t)}</span>${it.e?`<div class="em">${esc(it.e)}</div>`:""}${it.q!=="…"||!it.e?`<div class="p">${esc(it.q)}</div>`:""}
+        ${d.open?`<div class="a">${fmt(it.a)}</div>`:""}</div>`
+      :`<div class="bigcard back"><div class="em">🃏</div><div class="p">${c.items.length} cards · my · his · her · at · in · on</div></div>`}
+      <div class="prog">${c.items.map((_,k)=>`<i class="${k<=d.pos?"done":""}"></i>`).join("")}</div>
+      <div class="row">
+        ${it&&!d.open?`<button class="btn" id="reveal" type="button">Ver respuesta</button>`:""}
+        ${d.pos<c.items.length-1?`<button class="btn ${it&&!d.open?"ghost":""}" id="draw" type="button">🎲 ${it?"Siguiente carta":"Sacar carta"}</button>`:`<button class="btn ghost" id="shuffle" type="button">↺ Barajar otra vez</button>`}
+      </div>
+    </div>
+    <div class="teams">${["A","B"].map(t=>`<div class="team">Team ${t} <b>${state.score[t]}</b><button type="button" data-pt="${t}">+1</button></div>`).join("")}<button class="btn ghost" id="sReset" type="button">0 · 0</button></div>`;
+  }
+
+  if(id==="bye"){
+    const tm=new Date(now); tm.setDate(now.getDate()+1);
+    html=`<p class="hint">CIERRE</p><h1 class="q">${esc(CFG.exitQ)}</h1>
+    ${levels(CFG.exitLevels)}
+    <div class="answer">Goodbye, class! See you soon! 👋</div>`;
+  }
+
+  sc.innerHTML=html; bind();
+}
+
+function bind(){
+  const sc=$("#scene");
+  sc.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const w=b.dataset.m;state.mood=w;state.moodCount[w]=(state.moodCount[w]||0)+1;render()});
+  const mr=$("#moodReset"); if(mr) mr.onclick=()=>{state.moodCount={};state.mood=null;render()};
+  sc.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{state.day=+b.dataset.d;render()});
+  sc.querySelectorAll("[data-mo]").forEach(b=>b.onclick=()=>{state.month=+b.dataset.mo;render()});
+  const st=$("#showTime"); if(st) st.onclick=()=>{state.timeShown=!state.timeShown;render()};
+  const tm_=$("#tMinus"), tp_=$("#tPlus");
+  const base=()=>corT!==null?corT:(autoNow()?.t??10);
+  if(tm_) tm_.onclick=()=>{corT=base()-1;saveT();render()};
+  if(tp_) tp_.onclick=()=>{corT=base()+1;saveT();render()};
+  const ta_=$("#tAuto"); if(ta_) ta_.onclick=()=>{corT=null;saveT();render()};
+  sc.querySelectorAll("[data-hc]").forEach(x=>x.onclick=()=>{state.hcourse=x.dataset.hc;hStart()});
+  const hn=$("#hNext"); if(hn) hn.onclick=helloNext;
+  const hp=$("#hPlay"); if(hp) hp.onclick=()=>{if(hTimer){hStop();render()}else{state.moodGo=true;hSchedule();render()}};
+  const ha=$("#hAgain"); if(ha) ha.onclick=hStart;
+  const hs=$("#hSwap"); if(hs) hs.onclick=()=>{state.hswap=!state.hswap;hStart()};
+  sc.querySelectorAll("[data-sp]").forEach(x=>x.onclick=()=>{state.hspeed=+x.dataset.sp;if(hTimer)hSchedule();render()});
+  const ch=$("#chat"); if(ch) ch.lastElementChild&&ch.lastElementChild.scrollIntoView({block:"nearest"});
+  const sd=$("#showDate"); if(sd) sd.onclick=()=>{state.dateShown=!state.dateShown;render()};
+  sc.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{const w=b.dataset.w;state.weather=state.weather.includes(w)?state.weather.filter(x=>x!==w):[...state.weather,w];render()});
+  sc.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{state.course=b.dataset.c;render()});
+  sc.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{state.shown[b.dataset.k]=!state.shown[b.dataset.k];render()});
+  const cc=CFG.courses.find(x=>x.id===state.course);
+  const dr=$("#draw"); if(dr) dr.onclick=()=>{const d=getDeck(cc);d.pos++;d.open=false;render()};
+  const rv=$("#reveal"); if(rv) rv.onclick=()=>{getDeck(cc).open=true;render()};
+  const sh=$("#shuffle"); if(sh) sh.onclick=()=>{delete state.deck[cc.id];render()};
+  sc.querySelectorAll("[data-pt]").forEach(x=>x.onclick=()=>{state.score[x.dataset.pt]++;render()});
+  const sr=$("#sReset"); if(sr) sr.onclick=()=>{state.score={A:0,B:0};render()};
+  const aa=$("#allAns"); if(aa) aa.onclick=()=>{const c=CFG.courses.find(x=>x.id===state.course);c.items.forEach((_,i)=>state.shown[c.id+"-"+i]=true);render()};
+}
+
+let hTimer=null;
+const isMoodQ=t=>/how are you|how's it going/i.test(t);
+function moodIdx(L){for(let i=0;i<L.length-1;i++){if(L[i][0]==="T"&&isMoodQ(L[i][1]))return i+1}return -1}
+function hDelay(l){const base=l[0]==="T"?3200:5500;const words=l[1].split(/\s+/).length;return Math.round((base+words*180)*(state.hspeed||1))}
+function hStop(){if(hTimer){clearTimeout(hTimer);hTimer=null}}
+function hSchedule(){hStop();const L=DIALOGS[state.hcourse]||[];if(STEPS[state.step].id!=="hello"||state.hpos>=L.length-1)return;
+  if(state.hpos>=0&&state.hpos===moodIdx(L)&&!state.moodGo){return}
+  state.moodGo=false;
+  const wait=state.hpos<0?900:hDelay(L[state.hpos]);hTimer=setTimeout(()=>{hTimer=null;state.hpos++;render();hSchedule();render()},wait)}
+function hStart(){state.hpos=-1;state.mood=null;state.moodCount={};hSchedule();render()}
+function helloNext(){const L=DIALOGS[state.hcourse]||[];if(state.hpos<L.length-1){state.hpos++;const run=!!hTimer;hStop();render();if(run){hSchedule();render()}}}
+function go(i){
+  if(i>=STEPS.length){ // reinicio
+    Object.assign(state,{step:0,mood:null,moodCount:{},weather:[],day:null,month:null,dateShown:false,timeShown:false,shown:{},deck:{},score:{A:0,B:0},hpos:-1,hswap:false});
+  } else state.step=Math.max(0,i);
+  hStop(); render(); $("main").scrollTop=0;
+  if(STEPS[state.step].id==="hello"&&state.hpos<0){hStart()}
+}
+$("#prev").onclick=()=>go(state.step-1);
+$("#next").onclick=()=>go(state.step+1);
+document.addEventListener("keydown",e=>{if(e.key===" "&&STEPS[state.step].id==="hello"&&!e.target.closest("button")){e.preventDefault();if(hTimer)hStop();else{state.moodGo=true;hSchedule()}render();return}if(e.key==="ArrowRight")go(state.step+1);if(e.key==="ArrowLeft"&&state.step>0)go(state.step-1)});
+
+// temporizador 5 min
+let left=300,tick=null;
+function drawT(){const m=Math.floor(left/60),s=left%60;$("#tm").textContent=m+":"+String(s).padStart(2,"0");$("#timer").classList.toggle("end",left<=30)}
+$("#tPlay").onclick=()=>{
+  if(tick){clearInterval(tick);tick=null;$("#tPlay").textContent="▶ Seguir";return}
+  if(left<=0)left=300;
+  tick=setInterval(()=>{left--;drawT();if(left<=0){clearInterval(tick);tick=null;$("#tPlay").textContent="▶ Empezar"}},1000);
+  $("#tPlay").textContent="⏸ Pausa";
+};
+$("#tReset").onclick=()=>{clearInterval(tick);tick=null;left=300;drawT();$("#tPlay").textContent="▶ Empezar"};
+drawT(); render(); if(STEPS[state.step].id==="hello") hStart();
+</script>
+
+
+</body></html>

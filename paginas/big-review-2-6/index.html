@@ -1,0 +1,461 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Big Review 2º–6º</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* Layout: barra superior (estaciones + temporizador) · escena grande para proyectar · marcador de equipos y navegación abajo */
+:root{
+  --bg:#eaf2f6; --surface:#ffffff; --ink:#15324a; --muted:#5b7488; --line:#cddbe5;
+  --accent:#f26b3a; --teal:#1f9688; --sun:#f5b521; --ok:#2e9e5b; --bad:#d9443b; --violet:#6d5bd0;
+  --display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1c28; --surface:#16293a; --ink:#e6f0f6; --muted:#9db3c4; --line:#294257;
+  --accent:#ff8a5c; --teal:#3cc2b1; --sun:#ffcb4d; --ok:#4cc27c; --bad:#ff6b61; --violet:#a597ff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1c28; --surface:#16293a; --ink:#e6f0f6; --muted:#9db3c4; --line:#294257;
+  --accent:#ff8a5c; --teal:#3cc2b1; --sun:#ffcb4d; --ok:#4cc27c; --bad:#ff6b61; --violet:#a597ff; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;display:flex;flex-direction:column;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font-family:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:12px;border-bottom:2px solid var(--line)}
+.brand{font-family:var(--display);font-weight:700;font-size:1.15rem;margin-right:auto}
+.brand small{display:block;font-family:var(--body);font-weight:700;font-size:.72rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps button{border:2px solid var(--lc,var(--line));background:var(--surface);border-radius:999px;padding:5px 12px;font-weight:800;font-size:.8rem}
+.steps button.on{background:var(--lc,var(--ink));color:var(--bg);border-color:var(--lc,var(--ink))}
+.timer{display:flex;align-items:center;gap:8px;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:4px 6px 4px 12px}
+.timer b{font-family:var(--display);font-size:1.5rem;font-variant-numeric:tabular-nums;min-width:4.2ch}
+.timer.end b{color:var(--bad)}
+.timer button{border:none;background:var(--bg);border-radius:10px;padding:6px 10px;font-weight:800;font-size:.8rem}
+main{flex:1;overflow:auto;padding-block:20px;display:flex;flex-direction:column;align-items:center}
+.scene{width:100%;max-width:1150px;display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center}
+.lvl{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--lc);margin:0}
+.q{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,5vw,3.4rem);line-height:1.08;margin:0;text-wrap:balance}
+.hint{color:var(--muted);font-weight:700;font-size:.9rem;margin:0}
+.answer{font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,4vw,2.5rem);background:var(--surface);border:3px solid var(--line);border-radius:22px;padding:14px 24px;min-height:1.5em;text-wrap:balance}
+.answer .neg{color:var(--bad)} .answer .pos{color:var(--ok)}
+.mark{background:color-mix(in srgb,var(--sun) 45%,transparent);border-radius:6px;padding:0 4px}
+.grid{display:grid;gap:12px;width:100%;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.tile{background:var(--surface);border:3px solid var(--line);border-radius:20px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:1.05rem;transition:transform .15s}
+.tile .em{font-size:2.4rem;line-height:1}
+.tile.on{border-color:var(--accent);transform:translateY(-3px)}
+.tile.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--surface))}
+.tile.wrong{border-color:var(--bad);animation:shake .35s}
+.tile.big{font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,3.5vw,2rem);padding:16px 10px}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.btn{border:none;background:var(--accent);color:#fff;border-radius:14px;padding:12px 20px;font-weight:800;font-size:1rem}
+.btn.ghost{background:var(--surface);color:var(--ink);border:2px solid var(--line)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.seg button{border:3px solid var(--lc,var(--line));background:var(--surface);border-radius:999px;padding:6px 16px;font-family:var(--display);font-weight:700;font-size:1rem}
+.seg button.on{background:var(--lc,var(--ink));color:var(--bg)}
+.rule{background:color-mix(in srgb,var(--lc) 14%,var(--surface));border:2px dashed var(--lc);border-radius:16px;padding:10px 18px;font-weight:800;font-size:1.1rem;line-height:1.5;max-width:900px}
+.bigcard{width:100%;max-width:760px;background:var(--surface);border:4px solid var(--lc);border-radius:28px;padding:22px 20px;display:flex;flex-direction:column;gap:12px;align-items:center;min-height:280px;justify-content:center;position:relative}
+.bigcard .em{font-size:clamp(4rem,12vw,7rem);line-height:1.1;position:relative}
+.bigcard .badge{position:absolute;right:-.5em;bottom:-.1em;font-size:.45em}
+.bigcard .p{font-family:var(--display);font-weight:600;font-size:clamp(1.6rem,4.5vw,2.6rem);line-height:1.2;text-wrap:balance}
+.bigcard .a{font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,4vw,2.3rem);color:var(--ok);border-top:3px dashed var(--line);padding-top:12px;width:100%;text-wrap:balance}
+.levels{display:grid;gap:12px;width:100%;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));text-align:left}
+.lv{background:var(--surface);border-radius:16px;padding:12px 16px;border-top:6px solid var(--lc)}
+.lv h4{margin:0 0 4px;font-family:var(--display);font-size:1rem;color:var(--lc)}
+.lv p{margin:0;font-weight:700;font-size:1.1rem}
+/* reloj */
+.clockwrap{display:flex;gap:24px;align-items:center;justify-content:center;flex-wrap:wrap}
+.clock svg{width:min(300px,70vw);height:auto;display:block}
+.digital{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,6vw,3.6rem);font-variant-numeric:tabular-nums;background:var(--surface);border:3px solid var(--line);border-radius:18px;padding:6px 20px}
+.pastto{display:flex;gap:0;border-radius:14px;overflow:hidden;border:2px solid var(--line);font-weight:800}
+.pastto span{padding:8px 16px}
+.pastto .p1{background:color-mix(in srgb,var(--teal) 22%,var(--surface))}
+.pastto .p2{background:color-mix(in srgb,var(--accent) 22%,var(--surface))}
+/* orden de palabras */
+.slot{width:100%;max-width:1000px;min-height:84px;background:var(--surface);border:3px dashed var(--lc);border-radius:20px;padding:12px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.slot.ok{border-style:solid;border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--surface))}
+.slot.ko{border-style:solid;border-color:var(--bad);animation:shake .35s}
+.slot .ph{color:var(--muted);font-weight:700}
+.chip{border:3px solid var(--line);background:var(--surface);border-radius:14px;padding:8px 16px;font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,3.4vw,2rem);display:flex;flex-direction:column;align-items:center;gap:2px}
+.chip small{font-family:var(--body);font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.chip.S{border-color:#4f8fd6}.chip.S small{color:#4f8fd6}
+.chip.A{border-color:var(--accent)}.chip.A small{color:var(--accent)}
+.chip.V{border-color:var(--teal)}.chip.V small{color:var(--teal)}
+.chip.C{border-color:var(--violet)}.chip.C small{color:var(--violet)}
+.chip.B{border-color:var(--sun)}.chip.B small{color:var(--ink)}
+.chip.used{opacity:.25}
+.freq{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;max-width:900px;border-radius:16px;overflow:hidden;border:3px solid var(--line)}
+.freq div{padding:8px 4px;font-weight:800;font-size:.95rem;display:flex;flex-direction:column;gap:2px;align-items:center;background:color-mix(in srgb,var(--c) 22%,var(--surface))}
+.freq b{font-family:var(--display);font-size:1.2rem}
+.freq div:nth-child(1){--c:var(--ok)}.freq div:nth-child(2){--c:var(--teal)}.freq div:nth-child(3){--c:var(--sun)}.freq div:nth-child(4){--c:var(--accent)}.freq div:nth-child(5){--c:var(--bad)}
+.ptable{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;width:100%;max-width:1000px}
+.ptable div{background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:6px 8px;font-family:var(--display);font-weight:600;font-size:1.2rem}
+.ptable div.s3{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+.ptable div.s3 em{font-style:normal;color:var(--accent)}
+/* horario */
+.tt{border-collapse:separate;border-spacing:6px;margin:0 auto;font-weight:800}
+.tt th{font-family:var(--display);font-size:1rem;color:var(--bg);background:var(--teal);border-radius:10px;padding:6px 10px}
+.tt td{background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:6px 10px;font-size:1rem;white-space:nowrap}
+.tt td span{margin-right:6px}
+/* rutina */
+.banner{width:100%;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;background:linear-gradient(90deg,color-mix(in srgb,var(--teal) 20%,var(--surface)),color-mix(in srgb,var(--sun) 24%,var(--surface)));border:3px solid var(--teal);border-radius:22px;padding:10px 16px}
+.bplace{font-family:var(--display);font-weight:700;font-size:1.3rem}
+.btemp{display:flex;align-items:center;gap:8px}
+.btemp b{font-family:var(--display);font-size:clamp(2rem,6vw,3rem);font-variant-numeric:tabular-nums;min-width:3.5ch}
+.btemp button{border:2px solid var(--line);background:var(--surface);border-radius:12px;width:44px;height:44px;font-size:1.4rem;font-weight:800}
+.lk{font-weight:800;color:var(--ink);text-decoration:none;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 12px}
+footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-block:10px;border-top:2px solid var(--line)}
+.teams{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.team{display:flex;align-items:center;gap:8px;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:4px 6px 4px 12px;font-weight:800}
+.team b{font-family:var(--display);font-size:1.4rem;font-variant-numeric:tabular-nums;min-width:2ch}
+.team button{border:none;background:var(--ok);color:#fff;border-radius:10px;padding:6px 10px;font-weight:800}
+.team button.m{background:var(--bg);color:var(--ink)}
+@media (max-width:720px){body{font-size:16px}.steps{order:3;width:100%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header>
+  <div class="brand">Big Review · 2º–6º<small>Todos juntos · C.R.A. Jimena Muñiz</small></div>
+  <nav class="steps" id="steps"></nav>
+  <div class="timer" id="timer"><b id="tm">5:00</b><button id="tPlay" type="button">▶ Empezar</button><button id="tReset" type="button">↺</button></div>
+</header>
+<main><div class="scene" id="scene"></div></main>
+<footer>
+  <button class="btn ghost" id="prev" type="button">← Back</button>
+  <div class="teams" id="teams"></div>
+  <button class="btn" id="next" type="button">Next →</button>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[a[k],a[r]]=[a[r],a[k]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const ord=n=>n+((n%100>=11&&n%100<=13)?"th":({1:"st",2:"nd",3:"rd"}[n%10]||"th"));
+const MOODS=[["😀","happy"],["😢","sad"],["😴","tired"],["😠","angry"],["🤩","excited"],["😋","hungry"],["😌","calm"]];
+const WEATHER=[["☀️","sunny"],["⛅","partly cloudy"],["☁️","cloudy"],["🌧️","rainy"],["🌦️","showery"],["⛈️","stormy"],["💨","windy"],["🌫️","foggy"],["❄️","snowy"],["🧊","icy"],["💧","wet"],["🏜️","dry"]];
+const TEMPS=[["🔥","boiling"],["🥵","hot"],["🌤️","warm"],["🍃","cool"],["🥶","cold"],["☃️","freezing"]];
+const AEMET="https://www.aemet.es/es/eltiempo/prediccion/municipios/horas/tabla/corullon-id24059";
+
+/* 2º·3º — clothes */
+const CLOTHES=[["👕","T-shirt",0],["👖","trousers",1],["👗","dress",0],["🩳","shorts",1],["🧥","coat",0],["🧣","scarf",0],["🧤","gloves",1],["🧦","socks",1],["👞","shoes",1],["👟","trainers",1],["👢","boots",1],["👒","hat",0],["🧢","cap",0],["🕶️","glasses",1]];
+const art=c=>c[2]?c[1]:"a "+c[1];
+
+/* 4º — school subjects */
+const SUBJ=[["🔢","maths"],["🔤","English"],["📖","Spanish"],["🔬","science"],["🎨","art"],["🎵","music"],["⚽","PE"],["💻","ICT"],["🌍","geography"],["🏛️","history"]];
+const WDAYS=["Monday","Tuesday","Wednesday","Thursday","Friday"];
+const list3=a=>a.length===1?a[0]:a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+function newTT(){S.sb.tt=WDAYS.map(()=>shuffle(SUBJ.map((_,i)=>i)).slice(0,3));newTQ()}
+function newTQ(){const b=S.sb,tt=b.tt,d=Math.floor(Math.random()*5),type=pick(["what","have","have","when"]);
+  if(type==="what"){b.tq={q:`What have you got on ${WDAYS[d]}?`,a:`I've got ${list3(tt[d].map(i=>SUBJ[i][1]))}.`,yes:true}}
+  else if(type==="have"){const s=Math.floor(Math.random()*SUBJ.length),yes=tt[d].includes(s);b.tq={q:`Have you got ${SUBJ[s][1]} on ${WDAYS[d]}?`,a:yes?"Yes, I have.":"No, I haven't.",yes}}
+  else{const s=pick(tt.flat()),days=WDAYS.filter((_,k)=>tt[k].includes(s));b.tq={q:`When have you got ${SUBJ[s][1]}?`,a:`I've got ${SUBJ[s][1]} on ${list3(days)}.`,yes:true}}
+  b.topen=false}
+function newSQ(){const b=S.sb;const i=Math.floor(Math.random()*SUBJ.length);const o=shuffle(SUBJ.map((_,k)=>k).filter(k=>k!==i)).slice(0,2);b.q={i,opts:shuffle([i,...o])};b.picked=null}
+
+/* 4º·5º — time */
+const NUM=["twelve","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"];
+function timeWords(h,m){h=h%12;const H=NUM[h],N=NUM[(h+1)%12];
+  if(m===0)return `It's ${H} o'clock.`; if(m===15)return `It's quarter past ${H}.`; if(m===30)return `It's half past ${H}.`; if(m===45)return `It's quarter to ${N}.`;
+  const mw=x=>x===20?"twenty":x===25?"twenty-five":NUM[x];
+  return m<30?`It's ${mw(m)} past ${H}.`:`It's ${mw(60-m)} to ${N}.`;}
+function clockSVG(h,m){
+  const ha=((h%12)+m/60)*30, ma=m*6; let t="";
+  for(let i=0;i<60;i++){const a=i*6*Math.PI/180, r1=i%5?92:86, r2=97;
+    t+=`<line x1="${(100+r1*Math.sin(a)).toFixed(1)}" y1="${(100-r1*Math.cos(a)).toFixed(1)}" x2="${(100+r2*Math.sin(a)).toFixed(1)}" y2="${(100-r2*Math.cos(a)).toFixed(1)}" stroke="var(--muted)" stroke-width="${i%5?1:2.5}"/>`}
+  for(let n=1;n<=12;n++){const a=n*30*Math.PI/180;t+=`<text x="${(100+74*Math.sin(a)).toFixed(1)}" y="${(100-74*Math.cos(a)+6).toFixed(1)}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="17" fill="var(--ink)">${n}</text>`}
+  return `<svg viewBox="0 0 200 200" role="img" aria-label="Reloj">
+    <path d="M100 100 L100 3 A97 97 0 0 1 100 197 Z" fill="var(--teal)" opacity=".12"/><path d="M100 100 L100 197 A97 97 0 0 1 100 3 Z" fill="var(--accent)" opacity=".12"/>
+    <circle cx="100" cy="100" r="97" fill="none" stroke="var(--ink)" stroke-width="3"/>${t}
+    <line x1="100" y1="100" x2="100" y2="58" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" transform="rotate(${ha} 100 100)"/>
+    <line x1="100" y1="100" x2="100" y2="36" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" transform="rotate(${ma} 100 100)"/>
+    <circle cx="100" cy="100" r="6" fill="var(--ink)"/></svg>`;
+}
+
+/* 6º — word order: S + Adv + V + C   (B = be) */
+const ORDER=[
+  [["She","S"],["always","A"],["watches","V"],["the news in the morning","C"]],
+  [["We","S"],["sometimes","A"],["play","V"],["football at the weekend","C"]],
+  [["My brother","S"],["never","A"],["eats","V"],["vegetables","C"]],
+  [["They","S"],["usually","A"],["go","V"],["to the cinema on Friday","C"]],
+  [["He","S"],["often","A"],["reads","V"],["comics at night","C"]],
+  [["I","S"],["always","A"],["do","V"],["my homework after school","C"]],
+  [["The dog","S"],["never","A"],["sleeps","V"],["on my bed","C"]],
+  [["Tom and I","S"],["sometimes","A"],["watch","V"],["horror films","C"]],
+  [["My mum","S"],["usually","A"],["goes","V"],["to work by car","C"]],
+  [["It","S"],["often","A"],["rains","V"],["in autumn","C"]],
+  [["I","S"],["am","B"],["never","A"],["late for school","C"]],
+  [["She","S"],["is","B"],["always","A"],["happy","C"]]
+];
+const ROLE={S:"subject",A:"adverb",V:"verb",C:"complement",B:"be"};
+
+/* 6º — pronouns & -s */
+const PRON=["I","you","he","she","it","we","they"];
+const PITEMS=[["Maria","she"],["my dad","he"],["the cat","it"],["Tom and Sara","they"],["my friends and I","we"],["you and your sister","you"],["the books","they"],["Mr Smith","he"],["my grandma","she"],["the TV","it"],["Peter and I","we"],["the children","they"],["my bike","it"],["Lucía","she"]];
+const third=v=>v==="have"?"has":/(s|sh|ch|x|z|o)$/.test(v)?v+"es":/[^aeiou]y$/.test(v)?v.slice(0,-1)+"ies":v+"s";
+const wrongSp=v=>{const t=third(v);return t===v+"s"?v+"es":v+"s"};
+const SITEMS=[["She","watch","TV every evening.",1],["I","play","tennis on Saturday.",0],["My dad","go","to work by car.",1],["We","have","English on Monday.",0],["Tom","study","maths after school.",1],["The cat","sleep","on the sofa.",1],["They","watch","cartoons.",0],["My sister","have","a new bike.",1],["He","fix","his bike.",1],["You","read","comics.",0],["My mum","wash","the car on Sunday.",1],["The baby","cry","at night.",1],["Ana and Leo","play","video games.",0],["It","rain","a lot in Corullón.",1]];
+
+/* 6º — to be & have got */
+const BH={be:{"+":[["I ___ eleven years old.","am"],["She ___ my best friend.","is"],["We ___ in sixth grade.","are"],["It ___ cold today.","is"],["You ___ very funny.","are"],["My brother ___ tall.","is"],["Tom and Sara ___ at school.","are"],["They ___ from León.","are"]],
+  "-":[["I ___ tired.","am not"],["He ___ at home.","isn't"],["They ___ hungry.","aren't"],["The film ___ scary.","isn't"],["We ___ late.","aren't"],["You ___ ill.","aren't"]],
+  "?":[["___ you happy?","Are","Yes, I am. / No, I'm not."],["___ she your sister?","Is","Yes, she is. / No, she isn't."],["___ they in the park?","Are","Yes, they are. / No, they aren't."],["___ I late?","Am","Yes, you are. / No, you aren't."],["___ it a horror film?","Is","Yes, it is. / No, it isn't."],["___ we in the same team?","Are","Yes, we are. / No, we aren't."]]},
+ have:{"+":[["I ___ a new bike.","have got"],["She ___ long hair.","has got"],["We ___ English on Monday.","have got"],["My dad ___ a red car.","has got"],["They ___ two cats.","have got"],["It ___ four legs.","has got"]],
+  "-":[["He ___ a mobile phone.","hasn't got"],["I ___ a sister.","haven't got"],["We ___ PE today.","haven't got"],["The dog ___ a bone.","hasn't got"],["You ___ a pen.","haven't got"]],
+  "?":[["___ you got a pet?","Have","Yes, I have. / No, I haven't."],["___ he got a guitar?","Has","Yes, he has. / No, he hasn't."],["___ they got a big house?","Have","Yes, they have. / No, they haven't."],["___ your mum got a car?","Has","Yes, she has. / No, she hasn't."],["___ we got maths today?","Have","Yes, we have. / No, we haven't."]]}};
+const BHOPT={be:{"+":["am","is","are"],"-":["am not","isn't","aren't"],"?":["Am","Is","Are"]},have:{"+":["have got","has got"],"-":["haven't got","hasn't got"],"?":["Have","Has"]}};
+const BETAB=[["I","am","I'm"],["you","are","you're"],["he","is","he's"],["she","is","she's"],["it","is","it's"],["we","are","we're"],["they","are","they're"]];
+const HAVETAB=[["I","have got","I've got"],["you","have got","you've got"],["he","has got","he's got"],["she","has got","she's got"],["it","has got","it's got"],["we","have got","we've got"],["they","have got","they've got"]];
+function newBH(){const b=S.bh;const f=b.form==="mix"?pick(["+","-","?"]):b.form;let it;do{it=pick(BH[b.verb][f])}while(b.item&&it===b.item.it&&BH[b.verb][f].length>1);b.item={f,it};b.picked=null}
+
+const STEPS=[
+  {id:"routine",label:"Hello & weather",lc:"var(--teal)"},
+  {id:"clothes",label:"2º·3º Clothes",lc:"var(--sun)"},
+  {id:"havegot",label:"2º·3º·4º Have got",lc:"var(--sun)"},
+  {id:"subjects",label:"4º Subjects",lc:"var(--teal)"},
+  {id:"time",label:"4º·5º Time",lc:"var(--teal)"},
+  {id:"order",label:"6º Word order",lc:"var(--accent)"},
+  {id:"pron",label:"6º Pronouns & -s",lc:"var(--accent)"},
+  {id:"behave",label:"6º Be & have got",lc:"var(--accent)"},
+  {id:"bye",label:"Goodbye",lc:"var(--teal)"}
+];
+
+const S={step:0,mood:null,weather:[],temp:null,score:{A:0,B:0},
+  cl:{mode:"cards",deck:shuffle(CLOTHES.map((_,i)=>i)),pos:-1,open:false,q:null,picked:null},
+  hg:{who:"you",card:null,open:false,deck:shuffle(CLOTHES.map((_,i)=>i)),pos:-1},
+  tm:{lv:"4",h:9,m:0,open:false,digital:false},
+  or:{deck:shuffle(ORDER.map((_,i)=>i)),pos:0,built:[],res:null,pool:null},
+  sb:{mode:"cards",deck:shuffle(SUBJ.map((_,i)=>i)),pos:-1,open:false,q:null,picked:null,tt:null,tq:null,topen:false},
+  bh:{verb:"be",form:"mix",item:null,picked:null},
+  pr:{mode:"pron",deck:shuffle(PITEMS.map((_,i)=>i)),pos:0,picked:null,sdeck:shuffle(SITEMS.map((_,i)=>i)),spos:0,spicked:null,opts:null}
+};
+
+function renderSteps(){
+  $("#steps").innerHTML=STEPS.map((s,i)=>`<button type="button" style="--lc:${s.lc}" class="${i===S.step?"on":""}" data-i="${i}">${s.label}</button>`).join("");
+  $("#steps").querySelectorAll("button").forEach(b=>b.onclick=()=>go(+b.dataset.i));
+  $("#prev").disabled=S.step===0; $("#next").textContent=S.step===STEPS.length-1?"Start again ↺":"Next →";
+  $("#teams").innerHTML=["A","B"].map(t=>`<div class="team">Team ${t} <b>${S.score[t]}</b><button type="button" class="m" data-mt="${t}" aria-label="Quitar punto">−</button><button type="button" data-pt="${t}">+1</button></div>`).join("");
+  $("#teams").querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>{S.score[b.dataset.pt]++;renderSteps()});
+  $("#teams").querySelectorAll("[data-mt]").forEach(b=>b.onclick=()=>{S.score[b.dataset.mt]=Math.max(0,S.score[b.dataset.mt]-1);renderSteps()});
+}
+
+function newTime(){const t=S.tm;t.h=1+Math.floor(Math.random()*12);
+  t.m=t.lv==="4"?pick([0,30,0,30,15,45]):5*Math.floor(Math.random()*12);t.open=false}
+function newQuiz(){const c=S.cl;const i=pick(CLOTHES.map((_,k)=>k));const o=shuffle(CLOTHES.map((_,k)=>k).filter(k=>k!==i)).slice(0,2);c.q={i,opts:shuffle([i,...o])};c.picked=null}
+function newHG(){const h=S.hg;h.pos=(h.pos+1)%h.deck.length;h.card={i:h.deck[h.pos],yes:Math.random()<.5,who:h.who==="mix"?pick(["you","he","she"]):h.who};h.open=false}
+function hgText(card){const c=CLOTHES[card.i],o=art(c);
+  if(card.who==="you")return {q:`Have you got ${o}?`,a:card.yes?`Yes, I have. I've got ${o}.`:`No, I haven't. I haven't got ${o}.`,face:"🧒"};
+  const P=card.who==="he"?"he":"she",F=card.who==="he"?"👦":"👧",Pc=P[0].toUpperCase()+P.slice(1);
+  return {q:`Has ${P} got ${o}?`,a:card.yes?`Yes, ${P} has. ${Pc}'s got ${o}.`:`No, ${P} hasn't. ${Pc} hasn't got ${o}.`,face:F};}
+function orPool(){const o=S.or;o.pool=shuffle(ORDER[o.deck[o.pos]].map((_,k)=>k));o.built=[];o.res=null}
+function sOpts(){const p=S.pr;const it=SITEMS[p.sdeck[p.spos]];const o=[it[1],third(it[1])];if(it[3])o.push(wrongSp(it[1]));p.opts=shuffle(o);p.spicked=null}
+
+function render(){
+  renderSteps();
+  const now=new Date(), sc=$("#scene"), id=STEPS[S.step].id, lc=STEPS[S.step].lc; let html="";
+  sc.style.setProperty("--lc",lc);
+
+  if(id==="routine"){
+    const greet=now.getHours()<14?"Good morning":"Good afternoon";
+    const ws=S.weather, t=S.temp;
+    html=`<p class="lvl">TODOS · rutina</p><h1 class="q">${greet}, class! How are you today?</h1>
+    <div class="grid">${MOODS.map(([e,w])=>`<button type="button" class="tile ${S.mood===w?"on":""}" data-m="${w}"><span class="em">${e}</span>${w}</button>`).join("")}</div>
+    <div class="answer">${S.mood?`I'm <span class="pos">${S.mood}</span>. <span class="neg">I'm not ${S.mood==="tired"?"sad":"tired"}</span>.`:"I'm …"}</div>
+    <div class="answer">Today is <span class="pos">${DAYS[now.getDay()]}</span>, the ${ord(now.getDate())} of ${MONTHS[now.getMonth()]}.</div>
+    <h1 class="q" style="font-size:clamp(1.5rem,4vw,2.4rem)">What's the weather like?</h1>
+    <div class="grid">${WEATHER.map(([e,w])=>`<button type="button" class="tile ${ws.includes(w)?"on":""}" data-w="${w}"><span class="em">${e}</span>${w}</button>`).join("")}</div>
+    <p class="hint">🌡️ HOW HOT IS IT?</p>
+    <div class="grid">${TEMPS.map(([e,w])=>`<button type="button" class="tile ${ws.includes(w)?"on":""}" data-w="${w}"><span class="em">${e}</span>${w}</button>`).join("")}</div>
+    <div class="banner"><span class="bplace">📍 Corullón</span>
+      <div class="btemp"><button type="button" id="tMinus" aria-label="Bajar un grado">−</button><b>${t===null?"–":t}°C</b><button type="button" id="tPlus" aria-label="Subir un grado">+</button></div>
+      <a class="lk" href="${AEMET}" target="_blank" rel="noopener">AEMET ↗</a></div>
+    <div class="answer">${ws.length?`It's <span class="pos">${ws.length===1?ws[0]:ws.slice(0,-1).join(", ")+" and "+ws[ws.length-1]}</span>.`:"It's …"}${t!==null?` It's ${t} degrees.`:""}</div>`;
+  }
+
+  if(id==="clothes"){
+    const c=S.cl;
+    html=`<p class="lvl">2º · 3º · CLOTHES · vocabulario</p>
+    <div class="seg"><button type="button" class="${c.mode==="cards"?"on":""}" data-clm="cards">🃏 Flashcards</button><button type="button" class="${c.mode==="quiz"?"on":""}" data-clm="quiz">✅ Quiz</button><button type="button" class="${c.mode==="all"?"on":""}" data-clm="all">👀 Todas</button></div>`;
+    if(c.mode==="cards"){const it=c.pos>=0?CLOTHES[c.deck[c.pos]]:null;
+      html+=`<div class="bigcard">${it?`<div class="em">${it[0]}</div><p class="hint">What's this? / What are these?</p>${c.open?`<div class="a">${it[2]?"They're":"It's"} <span class="mark">${art(it)}</span>.</div>`:""}`:`<div class="em">🧺</div><div class="p">${CLOTHES.length} clothes</div>`}</div>
+      <div class="row">${it&&!c.open?`<button class="btn" id="clRev" type="button">Ver palabra</button>`:""}<button class="btn ${it&&!c.open?"ghost":""}" id="clNext" type="button">🎲 ${it?"Siguiente":"Sacar carta"}</button></div>
+      <p class="hint">Carta ${Math.max(0,c.pos+1)} / ${CLOTHES.length}</p>`}
+    if(c.mode==="quiz"){if(!c.q)newQuiz();const it=CLOTHES[c.q.i];
+      html+=`<div class="bigcard"><div class="em">${it[0]}</div><p class="hint">Toca la palabra correcta</p></div>
+      <div class="grid">${c.q.opts.map(k=>`<button type="button" class="tile big ${c.picked===k?(k===c.q.i?"right":"wrong"):""}" data-clq="${k}">${CLOTHES[k][1]}</button>`).join("")}</div>
+      <div class="row"><button class="btn" id="clQn" type="button">🎲 Otra</button></div>`}
+    if(c.mode==="all"){html+=`<div class="grid">${CLOTHES.map(x=>`<div class="tile"><span class="em">${x[0]}</span>${x[1]}</div>`).join("")}</div>
+      <p class="hint">Juego: «What's missing?» — que cierren los ojos, tapa una y que digan cuál falta.</p>`}
+  }
+
+  if(id==="havegot"){
+    const h=S.hg;
+    html=`<p class="lvl">HAVE GOT · preguntas y respuestas cortas</p>
+    <div class="rule"><span class="mark">Have</span> you got a hat? → Yes, I <span class="mark">have</span>. / No, I <span class="mark">haven't</span>.<br>
+    <span class="mark">Has</span> he/she got a hat? → Yes, he <span class="mark">has</span>. / No, she <span class="mark">hasn't</span>.</div>
+    <div class="seg"><button type="button" class="${h.who==="you"?"on":""}" data-hw="you">2º · you / I</button><button type="button" class="${h.who==="mix"?"on":""}" data-hw="mix">3º·4º · + he / she</button></div>`;
+    if(h.card){const T=hgText(h.card),c=CLOTHES[h.card.i];
+      html+=`<div class="bigcard"><div class="em">${T.face} ${c[0]}<span class="badge">${h.card.yes?"✅":"❌"}</span></div><div class="p">${esc(T.q)}</div>
+      ${h.open?`<div class="a" style="color:${h.card.yes?"var(--ok)":"var(--bad)"}">${esc(T.a)}</div>`:""}</div>`}
+    else html+=`<div class="bigcard"><div class="em">🎒</div><div class="p">✅ = Yes · ❌ = No</div><p class="hint">Un alumno lee la pregunta, otro responde según el ✅/❌</p></div>`;
+    html+=`<div class="row">${h.card&&!h.open?`<button class="btn" id="hgRev" type="button">Ver respuesta</button>`:""}<button class="btn ${h.card&&!h.open?"ghost":""}" id="hgNext" type="button">🎲 ${h.card?"Siguiente":"Sacar carta"}</button></div>`;
+  }
+
+  if(id==="subjects"){
+    const b=S.sb;
+    html=`<p class="lvl">4º · SCHOOL SUBJECTS · timetable</p>
+    <div class="seg"><button type="button" class="${b.mode==="cards"?"on":""}" data-sbm="cards">🃏 Flashcards</button><button type="button" class="${b.mode==="quiz"?"on":""}" data-sbm="quiz">✅ Quiz</button><button type="button" class="${b.mode==="tt"?"on":""}" data-sbm="tt">📅 Timetable</button></div>`;
+    if(b.mode==="cards"){const it=b.pos>=0?SUBJ[b.deck[b.pos]]:null;
+      html+=`<div class="bigcard">${it?`<div class="em">${it[0]}</div><p class="hint">What subject is it?</p>${b.open?`<div class="a">It's <span class="mark">${it[1]}</span>.</div>`:""}`:`<div class="em">🎒</div><div class="p">${SUBJ.length} subjects</div>`}</div>
+      <div class="row">${it&&!b.open?`<button class="btn" id="sbRev" type="button">Ver palabra</button>`:""}<button class="btn ${it&&!b.open?"ghost":""}" id="sbNext" type="button">🎲 ${it?"Siguiente":"Sacar carta"}</button></div>
+      <div class="grid">${SUBJ.map(x=>`<div class="tile" style="font-size:.9rem"><span class="em" style="font-size:1.6rem">${x[0]}</span>${b.open||!it?x[1]:"···"}</div>`).join("")}</div>`}
+    if(b.mode==="quiz"){if(!b.q)newSQ();const it=SUBJ[b.q.i];
+      html+=`<div class="bigcard"><div class="em">${it[0]}</div><p class="hint">Toca la asignatura correcta</p></div>
+      <div class="grid">${b.q.opts.map(k=>`<button type="button" class="tile big ${b.picked===k?(k===b.q.i?"right":"wrong"):""}" data-sbq="${k}">${SUBJ[k][1]}</button>`).join("")}</div>
+      <div class="row"><button class="btn" id="sbQn" type="button">🎲 Otra</button></div>`}
+    if(b.mode==="tt"){if(!b.tt)newTT();const t=b.tq;
+      html+=`<div style="overflow-x:auto;width:100%"><table class="tt"><thead><tr>${WDAYS.map(d=>`<th>${d}</th>`).join("")}</tr></thead><tbody>${[0,1,2].map(r=>`<tr>${b.tt.map(day=>`<td><span>${SUBJ[day[r]][0]}</span>${SUBJ[day[r]][1]}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+      <div class="bigcard" style="min-height:180px"><div class="p">${esc(t.q)}</div>${b.topen?`<div class="a" style="color:${t.yes?"var(--ok)":"var(--bad)"}">${esc(t.a)}</div>`:""}</div>
+      <div class="row">${!b.topen?`<button class="btn" id="ttRev" type="button">Ver respuesta</button>`:""}<button class="btn ${!b.topen?"ghost":""}" id="ttQ" type="button">🎲 Otra pregunta</button><button class="btn ghost" id="ttNew" type="button">↺ Nuevo horario</button></div>
+      <div class="rule">What have you got on Monday? → I've got <span class="mark">maths</span> · Have you got art on Friday? → Yes, I have. / No, I haven't. · When have you got PE? → <span class="mark">on</span> Tuesday</div>`}
+  }
+
+  if(id==="time"){
+    const t=S.tm;
+    html=`<p class="lvl">4º · 5º · WHAT TIME IS IT?</p>
+    <div class="seg"><button type="button" class="${t.lv==="4"?"on":""}" data-tl="4">4º · o'clock · half · quarter</button><button type="button" class="${t.lv==="5"?"on":""}" data-tl="5">5º · past / to (5 min)</button></div>
+    <div class="pastto"><span class="p2">← TO (menos) · 35–55 min</span><span class="p1">0–30 min · PAST (y) →</span></div>
+    <div class="clockwrap"><div class="clock">${clockSVG(t.h,t.m)}</div>${t.digital?`<div class="digital">${t.h}:${String(t.m).padStart(2,"0")}</div>`:""}</div>
+    ${t.open?`<div class="answer"><span class="pos">${timeWords(t.h,t.m)}</span></div>`:`<h1 class="q">What time is it?</h1>`}
+    <div class="row">${!t.open?`<button class="btn" id="tmRev" type="button">Ver respuesta</button>`:""}<button class="btn ${!t.open?"ghost":""}" id="tmNext" type="button">🎲 Otra hora</button><button class="btn ghost" id="tmDig" type="button">${t.digital?"Ocultar":"Ver"} digital</button></div>
+    <div class="levels"><div class="lv" style="--lc:var(--teal)"><h4>Recuerda</h4><p>:15 quarter past · :30 half past · :45 quarter to</p></div>
+      <div class="lv" style="--lc:var(--accent)"><h4>Primero los minutos</h4><p>It's ten <b>past</b> four · It's twenty <b>to</b> five</p></div></div>`;
+  }
+
+  if(id==="order"){
+    const o=S.or; if(!o.pool) orPool(); const sent=ORDER[o.deck[o.pos]];
+    const chip=(k,cls,showRole)=>`<button type="button" class="chip ${showRole?sent[k][1]:""} ${cls}" data-${cls==="in"?"rm":"add"}="${k}">${esc(sent[k][0])}${showRole?`<small>${ROLE[sent[k][1]]}</small>`:""}</button>`;
+    html=`<p class="lvl">6º · WORD ORDER · adverbs of frequency</p>
+    <div class="rule"><b style="color:#4f8fd6">SUBJECT</b> + <b style="color:var(--accent)">ADVERB</b> + <b style="color:var(--teal)">VERB</b> + <b style="color:var(--violet)">COMPLEMENT</b> &nbsp;·&nbsp; ⚠ con <b>be</b>: She <b>is</b> always happy.</div>
+    <div class="freq"><div><b>always</b>100%</div><div><b>usually</b>90%</div><div><b>often</b>70%</div><div><b>sometimes</b>50%</div><div><b>never</b>0%</div></div>
+    <div class="slot ${o.res===true?"ok":o.res===false?"ko":""}">${o.built.length?o.built.map(k=>chip(k,"in",o.res===true)).join(""):`<span class="ph">Toca las piezas en orden…</span>`}</div>
+    <div class="row">${o.pool.map(k=>`<button type="button" class="chip ${o.built.includes(k)?"used":""}" data-add="${k}" ${o.built.includes(k)?"disabled":""}>${esc(sent[k][0])}</button>`).join("")}</div>
+    <div class="row">${o.built.length===sent.length&&o.res!==true?`<button class="btn" id="orChk" type="button">Comprobar</button>`:""}
+      <button class="btn ghost" id="orSol" type="button">Ver solución</button><button class="btn ${o.res===true?"":"ghost"}" id="orNext" type="button">Siguiente →</button></div>
+    <p class="hint">Frase ${o.pos+1} / ${ORDER.length} · toca una pieza de arriba para quitarla</p>`;
+  }
+
+  if(id==="pron"){
+    const p=S.pr;
+    html=`<p class="lvl">6º · PERSONAL PRONOUNS · PRESENT SIMPLE -S</p>
+    <div class="seg"><button type="button" class="${p.mode==="pron"?"on":""}" data-pm="pron">👤 Pronouns</button><button type="button" class="${p.mode==="s"?"on":""}" data-pm="s">➕ -s / -es / -ies</button></div>
+    <div class="ptable">${PRON.map(x=>{const s3=["he","she","it"].includes(x);return `<div class="${s3?"s3":""}">${x==="I"?"I":x} play${s3?"<em>s</em>":""}</div>`}).join("")}</div>`;
+    if(p.mode==="pron"){const it=PITEMS[p.deck[p.pos]];
+      html+=`<div class="bigcard"><p class="hint">Which pronoun?</p><div class="p">${esc(it[0])} → ___</div>${p.picked&&p.picked===it[1]?`<div class="a">${esc(it[0])} → <span class="mark">${it[1]}</span></div>`:""}</div>
+      <div class="grid">${PRON.map(x=>`<button type="button" class="tile big ${p.picked===x?(x===it[1]?"right":"wrong"):""}" data-pp="${x}">${x}</button>`).join("")}</div>
+      <div class="row"><button class="btn" id="prNext" type="button">Siguiente →</button></div>`}
+    else{if(!p.opts)sOpts();const it=SITEMS[p.sdeck[p.spos]],ok=it[3]?third(it[1]):it[1];
+      html+=`<div class="rule">he / she / it + <span class="mark">-s</span> (plays) · s, sh, ch, x, o + <span class="mark">-es</span> (watches, goes) · consonante + y → <span class="mark">-ies</span> (studies) · have → <span class="mark">has</span></div>
+      <div class="bigcard"><p class="hint">(${esc(it[1])})</p><div class="p">${esc(it[0])} ___ ${esc(it[2])}</div>${p.spicked===ok?`<div class="a">${esc(it[0])} <span class="mark">${ok}</span> ${esc(it[2])}</div>`:""}</div>
+      <div class="grid">${p.opts.map(x=>`<button type="button" class="tile big ${p.spicked===x?(x===ok?"right":"wrong"):""}" data-sp="${x}">${x}</button>`).join("")}</div>
+      <div class="row"><button class="btn" id="spNext" type="button">Siguiente →</button></div>`}
+  }
+
+  if(id==="behave"){
+    const b=S.bh; if(!b.item) newBH(); const {f,it}=b.item, ok=it[1], tab=b.verb==="be"?BETAB:HAVETAB;
+    const full=it[0].replace("___",`<span class="mark">${ok}</span>`);
+    html=`<p class="lvl">6º · TO BE · HAVE GOT · con pronombres</p>
+    <div class="seg"><button type="button" class="${b.verb==="be"?"on":""}" data-bv="be">to be</button><button type="button" class="${b.verb==="have"?"on":""}" data-bv="have">have got</button></div>
+    <div class="ptable">${tab.map(r=>{const s3=["he","she","it"].includes(r[0]);return `<div class="${s3?"s3":""}">${r[0]} ${s3?`<em>${r[1]}</em>`:r[1]}<br><small style="font-size:.8rem;color:var(--muted)">${r[2]}</small></div>`}).join("")}</div>
+    <div class="rule">${b.verb==="be"?`+ I <span class="mark">am</span> · − I <span class="mark">am not</span> / he <span class="mark">isn't</span> / they <span class="mark">aren't</span> · ? <span class="mark">Are</span> you…? → Yes, I am. / No, I'm not.`:`+ I <span class="mark">have got</span> / she <span class="mark">has got</span> · − <span class="mark">haven't got</span> / <span class="mark">hasn't got</span> · ? <span class="mark">Has</span> he got…? → Yes, he has. / No, he hasn't.`}</div>
+    <div class="seg">${[["mix","🎲 Mix"],["+","➕ Affirmative"],["-","➖ Negative"],["?","❓ Questions"]].map(([k,l])=>`<button type="button" class="${b.form===k?"on":""}" data-bf="${k}">${l}</button>`).join("")}</div>
+    <div class="bigcard"><span class="lvl">${f==="+"?"affirmative":f==="-"?"negative":"question"}</span><div class="p">${esc(it[0])}</div>
+      ${b.picked===ok?`<div class="a">${full}${it[2]?`<br><span style="color:var(--ink)">${esc(it[2])}</span>`:""}</div>`:""}</div>
+    <div class="grid">${BHOPT[b.verb][f].map(x=>`<button type="button" class="tile big ${b.picked===x?(x===ok?"right":"wrong"):""}" data-bo="${x}">${x}</button>`).join("")}</div>
+    <div class="row"><button class="btn" id="bhNext" type="button">Siguiente →</button></div>`;
+  }
+
+  if(id==="bye"){
+    const w=S.score.A===S.score.B?"It's a draw! 🤝":`Team ${S.score.A>S.score.B?"A":"B"} wins! 🏆`;
+    html=`<p class="lvl">CIERRE</p><h1 class="q">${w}</h1>
+    <div class="levels">
+      <div class="lv" style="--lc:var(--sun)"><h4>2º · 3º</h4><p>I've got a T-shirt. I haven't got a hat.</p></div>
+      <div class="lv" style="--lc:var(--sun)"><h4>4º</h4><p>Have you got PE today? Yes, I have.</p></div>
+      <div class="lv" style="--lc:var(--teal)"><h4>4º · 5º</h4><p>It's half past one. / It's twenty to two.</p></div>
+      <div class="lv" style="--lc:var(--accent)"><h4>6º</h4><p>My sister always watches TV after school.</p></div></div>
+    <div class="answer">Goodbye, class! See you soon! 👋</div>`;
+  }
+
+  sc.innerHTML=html; bind();
+}
+
+function bind(){
+  const sc=$("#scene"), on=(sel,f)=>{const e=sc.querySelector(sel);if(e)e.onclick=f}, all=(attr,f)=>sc.querySelectorAll(`[data-${attr}]`).forEach(b=>b.onclick=()=>f(b.dataset[attr.replace(/-./g,x=>x[1].toUpperCase())]));
+  all("m",w=>{S.mood=w;render()});
+  all("w",w=>{S.weather=S.weather.includes(w)?S.weather.filter(x=>x!==w):[...S.weather,w];render()});
+  on("#tMinus",()=>{S.temp=(S.temp??12)-1;render()}); on("#tPlus",()=>{S.temp=(S.temp??12)+1;render()});
+  // clothes
+  all("clm",m=>{S.cl.mode=m;render()});
+  on("#clRev",()=>{S.cl.open=true;render()});
+  on("#clNext",()=>{const c=S.cl;c.pos++;if(c.pos>=c.deck.length){c.deck=shuffle(c.deck);c.pos=0}c.open=false;render()});
+  all("clq",k=>{S.cl.picked=+k;render()});
+  on("#clQn",()=>{newQuiz();render()});
+  // have got
+  all("hw",w=>{S.hg.who=w;S.hg.card=null;render()});
+  on("#hgRev",()=>{S.hg.open=true;render()}); on("#hgNext",()=>{newHG();render()});
+  // subjects
+  all("sbm",m=>{S.sb.mode=m;render()});
+  on("#sbRev",()=>{S.sb.open=true;render()});
+  on("#sbNext",()=>{const b=S.sb;b.pos++;if(b.pos>=b.deck.length){b.deck=shuffle(b.deck);b.pos=0}b.open=false;render()});
+  all("sbq",k=>{S.sb.picked=+k;render()});
+  on("#sbQn",()=>{newSQ();render()});
+  on("#ttRev",()=>{S.sb.topen=true;render()}); on("#ttQ",()=>{newTQ();render()}); on("#ttNew",()=>{newTT();render()});
+  // time
+  all("tl",l=>{S.tm.lv=l;newTime();render()});
+  on("#tmRev",()=>{S.tm.open=true;render()}); on("#tmNext",()=>{newTime();render()}); on("#tmDig",()=>{S.tm.digital=!S.tm.digital;render()});
+  // order
+  const o=S.or;
+  all("add",k=>{k=+k;if(!o.built.includes(k)){o.built.push(k);o.res=null;render()}});
+  all("rm",k=>{if(o.res===true)return;o.built=o.built.filter(x=>x!==+k);o.res=null;render()});
+  on("#orChk",()=>{o.res=o.built.every((k,i)=>k===i);render()});
+  on("#orSol",()=>{o.built=ORDER[o.deck[o.pos]].map((_,i)=>i);o.res=true;render()});
+  on("#orNext",()=>{o.pos=(o.pos+1)%o.deck.length;orPool();render()});
+  // pronouns & -s
+  const p=S.pr;
+  all("pm",m=>{p.mode=m;render()});
+  all("pp",x=>{p.picked=x;render()});
+  on("#prNext",()=>{p.pos=(p.pos+1)%p.deck.length;p.picked=null;render()});
+  all("sp",x=>{p.spicked=x;render()});
+  all("bv",v=>{S.bh.verb=v;newBH();render()});
+  all("bf",x=>{S.bh.form=x;newBH();render()});
+  all("bo",x=>{S.bh.picked=x;render()});
+  on("#bhNext",()=>{newBH();render()});
+  on("#spNext",()=>{p.spos=(p.spos+1)%p.sdeck.length;sOpts();render()});
+}
+
+function go(i){
+  if(i>=STEPS.length){S.step=0;S.mood=null;S.weather=[];S.score={A:0,B:0}} else S.step=Math.max(0,i);
+  if(STEPS[S.step].id==="time"&&S.tm.h===9&&S.tm.m===0&&!S.tm.seen){S.tm.seen=true;newTime()}
+  render(); $("main").scrollTop=0;
+}
+$("#prev").onclick=()=>go(S.step-1);
+$("#next").onclick=()=>go(S.step+1);
+document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))return;if(e.key==="ArrowRight")go(S.step+1);if(e.key==="ArrowLeft"&&S.step>0)go(S.step-1)});
+
+let left=300,tick=null;
+function drawT(){const m=Math.floor(left/60),s=left%60;$("#tm").textContent=m+":"+String(s).padStart(2,"0");$("#timer").classList.toggle("end",left<=30)}
+$("#tPlay").onclick=()=>{
+  if(tick){clearInterval(tick);tick=null;$("#tPlay").textContent="▶ Seguir";return}
+  if(left<=0)left=300;
+  tick=setInterval(()=>{left--;drawT();if(left<=0){clearInterval(tick);tick=null;$("#tPlay").textContent="▶ Empezar"}},1000);
+  $("#tPlay").textContent="⏸ Pausa";
+};
+$("#tReset").onclick=()=>{clearInterval(tick);tick=null;left=300;drawT();$("#tPlay").textContent="▶ Empezar"};
+drawT(); render();
+</script>
+
+</body></html>

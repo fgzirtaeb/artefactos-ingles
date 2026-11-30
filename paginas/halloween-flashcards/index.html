@@ -1,0 +1,234 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Halloween Auditions Flashcards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Creepster&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* Layout: a theatre marquee header, scene tabs like ticket stubs, one big flip card centre stage, controls below. */
+:root {
+  --bg: #efeaf4;
+  --surface: #ffffff;
+  --ink: #241a33;
+  --muted: #6c6180;
+  --line: #d9d0e4;
+  --accent: #e8730c;
+  --accent-ink: #ffffff;
+  --bulb: #f5b84a;
+  --back: #2c1f42;
+  --back-ink: #fdf7ff;
+  --back-muted: #c9b8e3;
+  --font-display: "Creepster", "Impact", "Arial Black", sans-serif;
+  --font-body: "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #160f22; --surface: #231936; --ink: #f2ecfa; --muted: #a99bbf; --line: #3a2d52;
+    --accent: #f08a2a; --accent-ink: #1a1026; --bulb: #f5b84a;
+    --back: #f6efe2; --back-ink: #241a33; --back-muted: #6c6180; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #160f22; --surface: #231936; --ink: #f2ecfa; --muted: #a99bbf; --line: #3a2d52;
+  --accent: #f08a2a; --accent-ink: #1a1026; --bulb: #f5b84a;
+  --back: #f6efe2; --back-ink: #241a33; --back-muted: #6c6180; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; }
+.wrap { max-width: 760px; margin: 0 auto; padding-inline: 16px; padding-block: 20px 40px; display: grid; gap: 18px; }
+
+.marquee { border: 3px solid var(--accent); border-radius: 14px; padding: 14px 16px; text-align: center; position: relative;
+  background: var(--surface); background-image: radial-gradient(circle, var(--bulb) 3px, transparent 3.5px), radial-gradient(circle, var(--bulb) 3px, transparent 3.5px);
+  background-size: 22px 10px, 22px 10px; background-position: 6px 3px, 6px calc(100% - 3px); background-repeat: repeat-x; }
+.marquee h1 { font-family: var(--font-display); font-weight: 400; color: var(--accent); font-size: clamp(30px, 7vw, 46px); letter-spacing: 0.04em; margin: 6px 0 2px; text-wrap: balance; }
+.marquee p { margin: 0 0 6px; color: var(--muted); font-size: 14px; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tab { font: inherit; font-weight: 800; font-size: 14px; border: 2px solid var(--line); background: var(--surface); color: var(--ink);
+  border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.tab:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid var(--bulb); outline-offset: 2px; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; font-size: 14px; color: var(--muted); }
+.filters label { display: flex; gap: 8px; align-items: center; }
+select { font: inherit; font-weight: 700; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: 10px; padding: 6px 10px; }
+
+.stage { perspective: 1400px; }
+.card { position: relative; width: 100%; min-height: 300px; cursor: pointer; transform-style: preserve-3d; transition: transform 0.5s ease; border: 0; padding: 0; background: none; font: inherit; color: inherit; text-align: left; display: grid; }
+.card.flipped { transform: rotateY(180deg); }
+.face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 18px; padding: 22px 22px 20px; display: grid; align-content: space-between; gap: 18px; min-width: 0; }
+.front { background: var(--surface); border: 2px solid var(--line); box-shadow: 0 6px 20px rgba(30, 10, 50, 0.12); }
+.back { background: var(--back); color: var(--back-ink); transform: rotateY(180deg); }
+.meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.who { background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 4px 12px; }
+.scene { color: var(--muted); padding-top: 4px; }
+.back .scene { color: var(--back-muted); }
+.label { font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+.back .label { color: var(--back-muted); }
+.cue { font-size: clamp(22px, 5vw, 30px); font-weight: 800; line-height: 1.25; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+.line { font-size: clamp(21px, 4.6vw, 28px); font-weight: 800; line-height: 1.3; margin: 0; overflow-wrap: anywhere; }
+.line em, .cue em { font-style: italic; font-weight: 600; opacity: 0.75; font-size: 0.75em; }
+.es { margin: 10px 0 0; font-size: 17px; line-height: 1.4; color: var(--back-muted); }
+.hint { font-size: 13px; color: var(--muted); margin: 0; }
+.back .hint { color: var(--back-muted); }
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { font: inherit; font-weight: 800; font-size: 15px; border-radius: 12px; padding: 10px 16px; cursor: pointer; border: 2px solid var(--line); background: var(--surface); color: var(--ink); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.count { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--muted); }
+.dots { display: flex; flex-wrap: wrap; gap: 6px; }
+.dot { width: 12px; height: 12px; border-radius: 50%; background: var(--line); border: 0; padding: 0; cursor: pointer; }
+.dot.on { background: var(--accent); }
+.empty { padding: 30px; text-align: center; color: var(--muted); background: var(--surface); border-radius: 18px; border: 2px dashed var(--line); }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header class="marquee">
+    <h1>Halloween Auditions</h1>
+    <p>Flashcards para estudiar tu papel, escena a escena</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Escenas" id="tabs"></nav>
+
+  <div class="filters">
+    <label for="who">Mi personaje
+      <select id="who"></select>
+    </label>
+    <label for="mode">Delante de la tarjeta
+      <select id="mode">
+        <option value="cue">El pie (lo que oyes antes)</option>
+        <option value="es">La frase en español</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="controls">
+    <div class="btns">
+      <button class="btn" id="prev" type="button">← Anterior</button>
+      <button class="btn primary" id="flip" type="button">Girar</button>
+      <button class="btn" id="next" type="button">Siguiente →</button>
+    </div>
+    <div class="btns">
+      <button class="btn" id="shuffle" type="button">Mezclar</button>
+      <span class="count" id="count"></span>
+    </div>
+  </div>
+  <div class="dots" id="dots" aria-label="Tarjetas"></div>
+  <p class="hint">Toca la tarjeta para girarla. Con teclado: espacio gira, flechas cambian de tarjeta.</p>
+</div>
+
+<script>
+const SCENES = ["The Directors", "Frankenstein & the Mummy", "The Vampire & the Skeletons", "The Zombies", "The Pumpkin", "The Ghosts' Surprise"];
+const CARDS = [
+  [1, ["ASHLEY"], "(Empieza la obra)", "Liam! Halloween is tomorrow! We need the best monsters right now!", "¡Liam! ¡Halloween es mañana! ¡Necesitamos los mejores monstruos ya!"],
+  [1, ["LIAM"], "...the best monsters right now!", "<em>(Miras la libreta)</em> Yes, boss! The monsters are ready. Let's start! Next!", "¡Sí, jefa! Los monstruos están listos. ¡Empecemos! ¡Siguiente!"],
+  [2, ["FRANKENSTEIN"], "Let's start! Next!", "<em>(Entras despacio)</em> Hello! I am Frankenstein. I am big, green and very strong!", "¡Hola! Soy Frankenstein. ¡Soy grande, verde y muy fuerte!"],
+  [2, ["MUMMY"], "...and very strong!", "I am the Mummy. I am white.", "Soy la Momia. Soy blanca."],
+  [2, ["FRANKENSTEIN", "MUMMY"], "I am white.", "<em>(Miráis a los directores)</em> BOO!", "¡Bu!"],
+  [2, ["ASHLEY"], "BOO!", "Wow, you walk very slowly, but you are scary.", "Vaya, andáis muy despacio, pero dais miedo."],
+  [2, ["LIAM"], "...but you are scary.", "Good job! Next, please!", "¡Buen trabajo! ¡Siguiente, por favor!"],
+  [3, ["VLAD"], "Good job! Next, please!", "<em>(Abres la capa)</em> Good evening... I am the Vampire. I sleep all day and I love the dark night.", "Buenas noches... Soy el Vampiro. Duermo todo el día y me encanta la noche oscura."],
+  [3, ["BONES"], "...I love the dark night.", "And we are the Skeletons!", "¡Y nosotros somos los Esqueletos!"],
+  [3, ["SKELLY"], "And we are the Skeletons!", "We have no skin, we have no hair...", "No tenemos piel, no tenemos pelo..."],
+  [3, ["RATTLES"], "...we have no hair...", "...but we can dance everywhere!", "...¡pero podemos bailar en cualquier sitio!"],
+  [3, ["BONES", "SKELLY", "RATTLES"], "(Después de bailar 5 segundos)", "Shake, shake, rattle and roll!", "¡Mueve, mueve, sacude y baila!"],
+  [3, ["ASHLEY"], "Shake, shake, rattle and roll!", "<em>(Aplaudes)</em> Great rhythm!", "¡Qué buen ritmo!"],
+  [3, ["LIAM"], "Great rhythm!", "Excellent dance, Skeletons! Next!", "¡Baile excelente, Esqueletos! ¡Siguiente!"],
+  [4, ["ZACK", "ZOE", "ZOLA", "ZED"], "Excellent dance, Skeletons! Next!", "<em>(Entráis gimiendo, con los brazos estirados)</em> Uuuuuh... Uuuuuh...", "(Gemido de zombi)"],
+  [4, ["ZACK"], "Uuuuuh... Uuuuuh...", "We are the Zombies. We walk at night.", "Somos los Zombis. Andamos de noche."],
+  [4, ["ZOE"], "...We walk at night.", "We don't run, we don't jump, we only walk like this!", "¡No corremos, no saltamos, solo andamos así!"],
+  [4, ["ZOLA"], "...we only walk like this!", "And we are always very, very hungry...", "Y siempre tenemos mucha, mucha hambre..."],
+  [4, ["ZED"], "...very, very hungry...", "I am hungry!", "¡Tengo hambre!"],
+  [4, ["ZACK", "ZOE", "ZOLA", "ZED"], "I am hungry!", "<em>(Miráis a los directores)</em> Mmm... dinner!", "Mmm... ¡la cena!"],
+  [4, ["LIAM"], "Mmm... dinner!", "<em>(Te escondes tras la libreta)</em> Er... thank you, Zombies! Next!", "Eh... ¡gracias, Zombis! ¡Siguiente!"],
+  [5, ["PUMPKIN"], "Er... thank you, Zombies! Next!", "<em>(Entras saltando)</em> I am the Pumpkin! I am orange and round. I have a candle inside!", "¡Soy la Calabaza! Soy naranja y redonda. ¡Tengo una vela dentro!"],
+  [5, ["ASHLEY"], "...I have a candle inside!", "<em>(Suspiras)</em> Oh... you are very cute, but you are not scary.", "Ay... eres muy mona, pero no das miedo."],
+  [5, ["LIAM"], "...but you are not scary.", "We need a real fright for the show! Is there anyone else left?", "¡Necesitamos un susto de verdad para el espectáculo! ¿Queda alguien más?"],
+  [6, ["ASHLEY"], "(Empieza la escena 6)", "<em>(Miras tus papeles)</em> Well, I think the audition is finished...", "Bueno, creo que la prueba ha terminado..."],
+  [6, ["GHOST 1"], "...the audition is finished...", "<em>(Susurras detrás de Ashley)</em> Excuse me... have you seen any ghosts around here?", "Perdona... ¿has visto algún fantasma por aquí?"],
+  [6, ["GHOST 2"], "...any ghosts around here?", "<em>(Susurras y le quitas la libreta a Liam)</em> Psst! Somebody has stolen your notebook...", "¡Psst! Alguien te ha robado la libreta..."],
+  [6, ["GHOST 1", "GHOST 2", "GHOST 3", "LITTLE GHOST"], "...stolen your notebook...", "<em>(Salís de golpe con los brazos arriba)</em> SURPRISE! BOOOO!", "¡Sorpresa! ¡Buuu!"],
+  [6, ["ASHLEY", "LIAM"], "SURPRISE! BOOOO!", "<em>(Saltáis de las sillas)</em> AHHHHHHH! FANTASMAS!", "¡Aaah! ¡Fantasmas!"],
+  [6, ["LITTLE GHOST"], "AHHHHHHH! FANTASMAS!", "<em>(Te ríes)</em> Haha! I am a ghost!", "¡Jaja! ¡Soy un fantasma!"],
+  [6, ["GHOST 1"], "Haha! I am a ghost!", "We love playing tricks on people, especially on directors!", "¡Nos encanta gastar bromas a la gente, sobre todo a los directores!"],
+  [6, ["GHOST 2"], "...especially on directors!", "<em>(Devuelves la libreta)</em> We hid your papers, we stole your notebook... and you didn't notice anything!", "Escondimos tus papeles, te robamos la libreta... ¡y no te diste cuenta de nada!"],
+  [6, ["GHOST 3"], "...you didn't notice anything!", "<em>(Con el sombrero de Ashley)</em> Don't worry, we always give everything back... well, almost everything!", "No te preocupes, siempre lo devolvemos todo... bueno, ¡casi todo!"],
+  [6, ["ASHLEY"], "...well, almost everything!", "Hey! That's my hat! You really scared us!", "¡Eh! ¡Es mi sombrero! ¡Nos habéis asustado de verdad!"],
+  [6, ["LIAM"], "You really scared us!", "<em>(Emocionado)</em> That was amazing! You are all in the show!", "¡Ha sido increíble! ¡Estáis todos en el espectáculo!"],
+].map(([scene, who, cue, line, es]) => ({ scene, who, cue, line, es }));
+
+const ROLES = ["ASHLEY", "LIAM", "FRANKENSTEIN", "MUMMY", "VLAD", "BONES", "SKELLY", "RATTLES", "ZACK", "ZOE", "ZOLA", "ZED", "PUMPKIN", "GHOST 1", "GHOST 2", "GHOST 3", "LITTLE GHOST"];
+const state = { scene: 1, who: "", mode: "cue", idx: 0, flipped: false, order: null };
+const $ = (id) => document.getElementById(id);
+function save() { try { localStorage.setItem("ha-fc", JSON.stringify({ who: state.who, mode: state.mode, scene: state.scene })); } catch (e) {} }
+try { Object.assign(state, JSON.parse(localStorage.getItem("ha-fc") || "{}")); } catch (e) {}
+
+function deck() {
+  let list = CARDS.filter(c => (state.scene === 0 || c.scene === state.scene) && (!state.who || c.who.includes(state.who)));
+  if (state.order && state.order.length === list.length) list = state.order.map(i => list[i]);
+  return list;
+}
+function label(c) { return c.who.length > 2 ? (c.who.every(w => w.startsWith("GHOST") || w === "LITTLE GHOST") ? "Todos los fantasmas" : c.who[0].startsWith("Z") ? "Los zombis" : "Los esqueletos") : c.who.join(" y "); }
+
+function renderTabs() {
+  const t = $("tabs"); t.innerHTML = "";
+  [["Todas", 0], ...SCENES.map((s, i) => [`Escena ${i + 1}`, i + 1])].forEach(([name, n]) => {
+    const b = document.createElement("button");
+    b.className = "tab"; b.type = "button"; b.setAttribute("role", "tab"); b.textContent = name; b.title = n ? SCENES[n - 1] : "Todas las escenas";
+    b.setAttribute("aria-selected", String(state.scene === n));
+    b.onclick = () => { state.scene = n; state.idx = 0; state.flipped = false; state.order = null; save(); render(); };
+    t.appendChild(b);
+  });
+}
+function render() {
+  renderTabs();
+  const list = deck();
+  const stage = $("stage");
+  if (!list.length) {
+    stage.innerHTML = `<div class="empty">${state.who} no habla en esta escena. Elige otra escena o "Todos los personajes".</div>`;
+    $("count").textContent = "0 / 0"; $("dots").innerHTML = ""; return;
+  }
+  state.idx = Math.max(0, Math.min(state.idx, list.length - 1));
+  const c = list[state.idx];
+  const front = state.mode === "cue"
+    ? `<div><p class="label">Cuando oyes...</p><p class="cue">${c.cue}</p></div><p class="hint">¿Qué dices tú? Piensa y gira la tarjeta.</p>`
+    : `<div><p class="label">En español</p><p class="cue">${c.es}</p></div><p class="hint">¿Cómo se dice en inglés? Piensa y gira la tarjeta.</p>`;
+  const back = state.mode === "cue"
+    ? `<div><p class="label">Tú dices</p><p class="line">${c.line}</p><p class="es">${c.es}</p></div><p class="hint">Pie: ${c.cue}</p>`
+    : `<div><p class="label">En inglés</p><p class="line">${c.line}</p></div><p class="hint">Pie: ${c.cue}</p>`;
+  const meta = `<div class="meta"><span class="who">${label(c)}</span><span class="scene">Escena ${c.scene} · ${SCENES[c.scene - 1]}</span></div>`;
+  stage.innerHTML = `<button class="card${state.flipped ? " flipped" : ""}" id="card" type="button" aria-label="Tarjeta ${state.idx + 1}. Toca para girar">
+    <div class="face front">${meta}${front}</div><div class="face back">${meta}${back}</div></button>`;
+  $("card").onclick = flip;
+  $("count").textContent = `${state.idx + 1} / ${list.length}`;
+  const dots = $("dots"); dots.innerHTML = "";
+  list.forEach((_, i) => { const d = document.createElement("button"); d.type = "button"; d.className = "dot" + (i === state.idx ? " on" : ""); d.setAttribute("aria-label", `Tarjeta ${i + 1}`); d.onclick = () => go(i); dots.appendChild(d); });
+}
+function flip() { state.flipped = !state.flipped; const c = $("card"); if (c) c.classList.toggle("flipped", state.flipped); }
+function go(i) { const n = deck().length; if (!n) return; state.idx = (i + n) % n; state.flipped = false; render(); }
+
+const sel = $("who");
+sel.innerHTML = `<option value="">Todos los personajes</option>` + ROLES.map(r => `<option value="${r}">${r}</option>`).join("");
+sel.value = state.who; $("mode").value = state.mode;
+sel.onchange = () => { state.who = sel.value; state.idx = 0; state.flipped = false; state.order = null; save(); render(); };
+$("mode").onchange = (e) => { state.mode = e.target.value; state.flipped = false; save(); render(); };
+$("prev").onclick = () => go(state.idx - 1);
+$("next").onclick = () => go(state.idx + 1);
+$("flip").onclick = flip;
+$("shuffle").onclick = () => {
+  state.order = null; const n = deck().length; const o = [...Array(n).keys()];
+  for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
+  state.order = o; state.idx = 0; state.flipped = false; render();
+};
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "SELECT") return;
+  if (e.key === "ArrowRight") go(state.idx + 1);
+  else if (e.key === "ArrowLeft") go(state.idx - 1);
+  else if (e.key === " " && e.target.id !== "card") { e.preventDefault(); flip(); }
+});
+render();
+</script>
+
+</body></html>

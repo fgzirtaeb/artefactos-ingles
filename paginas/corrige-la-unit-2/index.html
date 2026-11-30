@@ -1,0 +1,180 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Corrige la Unit 2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
+<style>
+/* Layout: barra de elección (curso → libro → página) arriba; debajo, una tarjeta por actividad con filas de respuesta que se destapan */
+:root{
+  --bg:#eef3f6; --surface:#ffffff; --ink:#173248; --muted:#5d7385; --line:#d3dee6;
+  --pb:#e8603c; --ab:#2a8f84; --ok:#2e9a58; --bad:#d4483d; --sun:#f3b623;
+  --display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1d29; --surface:#172b3b; --ink:#e7f0f6; --muted:#9fb4c4; --line:#2a4458;
+  --pb:#ff8a63; --ab:#45c1b2; --ok:#55c983; --bad:#ff6f63; --sun:#ffcb4f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1d29; --surface:#172b3b; --ink:#e7f0f6; --muted:#9fb4c4; --line:#2a4458;
+  --pb:#ff8a63; --ab:#45c1b2; --ok:#55c983; --bad:#ff6f63; --sun:#ffcb4f; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 40px}
+button{font-family:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,5vw,2.4rem);margin:0;text-wrap:balance}
+h1 small{display:block;font-family:var(--body);font-size:.85rem;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.lbl{font-weight:800;font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.courses{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.courses button{border:3px solid var(--line);background:var(--surface);border-radius:18px;padding:12px 4px;font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,4vw,1.8rem)}
+.courses button.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.books{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.books button{border:3px solid var(--bc);background:var(--surface);border-radius:20px;padding:14px 10px;font-family:var(--display);font-weight:600;font-size:clamp(1.1rem,3.6vw,1.5rem);display:flex;flex-direction:column;align-items:center;gap:2px}
+.books button small{font-family:var(--body);font-size:.78rem;font-weight:700;color:var(--muted)}
+.books button.on{background:var(--bc);color:#fff}
+.books button.on small{color:#fff;opacity:.9}
+.pages{display:flex;gap:8px;flex-wrap:wrap}
+.pages button{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 14px;font-weight:800;font-size:.95rem}
+.pages button.on{border-color:var(--bc);background:color-mix(in srgb,var(--bc) 16%,var(--surface))}
+.acts{display:flex;flex-direction:column;gap:14px}
+.act{background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.ahead{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.num{flex:none;display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--bc);color:#fff;font-family:var(--display);font-weight:700;font-size:1.15rem}
+.ahead h2{margin:0;font-family:var(--display);font-weight:600;font-size:1.2rem;flex:1 1 220px;min-width:0;text-wrap:balance}
+.score{font-weight:800;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.note{margin:0;font-weight:700;font-size:.88rem;color:var(--muted)}
+.rows{display:flex;flex-direction:column;gap:6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border-radius:14px;background:var(--bg)}
+.q{font-weight:700;min-width:0}
+.a{grid-column:1/-1;font-family:var(--display);font-weight:600;font-size:1.15rem;color:var(--ok)}
+.ctl{display:flex;gap:6px}
+.see{border:2px solid var(--bc);background:var(--surface);border-radius:10px;padding:6px 12px;font-weight:800;font-size:.85rem}
+.mk{border:2px solid var(--line);background:var(--surface);border-radius:10px;width:2.4rem;height:2.2rem;font-size:1.05rem;font-weight:800}
+.mk.y.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.mk.n.on{background:var(--bad);border-color:var(--bad);color:#fff}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools button{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:7px 12px;font-weight:800;font-size:.85rem}
+.oral{background:var(--surface);border:2px dashed var(--line);border-radius:22px;padding:16px;font-weight:700;color:var(--muted);text-align:center}
+@media (max-width:480px){.courses{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.courses button{border-radius:14px}}
+@media (prefers-reduced-motion:no-preference){.a{animation:pop .2s ease-out}@keyframes pop{from{opacity:0;transform:translateY(4px)}}}
+</style>
+
+<div class="wrap">
+  <h1><small>C.R.A. Jimena Muñiz · English</small>Corrige tu actividad · Unit 2</h1>
+  <div><p class="lbl">1. Tu curso</p><div class="courses" id="courses"></div></div>
+  <div><p class="lbl">2. Tu libro</p><div class="books" id="books"></div></div>
+  <div><p class="lbl">3. La página</p><div class="pages" id="pages"></div></div>
+  <div class="acts" id="acts"></div>
+</div>
+
+<script>
+const D={
+"2":{pb:[
+ {p:"p.16 · Lesson 1",oral:true},
+ {p:"p.17 · Lesson 2",a:[
+  {n:1,t:"Look, listen and match.",it:[["1 brush","c · Lisa"],["2 paint tube","e · Kevin"],["3 chalk","a · Ms Rainbow"],["4 marker","b · Ms Craig"],["5 picture","d · the mouse"]]},
+  {n:2,t:"Read and say.",it:[["1","It's Lisa's brush."],["2","It's Kevin's paint tube."],["3","It's Ms Rainbow's chalk."],["4","It's Ms Craig's marker."],["5","It's the mouse's picture."]]}]}],
+ ab:[
+ {p:"p.10 · Lesson 1",a:[
+  {n:1,t:"Read, look and match. Then colour.",it:[["1 red brush","b · 🖍️ red"],["2 purple marker","a · 🖍️ purple"],["3 blue paint tube","d · 🖍️ blue"],["4 yellow chalk","c · 🖍️ yellow"],["5 green pencil case","e · 🖍️ green"],["6 orange bottle of glue","f · 🖍️ orange"]]},
+  {n:2,t:"Read, look and match.",it:[["1 desk","b"],["2 marker","c"],["3 paint tube","a"],["4 brush","d"]]}]},
+ {p:"p.11 · Lesson 2",a:[
+  {n:1,t:"Look, read and write. Then colour.",it:[["1 It's a pink …","marker"],["2 It's a purple …","paint tube"],["3 It's a yellow …","picture"],["4 It's a brown …","brush"],["5 It's a green …","chalk"]]},
+  {n:2,t:"Look, read and write.",it:[["1 Whose … is this?","brush"],["2 Whose … is this?","paint tube"],["3 Whose … is this?","chalk"],["4 Whose … is this?","marker"],["5 Whose … is this?","picture"]]}]}]},
+"3":{pb:[
+ {p:"p.18 · Lesson 1",a:[
+  {n:1,t:"Listen, find and point.",it:[["1","a parrot"],["2","an elephant"],["3","a frog"],["4","a monkey"],["5","a snake"],["6","a fish"],["7","a tiger"],["8","a zebra"]]}]},
+ {p:"p.19 · Lesson 2",a:[
+  {n:1,t:"Ask and answer.",it:[["1 Where's the elephant?","It's behind the house."],["2 Where's the zebra?","It's behind the house."],["3 Where's the tiger?","It's under the house."],["4 Where's the snake?","It's on the house."],["5 Where's the bird?","It's on the house."],["6 Where's the frog?","It's under the house."],["7 Where's the monkey?","It's in the house."]]},
+  {n:2,t:"Listen and read.",it:[["lizard","in the tree ✔"],["elephant","under the tree ✔"]]},
+  {n:3,t:"Look at Activity 2. Then ask and answer.",it:[["Where's the lizard?","It's in the tree."],["Where's the elephant?","It's under the tree."]]}]}],
+ ab:[
+ {p:"p.14 · Lesson 1",a:[
+  {n:1,t:"Read and match.",it:[["1","a zebra"],["2","an elephant"],["3","a monkey"],["4","a snake"],["5","a fish"],["6","a parrot"],["7","a tiger"],["8","a frog"]]},
+  {n:2,t:"Look at Activity 1 and write.",it:[["1 ➡️","zebra"],["2 ⬇️","elephant"],["3 ➡️","monkey"],["4 ⬇️","snake"],["5 ➡️","fish"],["6 ➡️","parrot"],["7 ➡️","tiger"],["8 ⬇️","frog"]]}]},
+ {p:"p.15 · Lesson 2",a:[
+  {n:1,t:"Read and circle.",it:[["1","on"],["2","behind"],["3","in"],["4","under"]]},
+  {n:2,t:"Look and write the answers.",it:[["1 Where's the snake?","It's under the house."],["2 Where's the monkey?","It's behind the house."],["3 Where's the parrot?","It's on the house."],["4 Where's the tiger?","It's under the tree."],["5 Where's the lizard?","It's in the tree."]]},
+  {n:3,t:"Write the questions and answers.",it:[["1","Where's the zebra? It's behind the tree."],["2","Where's the frog? It's on the house."]]}]}]},
+"4":{pb:[
+ {p:"p.18 · Lesson 1",a:[
+  {n:2,t:"Listen and say. Then sing.",note:"Las palabras que faltan.",it:[["1","cloudy"],["2","windy"],["3","hot"],["4","snowing"]]}]},
+ {p:"p.19 · Lesson 2",a:[
+  {n:2,t:"Listen, point and say.",it:[["a","It's raining."],["b","It's sunny and hot."],["c","It's snowing. It's cold."],["d","It's windy."],["e","It's cold."]]},
+  {n:3,t:"Look and read. Then say yes or no.",it:[["1","No. They're in the snow."],["2","Yes."],["3","Yes."],["4","No. His jumper is red."],["5","Yes."],["6","No. The scarf is green and yellow."]]}]}],
+ ab:[
+ {p:"p.14 · Lesson 1",a:[
+  {n:1,t:"Match.",it:[["1","It's sunny."],["2","It's raining."],["3","It's cold."],["4","It's cloudy."],["5","It's snowing."],["6","It's hot."],["7","It's windy."]]},
+  {n:2,t:"Listen and complete.",it:[["1","cloudy"],["2","windy"],["3","sunny"],["4","snowing"],["5","cold"],["6","cloudy"]]}]},
+ {p:"p.15 · Lesson 2",a:[
+  {n:1,t:"Look and circle.",it:[["1","It's hot and sunny."],["2","It's cloudy."],["3","It's raining."],["4","It's windy."],["5","It's cold and snowing."]]},
+  {n:2,t:"Find the differences. Write sentences about Picture b.",note:"El orden de tus frases puede ser otro.",it:[["1","It's hot."],["2","It isn't cold."],["3","It's sunny."],["4","It isn't snowing."],["5","It isn't cloudy."],["6","He's wearing trainers."],["7","He isn't wearing a scarf."],["8","He isn't wearing boots."]]}]}]},
+"5":{pb:[
+ {p:"p.18 · Lesson 1",a:[
+  {n:1,t:"Solve the riddles and match.",it:[["1","tigers"],["2","bats"],["3","whales"],["4","raccoons"]]}]},
+ {p:"p.19 · Lesson 2",a:[
+  {n:2,t:"Read again and say true or false. Correct the false sentences.",it:[["1","True."],["2","True."],["3","False. It doesn't live in trees. It lives on land."],["4","False. It swims."],["5","True."],["6","False. It doesn't eat a lot in winter."]]}]}],
+ ab:[
+ {p:"p.14 · Lesson 1",a:[
+  {n:1,t:"Read, listen and match.",it:[["1 Raccoons","b"],["2 Whales","a"],["3 Bats","d"],["4 Tigers","c"]]},
+  {n:2,t:"Complete with the verbs from the box. Then number the pictures.",it:[["1 · 2 · 3","live · jump · eat"],["4 · 5 · 6","live · climb · play"],["7 · 8","hunt · hide"],["Pictures","a = 2 · b = 3 · c = 1"]]}]},
+ {p:"p.15 · Lesson 2",a:[
+  {n:1,t:"Read and circle.",it:[["1 raccoon","lives · doesn't live · eats · likes"],["2 frog","eats · doesn't eat · swims · doesn't run"],["3 bat","doesn't live · lives · doesn't sleep · sleeps"],["4 fish","lives · doesn't live · doesn't eat · swims"]]},
+  {n:2,t:"Read the fact file. Then complete the text.",it:[["2","catches"],["3","doesn't sleep"],["4","sleeps"],["5","doesn't live"],["6","climbs"],["7","lives"]]},
+  {n:3,t:"Choose an animal and write four sentences.",note:"Respuesta libre. Comprueba: 2 frases con ✔ (bats live…) y 2 con ✘ (bats don't…).",it:[["Ejemplo","Bats live in trees. Bats sleep all day. Bats don't live in water. Bats don't sleep at night."]]}]}]},
+"6":{pb:[
+ {p:"p.18 · Lesson 1",a:[
+  {n:1,t:"Read and match. Then say the correct names.",it:[["1","Alexander Bell"],["2","Wolfgang Mozart"],["3","Elizabeth Blackwell"],["4","Vincent Van Gogh"],["5","Krystyna Chojnowska-Liskiewicz"],["6","Amelia Earhart"]]},
+  {n:4,t:"Say a key word. Your partner says the profession.",it:[["the telephone","Inventor!"],["a picture","Artist!"],["a ship","Sailor!"],["a plane","Pilot!"],["a hospital","Doctor!"],["the piano","Musician!"]]}]},
+ {p:"p.19 · Lesson 2",a:[
+  {n:1,t:"Listen and read. Who is she?",it:[["Quiz","Krystyna Chojnowska-Liskiewicz"]]},
+  {n:2,t:"Read again and say true or false. Then correct the false sentences.",it:[["1","False. She was born in Poland."],["2","False. She lived in Poland."],["3","False. She liked the sea."],["4","True."]]},
+  {n:5,t:"Read and correct the sentences.",it:[["1","She didn't arrive in Australia. She arrived in Las Palmas."],["2","She didn't travel in a plane. She travelled in a boat."],["3","She didn't cross only one ocean. She travelled around the world."]]}]}],
+ ab:[
+ {p:"p.14 · Lesson 1",a:[
+  {n:1,t:"Complete the sentences. Then write the professions.",it:[["1","worked · helped → a doctor"],["2","invented → inventors"],["3","helped → an inventor"],["4","painted · loved → an artist"],["5","played → a musician"],["6","travelled → a sailor"]]}]},
+ {p:"p.15 · Lesson 2",a:[
+  {n:1,t:"Listen and match.",it:[["1 Pablo Picasso","d · an artist"],["2 Ludwig van Beethoven","e · a musician"],["3 Harriet Quimby","b · a pilot"],["4 Alexander Fleming","a · a doctor"],["5 Florence Parpart","c · an inventor"]]},
+  {n:2,t:"Listen again and correct the mistakes.",it:[["2","He didn't play the drums. He played the piano."],["3","She didn't travel across the USA. She flew across the English Channel."],["4","He didn't discover anaesthesia. He discovered penicillin."],["5","She didn't invent central heating. She invented the electric refrigerator."]]},
+  {n:3,t:"Read the notes and write about these famous people.",it:[["2","Thomas Edison invented the light bulb."],["3","Beryl Markham travelled west across the Atlantic Ocean."],["4","Antonio Vivaldi didn't play the guitar."]]}]}]}
+};
+const BOOKS={pb:["Pupil's Book","libro de clase","var(--pb)"],ab:["Activity Book","cuaderno","var(--ab)"]};
+const S={c:"2",b:"ab",p:0,open:{},mark:{}};
+try{const v=JSON.parse(localStorage.getItem("corrige-u2")||"null");if(v&&D[v.c]){S.c=v.c;S.b=v.b in BOOKS?v.b:"ab"}}catch(e){}
+function fromHash(){const m=/^#c([2-6])(?:-(pb|ab))?$/.exec(location.hash);if(m){S.c=m[1];if(m[2])S.b=m[2];S.p=0;S.open={};S.mark={}}}
+fromHash();
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function save(){try{localStorage.setItem("corrige-u2",JSON.stringify({c:S.c,b:S.b}))}catch(e){}}
+function render(){
+  const bc=BOOKS[S.b][2]; document.documentElement.style.setProperty("--bc",bc);
+  $("#courses").innerHTML=Object.keys(D).map(c=>`<button type="button" class="${c===S.c?"on":""}" data-c="${c}">${c}º</button>`).join("");
+  $("#books").innerHTML=Object.entries(BOOKS).map(([k,[n,s,col]])=>`<button type="button" style="--bc:${col}" class="${k===S.b?"on":""}" data-b="${k}">${n}<small>${s}</small></button>`).join("");
+  const P=D[S.c][S.b]; if(S.p>=P.length)S.p=0;
+  $("#pages").innerHTML=P.map((x,i)=>`<button type="button" class="${i===S.p?"on":""}" data-p="${i}">${esc(x.p)}</button>`).join("");
+  const pg=P[S.p];
+  if(pg.oral){$("#acts").innerHTML=`<div class="oral">En esta página las actividades son orales (escuchar, cantar y señalar). No hay nada que corregir.</div>`;bind();return}
+  $("#acts").innerHTML=pg.a.map((A,ai)=>{
+    const ok=A.it.filter((_,i)=>S.mark[ai+"-"+i]==="y").length;
+    return `<section class="act"><div class="ahead"><span class="num">${A.n}</span><h2>${esc(A.t)}</h2><span class="score">✔ ${ok}/${A.it.length}</span></div>
+    ${A.note?`<p class="note">${esc(A.note)}</p>`:""}
+    <div class="rows">${A.it.map(([q,a],i)=>{const k=ai+"-"+i,o=S.open[k],m=S.mark[k];
+      return `<div class="row"><span class="q">${esc(q)}</span><span class="ctl">${o?`<button type="button" class="mk y ${m==="y"?"on":""}" data-mk="${k}" data-v="y" aria-label="La tenía bien">✔</button><button type="button" class="mk n ${m==="n"?"on":""}" data-mk="${k}" data-v="n" aria-label="La tengo que corregir">✘</button>`:`<button type="button" class="see" data-o="${k}">Ver</button>`}</span>${o?`<span class="a">${esc(a)}</span>`:""}</div>`}).join("")}</div>
+    <div class="tools"><button type="button" data-all="${ai}">Ver todas</button><button type="button" data-hide="${ai}">Ocultar</button></div></section>`}).join("");
+  bind();
+}
+function bind(){
+  document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{S.c=b.dataset.c;S.p=0;S.open={};S.mark={};save();render()});
+  document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{S.b=b.dataset.b;S.p=0;S.open={};S.mark={};save();render()});
+  document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{S.p=+b.dataset.p;S.open={};S.mark={};render()});
+  document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{S.open[b.dataset.o]=1;render()});
+  document.querySelectorAll("[data-mk]").forEach(b=>b.onclick=()=>{const k=b.dataset.mk;S.mark[k]=S.mark[k]===b.dataset.v?null:b.dataset.v;render()});
+  const items=ai=>D[S.c][S.b][S.p].a[ai].it;
+  document.querySelectorAll("[data-all]").forEach(b=>b.onclick=()=>{const ai=b.dataset.all;items(ai).forEach((_,i)=>S.open[ai+"-"+i]=1);render()});
+  document.querySelectorAll("[data-hide]").forEach(b=>b.onclick=()=>{const ai=b.dataset.hide;items(ai).forEach((_,i)=>{delete S.open[ai+"-"+i];delete S.mark[ai+"-"+i]});render()});
+}
+addEventListener("hashchange",()=>{fromHash();render()});
+render();
+</script>
+
+</body></html>

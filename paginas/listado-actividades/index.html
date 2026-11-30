@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Listado de actividades — Inglés C.R.A. Jimena Muñiz</title>
+<style>
+:root{
+  --ink:#1f2937; --sub:#6b7280; --line:#d9dee6; --bg:#ffffff; --panel:#f6f8fb;
+  --accent:#2563eb; --accent-soft:#eaf1ff; --card:#ffffff;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e5e7eb; --sub:#9ca3af; --line:#33404f; --bg:#0f1520; --panel:#161e2b;
+    --accent:#60a5fa; --accent-soft:#1b2740; --card:#141c29;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e5e7eb; --sub:#9ca3af; --line:#33404f; --bg:#0f1520; --panel:#161e2b;
+  --accent:#60a5fa; --accent-soft:#1b2740; --card:#141c29;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.4;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);}
+header{padding:16px 18px 0;max-width:1300px;margin:0 auto;}
+h1{font-size:1.2rem;margin:0 0 2px;}
+.subtitle{color:var(--sub);font-size:0.85rem;margin-bottom:10px;}
+nav.tabs{max-width:1300px;margin:0 auto;display:flex;gap:6px;flex-wrap:wrap;padding:8px 18px;border-bottom:1px solid var(--line);}
+nav.tabs button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 16px;font-size:0.9rem;cursor:pointer;font-family:inherit;font-weight:600;}
+nav.tabs button.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+main{max-width:1300px;margin:0 auto;padding:16px 18px 80px;}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px;}
+button.btn{background:var(--accent);color:#fff;border:none;border-radius:7px;padding:10px 18px;font-size:0.9rem;cursor:pointer;font-family:inherit;font-weight:600;}
+table.listado{width:100%;border-collapse:collapse;font-size:0.86rem;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+table.listado th{text-align:left;background:var(--accent-soft);color:var(--accent);padding:10px 12px;font-size:0.76rem;text-transform:uppercase;letter-spacing:.03em;border-bottom:1px solid var(--line);}
+table.listado td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+table.listado tr:last-child td{border-bottom:none;}
+td.fecha{white-space:nowrap;color:var(--sub);font-size:0.8rem;}
+td.unidad{white-space:nowrap;font-weight:600;}
+td.pagina{white-space:nowrap;color:var(--accent);font-weight:600;}
+.section-title{font-size:1.05rem;margin:26px 0 10px;}
+.section-title:first-of-type{margin-top:0;}
+
+@media print{
+  body *{visibility:hidden;}
+  #printarea, #printarea *{visibility:visible;}
+  #printarea{display:block !important;position:absolute;left:0;top:0;width:100%;}
+  .psheet{padding:14mm 12mm;font-family:Georgia, 'Times New Roman', serif; color:#111;}
+  .psheet + .psheet{page-break-before:always;}
+  .psheet h1{font-size:16pt;margin:0 0 2pt;}
+  .psheet .meta{font-size:9.5pt;color:#444;margin-bottom:10pt;border-bottom:1pt solid #111;padding-bottom:6pt;}
+  .psheet table{width:100%;border-collapse:collapse;font-size:9.5pt;}
+  .psheet table th{text-align:left;border-bottom:1.2pt solid #111;padding:5pt 4pt;}
+  .psheet table td{padding:5pt 4pt;border-bottom:0.5pt solid #bbb;vertical-align:top;}
+  .psheet table td.fecha, .psheet table td.pagina{white-space:nowrap;}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>📋 Listado de actividades — 1.er trimestre</h1>
+  <div class="subtitle">C.R.A. Jimena Muñiz · Inglés · Fecha · Unidad · Página · Ejercicios</div>
+</header>
+<nav class="tabs" id="tabsCurso"></nav>
+<main id="main"></main>
+<div id="printarea" style="display:none"></div>
+
+<script>
+const DATASET = {
+"2": [
+{
+"fecha": "9–18 sept",
+"unidad": "Evaluación inicial + apertura",
+"pagina": "—",
+"ejercicios": "Evaluación inicial (registro anecdótico, guía de observación, prueba oral, revisión de expediente). Feria \"Hello, C.R.A. Jimena Muñiz!\": tarjeta de presentación — nombre, color favorito y un juguete o animal que le gusta (I'm.../I like...)."
+},
+{
+"fecha": "21–25 sept",
+"unidad": "Hello! (repaso)",
+"pagina": "PB pp.4-5",
+"ejercicios": "1. Listen, point and say (pista 1:02) — escuchar y señalar a cada personaje mientras se presenta: “Hello, I’m Lisa/Jack/Sally/Ben”. 2. Tell the class your name — juego de la pelota: preguntar y responder “What’s your name?” / “I’m…” 3. Listen, count and match. Then listen (pista 1:03) — contar 1-10, resolver sumas sencillas (+10) y comprobar con la canción “Numbers”. 4. Listen and colour. Then listen again and sing (pista 1:04) — colorear según el color escuchado y cantar “Mixing colours”. Let's have fun! Canción “When is the English class?” como rutina de apertura."
+},
+{
+"fecha": "21–25 sept",
+"unidad": "Hello! (repaso)",
+"pagina": "PB pp.6-7",
+"ejercicios": "1. Look and listen. Then sing (pista 1:05) — escena de la clase con Ms Craig y Grandpa; juego “I spy…”; canción “Hello!”. 2. Look and colour — localizar y colorear objetos de la escena según el color indicado (“What colour is it?”). 3. Find and colour — colorear los números indicados (12, 13, 14, 15, 16) del color correcto. 4. Find and write the numbers — completar operaciones matemáticas sencillas (+10) a partir de la escena. Let's have fun! Canción “Mixing colours” señalando objetos reales del aula de cada color."
+},
+{
+"fecha": "21–25 sept",
+"unidad": "Hello! (repaso)",
+"pagina": "PB p.8",
+"ejercicios": "1. Look and listen (pista 1:06) — observar las viñetas y predecir la historia; juego “I spy… Ben/Lisa/Sally/Jack”. 2. Listen and read (pista 1:07) — escuchar y seguir la historia señalando cada viñeta (de izquierda a derecha); dramatizar los personajes (“Who’s this? – It’s…”). Let's have fun! Valores: ser amable al conocer a alguien nuevo y aceptar las diferencias (reacción de Ms Craig al ver a los ratones Lisa y Ben)."
+},
+{
+"fecha": "21–25 sept",
+"unidad": "Hello! (repaso)",
+"pagina": "PB p.9",
+"ejercicios": "1. Listen. Then tick or cross (pista 1:08) — escuchar quién es quién en cada viñeta y marcar si es verdadero o falso. 2. Listen and colour (pista 1:09) — colorear cada número según el color escuchado. 3. Write the numbers. Then ask and answer — completar operaciones matemáticas y preguntarse los resultados en parejas. Let's have fun! Activity bank: tarjeta de presentación (nombre + edad + dibujo); dramatización de la historia por grupos; fichas fotocopiables “Who is who?” y “Whose is this?”."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 Good morning!",
+"pagina": "PB p.10",
+"ejercicios": "Vocab: ropa (boots, glasses, shorts, socks, trainers, T-shirt), tiempo (cloudy, cold, hot, rainy, sunny, windy), in/on/under. Chant de vocabulario (pista 1:10); trazar y colorear prendas de la escena; canción \"Good morning!\" con Mum/Jack/Sally, escuchar y marcar el tiempo (pista 1:11-1:12)."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 Good morning!",
+"pagina": "PB p.11",
+"ejercicios": "Gram: Where are my (shorts)? They're (on) (the table). Observar la escena y marcar prendas (Act.1); escuchar y marcar lo que dice Jack (pista 1:13, Act.2); completar el banner de colores y colorear según lo leído (Act.3). Recortables de ropa/tiempo al final del libro para juegos."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 Good morning!",
+"pagina": "PB p.12",
+"ejercicios": "\"It's story time!\": Sally no encuentra sus gafas, calcetines ni zapatillas (pista 1:14). Escuchar y predecir el problema; escuchar y leer señalando los bocadillos (pista 1:15); dramatizar la historia en grupos de 5."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 Good morning!",
+"pagina": "PB p.13, AB p.6-9",
+"ejercicios": "Escuchar la historia otra vez y numerar las prendas en orden (pista 1:16); emparejar cada prenda con su ubicación (on/under + bed/table/school bag). AB p.6-9: leer-mirar-escribir/colorear sobre ropa y ubicaciones."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 Good morning!",
+"pagina": "PB p.14",
+"ejercicios": "Lisa ha perdido dos prendas: escuchar y averiguar cuáles (pista 1:17); pegar las pegatinas en el lugar correcto; repetir el chant."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 Good morning!",
+"pagina": "PB p.15, AB p.42",
+"ejercicios": "Escuchar y decidir qué tiempo hace y de qué color es cada prenda de Sally (pista 1:19); escribir las palabras de ropa y tiempo en el \"Mini dictionary\" (AB p.42) mientras suenan los chants/canciones de la unidad."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 The art lesson",
+"pagina": "PB p.16",
+"ejercicios": "Vocab: board, brush, chalk, desk, floor, marker, paint tube, picture. Gram: Where is my (pink chalk)? It's (under the chair)! Whose (brush) is this? It's Jack's./It's mine. Chant de vocabulario (pista 1:21); encontrar y contar objetos en la escena de la clase de plástica (pista 1:22)."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 The art lesson",
+"pagina": "PB p.17",
+"ejercicios": "Escuchar y averiguar de quién es cada objeto perdido (pista 1:23-24, \"Whose brush is this? It's Kevin's/Ms Craig's/Lisa's...\"); jugar por parejas a \"Whose brush is this?\" con las tarjetas recortables."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 The art lesson",
+"pagina": "PB p.18",
+"ejercicios": "\"It's story time!\": Jack pierde su rotulador verde, su bote de pintura y su pincel en la clase de plástica — acaba manchando la camiseta de Ms Rainbow (pista 1:25). Escuchar y predecir la situación; dramatizar."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 The art lesson",
+"pagina": "PB p.19",
+"ejercicios": "Escuchar otra vez y numerar los fotogramas de la historia en orden (pista 1:27); pegar las pegatinas (bote de pintura, mancha de pintura, tiza) en su sitio."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 The art lesson",
+"pagina": "PB p.20",
+"ejercicios": "Ms Rainbow ha perdido su tiza rosa y encuentra el bote de pintura de Jack (pista 1:28-29); escuchar y pegar pegatinas; decir de quién son los objetos (Ben's/Lisa's)."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 The art lesson",
+"pagina": "PB p.21, AB p.42",
+"ejercicios": "Repetir los chants de la unidad y cerrar con el \"Mini dictionary\" de objetos de clase (AB p.42)."
+},
+{
+"fecha": "9–13 nov",
+"unidad": "Consolidation 1 y 2",
+"pagina": "PB pp.22-23",
+"ejercicios": "Repaso de números, colores, objetos de aula, ropa, tiempo y preposiciones de lugar. Act.1: escuchar y numerar 4 viñetas con preguntas variadas (Who's this? What's this? Where is...? Whose... is this? What's the weather like?), luego dramatizar por parejas (pista 1:32). Act.2: leer y emparejar preguntas con imágenes. Igual que en 3.º/4.º, aquí el repaso está en el propio Pupil's Book (no solo en el Activity Book)."
+},
+{
+"fecha": "16 nov–22 dic",
+"unidad": "Refuerzo y cierre",
+"pagina": "—",
+"ejercicios": "Repaso y consolidación oral/escrita de las Unidades 1 y 2; actividades temáticas de Halloween y Navidad; cierre de evidencias del trimestre."
+}
+],
+"3": [
+{
+"fecha": "9–18 sept",
+"unidad": "Evaluación inicial + apertura",
+"pagina": "—",
+"ejercicios": "Evaluación inicial (registro anecdótico, guía de observación, prueba oral, revisión de expediente). Feria \"Hello, C.R.A. Jimena Muñiz!\": tarjeta de presentación — + edad, un deporte o comida que le gusta o no le gusta (I like / I don't like...)."
+},
+{
+"fecha": "21–25 sept",
+"unidad": "Hello! (repaso)",
+"pagina": "PB p.4",
+"ejercicios": "1. Find the numbers. Point and say — encontrar y escribir los números 1-10 en la escena. 2. Listen and read (pista 1:02) — escuchar y confirmar predicciones sobre Hassan y Bobby; repetir “How old are you? – I’m nine.”; luego líneas de Vicky y Natalie. 3. Match and say — emparejar a cada personaje (Hassan, Natalie, Bobby, Vicky) con su frase de presentación. Let's have fun! “New identity”: etiqueta con nombre y edad inventados, música, presentarse al parar la música. Juego de la pelota: “Hello, I’m…”"
+},
+{
+"fecha": "21–25 sept",
+"unidad": "Hello! (repaso)",
+"pagina": "PB p.5",
+"ejercicios": "1. Look and match — emparejar a los personajes con su nombre y frase de presentación. 2. Listen and complete (pista 1:03) — completar la edad que falta en los bocadillos de las dos niñas. 3. Ask and answer — preguntarse el nombre y la edad en parejas, usando los bocadillos como modelo. Let's have fun! Canción “Goodbye” (pista 2:39) para cerrar la sesión."
+},
+{
+"fecha": "21–25 sept",
+"unidad": "Hello! (repaso)",
+"pagina": "PB p.6",
+"ejercicios": "1. Listen and point. Then listen again and repeat (pista 1:06) — con objetos recortables en la mesa, escuchar y numerarlos. 2. Listen and read. Then sing and act out (pista 1:07) — canción “In the classroom”, cantar y dramatizar. Let's have fun! Chant “One banana, two bananas…” para repasar números. Memory game: cerrar el libro y decir el objeto al oír un número."
+},
+{
+"fecha": "21–25 sept",
+"unidad": "Hello! (repaso)",
+"pagina": "PB p.7",
+"ejercicios": "1. Point, ask and answer — mini diálogo con las imágenes de la p.7, dramatizado por parejas. 2. Look and answer. Then listen and check (pista 1:08) — dibujo progresivo en la pizarra (“Is it a pen?”), responder sí/no hasta acertar. Let's have fun! Memotest por parejas con flashcards y word cards boca abajo, formando parejas objeto-palabra."
+},
+{
+"fecha": "21–25 sept",
+"unidad": "Hello! (repaso)",
+"pagina": "PB p.8",
+"ejercicios": "1. Read and say a or b — distinguir frases en singular/plural sobre objetos dibujados en la pizarra. 2. Look and guess — identificar It’s.../They’re... y practicar la pronunciación de las formas contraídas. Let's have fun! Juego de mimo (“Is it a…?”); juego del pañuelo (adivinar un objeto a ciegas); “Where’s the…?” con flashcards."
+},
+{
+"fecha": "21–25 sept",
+"unidad": "Hello! (repaso)",
+"pagina": "PB p.9",
+"ejercicios": "1. Look and answer — objetos tapados parcialmente en la mesa: “Are they pencils?” – Yes/No, they aren’t. 2. Look at Activity 1. Then play the game — adivinar un objeto por su número y color, primero en gran grupo y luego por parejas. Canción “What’s the weather like today?” (pista 2:38) como puente hacia la Unidad 1. Let's have fun! “Unfinished drawings”: por parejas, dibujar y adivinar objetos escolares en plural."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 Time for sport",
+"pagina": "PB p.10",
+"ejercicios": "Vocab: play football/hockey/basketball, swim, rollerblade, ride a bike. Escena \"sports centre\": escuchar y señalar cada deporte (pista 1:09); canción \"Let's play sports!\" (pista 1:10), dramatizada por Vicky y Bobby."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 Time for sport",
+"pagina": "PB p.11, AB p.6",
+"ejercicios": "Gram: I can (play football). I can't (swim). Juego de memoria con la secuencia de deportes; escuchar a Hassan y decir sí/no según lo que sabe hacer (pista 1:12). AB p.6: completar con can/can't."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 Time for sport",
+"pagina": "PB p.12, AB p.7",
+"ejercicios": "Gram: Can you (swim)? Yes, I can./No, I can't. Diálogo de la profesora de EF y Natalie, escuchar-leer-dramatizar (pista 1:13); preguntarse en parejas sobre habilidades. AB p.7."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 Time for sport",
+"pagina": "PB p.13, AB p.9",
+"ejercicios": "Vocab nuevo: bike, basketball, rollerblades, football, helmet, skateboard. Gram: I've got (a football). Escuchar y señalar objetos (pista 1:14); escuchar a Kate/Kevin/Annie y decir de qué color es cada objeto (pista 1:15). AB p.9."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 Time for sport",
+"pagina": "PB p.14",
+"ejercicios": "Historia de Joe, Tony y Mandy sobre un monopatín (viejo/nuevo). Escuchar y leer, decir quién habla (pista 1:16); colorear según la historia; responder yes/no sobre lo leído."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 Time for sport",
+"pagina": "PB p.15, AB p.11",
+"ejercicios": "Proyecto individual en 3 pasos: nombrar los propios objetos deportivos, escribir frases (I can.../I've got...), y notas + dibujo sobre las propias actividades favoritas."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 Time for sport",
+"pagina": "PB pp.16-17",
+"ejercicios": "Primer episodio: Ronnie y Casey en el bosque con un diamante mágico. Escuchar, leer y responder preguntas (pista 1:17); escribir preguntas y respuestas sobre lo que tiene cada personaje."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 Time for sport",
+"pagina": "AB p.13",
+"ejercicios": "Repaso de vocabulario y gramática de la unidad (3 actividades) + autoevaluación con caras (☺/😐/☹), equivalente al semáforo."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 Animal watch",
+"pagina": "PB p.18",
+"ejercicios": "Vocab: elephant, fish, frog, monkey, parrot, snake, tiger, zebra. Escuchar y señalar animales (pista 1:18); canción \"Where's the elephant?\" (pista 1:19)."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 Animal watch",
+"pagina": "PB p.19, AB p.15",
+"ejercicios": "Vocab: behind, in, on, under. Gram: Where's (the tiger)? It's (on) (the tree). Diálogo Vicky-Kim con carteles de animales, escuchar y leer (pista 1:20); preguntar/responder dónde está cada animal. AB p.15."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 Animal watch",
+"pagina": "PB p.20, AB p.16",
+"ejercicios": "Diálogo Hassan-Kim sobre un lagarito, escuchar y dramatizar (pista 1:21). Preguntas sí/no: Is the (monkey) (behind/in/under) the tree? AB p.16."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 Animal watch",
+"pagina": "PB p.21, AB p.17",
+"ejercicios": "Vocab: climb, crawl, fly, hunt, jump, run, swim. Gram: Parrots (can) fly. They (can't) swim. Chant de verbos de movimiento con mímica (pista 1:22); decir qué puede/no puede hacer cada animal. AB p.17."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 Animal watch",
+"pagina": "PB p.22",
+"ejercicios": "Texto sobre camuflaje animal (dónde se esconden leones, búhos, conejos, osos polares y por qué). Nombrar animales y colores; responder preguntas de comprensión."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 Animal watch",
+"pagina": "PB p.23",
+"ejercicios": "Mini proyecto individual: elegir un animal, describir dónde vive y qué puede hacer."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 Animal watch",
+"pagina": "PB pp.24-25",
+"ejercicios": "\"A quick escape\": Ronnie y Casey huyen saltando al río. Escuchar y responder preguntas; ordenar los sucesos de la historia."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 Animal watch",
+"pagina": "AB p.21",
+"ejercicios": "Repaso de vocabulario y gramática de la unidad + autoevaluación con caras."
+},
+{
+"fecha": "9–13 nov",
+"unidad": "Consolidation 1 y 2",
+"pagina": "AB pp.22-23",
+"ejercicios": "Juego de tablero de repaso conjunto U1+U2 (toda la clase compite en equipo contra el tablero). Act.1-2: deportes y \"Have you got.../Can you...?\" con dado y pelota. Act.3-4: ubicación de animales (in/on/under/behind) con dibujos en la pizarra. Cierre con canción \"Goodbye\"."
+},
+{
+"fecha": "16 nov–22 dic",
+"unidad": "Refuerzo y cierre",
+"pagina": "—",
+"ejercicios": "Repaso y consolidación oral/escrita de las Unidades 1 y 2; actividades temáticas de Halloween y Navidad; cierre de evidencias del trimestre."
+}
+],
+"4": [
+{
+"fecha": "9–18 sept",
+"unidad": "Evaluación inicial + apertura",
+"pagina": "—",
+"ejercicios": "Evaluación inicial (registro anecdótico, guía de observación, prueba oral, revisión de expediente). Feria \"Hello, C.R.A. Jimena Muñiz!\": tarjeta de presentación — + tiempo que hace hoy y una asignatura favorita (It's sunny. I like...)."
+},
+{
+"fecha": "21–25 sept",
+"unidad": "Hello! (repaso)",
+"pagina": "PB p.4",
+"ejercicios": "1. Listen and read. Then act out (pista 1:02) — escena callejera con Hassan, Bobby, Natalie y Vicky; comprobar predicciones y dramatizar en grupos de 4. 2. Match and say — emparejar a cada personaje con su frase (“He’s Hassan.”, “She’s Natalie.”…). Let's have fun! Ball game: presentarse pasando una pelota. “People we admire”: collage con recortes de revistas usando He’s…/She’s…"
+},
+{
+"fecha": "21–25 sept",
+"unidad": "Hello! (repaso)",
+"pagina": "PB p.5",
+"ejercicios": "1. Complete. Then act out — completar el diálogo de presentación (Hi/Hello, How, fine) y dramatizarlo. 2. Find the numbers on page 4. Then listen and repeat (pista 1:03) — localizar los números en la escena de la p.4, escuchar y repetir la pronunciación. 3. Find and circle. Then write the numbers — sopa de letras con los números 11-20. 4. Ask and answer — sumas y restas sencillas en parejas, usando + y –. Let's have fun! “Find your pair”: tarjetas con números, preguntar “Have you got 12?” hasta encontrar la pareja."
+},
+{
+"fecha": "21–25 sept",
+"unidad": "Hello! (repaso)",
+"pagina": "PB p.6",
+"ejercicios": "1. Look and read. Then say yes or no — 3 escenas (parque, playa, eco-parque); leer frases y decir si son verdaderas. 2. Look again at the pictures in Activity 1. What can you say? — describir en voz alta a uno de los personajes de las escenas. Let's have fun! “My friend”: por parejas, uno describe a un personaje (“He is at the eco-park. He’s got an ice cream.”) y la clase adivina quién es."
+},
+{
+"fecha": "21–25 sept",
+"unidad": "Hello! (repaso)",
+"pagina": "PB p.7",
+"ejercicios": "1. Look at page 6. Find two examples for each category — clasificar palabras de la p.6 en categorías: deportes, animales, comida, ropa, cuerpo, playa. 2. Look again at page 6. Then choose and say — describir a los personajes con can/hasn’t got/isn’t/like, eligiendo la opción correcta. 3. Say about you — frases personales con las mismas estructuras. Let's have fun! Juego de memoria visual sobre la escena de la p.6: “He is in… He has got a…”"
+},
+{
+"fecha": "21–25 sept",
+"unidad": "Hello! (repaso)",
+"pagina": "PB p.8",
+"ejercicios": "1. Listen and point. Then listen again and repeat (pista 1:05) — horario escolar; cuidado con la pronunciación de “Wednesday” y “Thursday”. Juego: correr a la tarjeta del día nombrado. 2. Listen and say. Then sing (pista 1:06) — canción “Days of the week”: completar la letra y cantarla. 3. Play a game. Take turns to say a day of the week — por turnos, decir el día siguiente al que dice el compañero. Let's have fun! “Pass the bag!”: bolsa con dibujos y música; al parar, decir “I’ve got a (spade).”"
+},
+{
+"fecha": "21–25 sept",
+"unidad": "Hello! (repaso)",
+"pagina": "PB p.9",
+"ejercicios": "1. Read. Then say the school objects you see — diálogo Hassan/Natalie: “Have you got a…?” / “Where’s my…?”; dramatizar en parejas. 2. Do the sums in Activity 1. Then write the results in words — resolver sumas y escribir el resultado en letras. 3. Look again at Activity 1, point and say — decidir si las frases sobre la escena son verdaderas o falsas. 4. Look at Activity 3. Then correct the wrong sentences — corregir las frases falsas. Let's have fun! “Give me a three day sandwich!” (pelota + día anterior/posterior); “Let’s check our memories!” sobre la escena; juego de dados sumando tres números."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 At school",
+"pagina": "PB p.10",
+"ejercicios": "Vocab: art, English, geography, history, maths, music, PE, science. Escuchar y señalar asignaturas en el horario (pista 1:08); canción \"Our school week\" (pista 1:09)."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 At school",
+"pagina": "PB p.11, AB p.7",
+"ejercicios": "Gram: I've got (maths) on (Monday). I haven't got (maths) on (Tuesday). Minidiálogo sobre el horario; escuchar a Natalie y completar un horario propio (pista 1:11). AB p.7."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 At school",
+"pagina": "PB p.12, AB p.8",
+"ejercicios": "Gram: Haven't you got (science) on (Monday)? Yes, I have./No, I haven't. Diálogo Bobby-padre sobre el horario, escuchar y dramatizar (pista 1:12); decir qué asignaturas tiene Bobby el miércoles. AB p.8."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 At school",
+"pagina": "PB p.13, AB p.9",
+"ejercicios": "Vocab: half past, o'clock. Gram: I've got (English) at (half past two) on (Monday). Escuchar y repetir horas (pista 1:13); completar el propio horario con horas y compartirlo en parejas. AB p.9."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 At school",
+"pagina": "PB p.14",
+"ejercicios": "4 textos de niños sobre su asignatura favorita (Alec-maths, Winnie-history, Lolly-geography, Ron-PE, Julie-art). Escuchar, leer y decir sí/no (pista 1:14); emparejar niño-asignatura-opinión."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 At school",
+"pagina": "PB p.15, AB p.11, AB p.75",
+"ejercicios": "Recortar y montar un horario propio con las piezas del libro (AB p.75); diálogo en parejas sobre el horario ideal de cada uno."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 At school",
+"pagina": "PB pp.16-17",
+"ejercicios": "\"The adventure goes on\": Ronnie y Casey con un reloj y una pista de matemáticas. Escuchar y responder preguntas (pista 1:15); ordenar los sucesos de la historia."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 At school",
+"pagina": "AB p.13",
+"ejercicios": "Repaso de vocabulario y gramática de la unidad + autoevaluación con caras."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 What's the weather like?",
+"pagina": "PB p.18",
+"ejercicios": "Vocab: cloudy, cold, hot, raining, snowing, sunny, windy. Fotos de vacaciones de los personajes: escuchar y señalar el tiempo de cada una (pista 1:16); canción \"It's raining today\" (pista 1:17)."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 What's the weather like?",
+"pagina": "PB p.19, AB p.15",
+"ejercicios": "Gram: What's the weather like? It's (raining). It isn't (snowing). Emparejar tiempo con dibujos; escuchar y completar la canción (pista 1:18). AB p.15."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 What's the weather like?",
+"pagina": "PB p.20, AB p.16",
+"ejercicios": "Gram: Is it (sunny) today? Yes, it is./No, it isn't. Hassan pregunta a Natalie por el tiempo en Australia; dibujar una escena con un tiempo y preguntarse en parejas. AB p.16."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 What's the weather like?",
+"pagina": "PB p.21",
+"ejercicios": "Vocab: beach, football, mountains, snowman (y las 4 estaciones). Gram: It's autumn/spring/summer/winter. Escuchar y señalar estaciones (pista 1:21); emparejar niño-estación favorita-actividad (pista 1:22)."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 What's the weather like?",
+"pagina": "PB p.22",
+"ejercicios": "\"The weather around the world\": niños de distintos países (Kevin, Ivan, Sammy, Carrie) describen su tiempo/actividad. Escuchar, leer y decir quién es quién (pista 1:23)."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 What's the weather like?",
+"pagina": "PB p.23",
+"ejercicios": "Mini proyecto individual sobre las 4 estaciones: qué tiempo hace y qué se hace en cada una."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 What's the weather like?",
+"pagina": "PB pp.24-25",
+"ejercicios": "\"Rain on a hot and sunny day\": Ronnie y Casey con los diamantes bajo la lluvia. Escuchar y responder preguntas (pista 1:24); ordenar los sucesos de la historia."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 What's the weather like?",
+"pagina": "AB p.21",
+"ejercicios": "Repaso de vocabulario y gramática de la unidad + autoevaluación con caras."
+},
+{
+"fecha": "9–13 nov",
+"unidad": "Consolidation 1 y 2",
+"pagina": "AB pp.22-23",
+"ejercicios": "Juego de tablero de repaso conjunto U1+U2. Act.1-2: horario/asignaturas (\"Have you got... on...?\") con el horario de Vicky. Act.3-4: estaciones y tiempo atmosférico, incluyendo un diagrama de Venn verano/invierno y preguntas personales. Cierre con canción \"Goodbye\"."
+},
+{
+"fecha": "16 nov–22 dic",
+"unidad": "Refuerzo y cierre",
+"pagina": "—",
+"ejercicios": "Repaso y consolidación oral/escrita de las Unidades 1 y 2; actividades temáticas de Halloween y Navidad; cierre de evidencias del trimestre."
+}
+],
+"5": [
+{
+"fecha": "9–18 sept",
+"unidad": "Evaluación inicial + apertura",
+"pagina": "—",
+"ejercicios": "Evaluación inicial (registro anecdótico, guía de observación, cuaderno de trabajo, pruebas orales/escritas breves). Feria \"Hello, C.R.A. Jimena Muñiz!\": tarjeta de presentación — + estación del año favorita, algo que sabe o no sabe hacer (I can/I can't...; Are you...? Yes, I am)."
+},
+{
+"fecha": "21–25 sept",
+"unidad": "Hello! (repaso)",
+"pagina": "PB pp.4-5",
+"ejercicios": "1. Listen and read (pista 1:02) — conocer al equipo “Friends Online” (Kate, Phil, Clare, Tim, Mr Green) en su estudio; predecir y comprobar la escena. 2. Look. Then find these things in the picture — localizar por parejas los objetos de la lista en la escena. Let's have fun! “Who is it?”: mimar a un personaje de la escena. “Correct what is wrong”: frases verdadero/falso (aplaudir o patalear)."
+},
+{
+"fecha": "21–25 sept",
+"unidad": "Hello! (repaso)",
+"pagina": "PB p.6",
+"ejercicios": "1. Listen and read. Then listen again and repeat (pista 1:03) — números 20-100; elegir y decir el número favorito de cada uno. 2. Read. Guess the names. Then listen and check (pista 1:04) — leer las fichas de los personajes y adivinar de quién se trata. 3. Complete the Friends Online Team card. Then write a paragraph about you — rellenar la propia ficha y escribir un párrafo personal. Let's have fun! “Fast reading” con tarjetas de números por parejas. “The same and different”: comparar las fichas con un compañero."
+},
+{
+"fecha": "21–25 sept",
+"unidad": "Hello! (repaso)",
+"pagina": "PB p.7",
+"ejercicios": "1. Who is it? Read and say Kate, Tim, Clare or Phil — identificar al personaje a partir de una pista leída en voz alta. 2. Read the cards on page 6 again. Then play a guessing game — por parejas, describir a un personaje para que el otro lo adivine. 3. Read about Phil. Say the missing words — completar la ficha de Phil con la información que falta. Let's have fun! “Give me three…”: con una pelota, pedir tres números/colores/asignaturas/posesiones entre un rango dado."
+},
+{
+"fecha": "21–25 sept",
+"unidad": "Hello! (repaso)",
+"pagina": "PB pp.8-9",
+"ejercicios": "1. Listen and read (pista 1:06) — 4 niños (Gerry, Mark, Joanna, Lucy) describen sus vacaciones en lugares distintos; predecir y comprobar cada texto. 2. Read the definitions. Then say the words — adivinar palabras a partir de definiciones (sail on a lake, have a shower, snowing, cinema…). 3. Look at Activity 1. Then write the answers in your notebook — responder preguntas de comprensión sobre cada niño. Let's have fun! Encuesta de clase: lugar de vacaciones favorito. Dice game con categorías (colores, números, asignaturas, días, posesiones, animales)."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 Free time",
+"pagina": "PB p.10, AB p.6",
+"ejercicios": "Vocab: dance to music, listen to music, play the guitar, play table tennis, play video games, ride my bike, walk the dog, watch TV. Escuchar y señalar qué hace cada niño en su tiempo libre (pista 1:07); repetir el vocabulario (pista 1:08); juego de dibujar y adivinar la actividad. AB p.6."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 Free time",
+"pagina": "PB p.11, AB p.7",
+"ejercicios": "Gram: I (play football). I don't (play video games). Diálogo Tim/Kate sobre su tiempo libre, escuchar y leer (pista 1:09); decir si cada frase es de Tim o de Kate; caja gramatical (pista 1:10); hablar del propio tiempo libre con un compañero. AB p.7."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 Free time",
+"pagina": "PB p.12, AB p.8",
+"ejercicios": "Gram: Do you (dance to music) in your free time/at the weekend? Yes, I do./No, I don't. Escuchar a dos niños y marcar sí/no en una tabla (pista 1:11); escribir frases sobre lo que se hace y no se hace en el tiempo libre. AB p.8."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 Free time",
+"pagina": "PB p.13, AB p.75",
+"ejercicios": "Entrevista Tim a una compañera en la biblioteca sobre su tiempo libre, escuchar-leer-dramatizar (pista 1:12); decir sí/no sobre las actividades de Lily; caja de preguntas/respuestas cortas (pista 1:13); preguntarse en parejas. Recortables de tarjetas para formar frases/preguntas (AB p.75)."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 Free time",
+"pagina": "PB p.14, AB p.10",
+"ejercicios": "Vocab: do (my) homework, have lunch, finish school, start school. Gram: at one o'clock, at quarter past four... Escuchar y elegir el verbo correcto sobre la rutina diaria (pista 1:15); escuchar y repetir acciones (pista 1:16). AB p.10."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 Free time",
+"pagina": "PB p.15",
+"ejercicios": "\"International corner\" de la web Friends Online: niños de Australia, EE.UU., España, Reino Unido y Portugal describen su tiempo libre. Predicciones, escuchar y leer (pista 1:18); emparejar cada niño con sus actividades."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 Free time",
+"pagina": "AB p.11, AB p.12",
+"ejercicios": "Escribir un párrafo sobre la propia semana a partir de un modelo; repaso de la unidad y autoevaluación con caras."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 Free time",
+"pagina": "AB p.12",
+"ejercicios": "\"Mi gráfico circular del fin de semana\": elegir un día (sábado o domingo), listar actividades con las horas dedicadas a cada una, y dibujar un gráfico circular (pie chart) para presentarlo a la clase."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 Animals everywhere",
+"pagina": "PB p.18, AB p.14",
+"ejercicios": "Vocab: climb, eat, fly, hide, hunt, live, run, sleep, swim; bats, raccoons, tigers, whales. Resolver adivinanzas de animales y emparejar (pista 1:20); repetir vocabulario (pista 1:21); juego de frases sobre lo que puede hacer cada animal. AB p.14."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 Animals everywhere",
+"pagina": "PB p.19, AB p.15",
+"ejercicios": "Gram: The raccoon (sleeps) during the day. It (doesn't sleep) at night. Leer, escuchar y emparejar animales con su descripción (pista 1:22); caja gramatical de presente simple en 3ª persona (afirmativa/negativa). AB p.15."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 Animals everywhere",
+"pagina": "PB p.20, AB p.16",
+"ejercicios": "Gram: Does the otter (live in water)? Yes, it does./No, it doesn't. Entrevista de Clare al guarda del parque Zack sobre la nutria, escuchar-leer-dramatizar (pista 1:26); preguntas y respuestas cortas (pista 1:27); elegir un animal y escribir preguntas/respuestas propias. AB p.16."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 Animals everywhere",
+"pagina": "PB p.21",
+"ejercicios": "Gram: Does the otter (eat meat)? Yes, it does. Clare pregunta a Zack qué come cada animal (nutria, águila, iguana, ballena), escuchar y completar tabla (pista 1:28); preguntarse en parejas con la información de la tabla."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 Animals everywhere",
+"pagina": "PB p.22, AB p.18",
+"ejercicios": "Vocab: forest, habitat, mountains, ocean, rainforest, savannah. Resolver adivinanzas sobre el hábitat de cada animal y comprobar (pista 1:29); repetir vocabulario (pista 1:30). AB p.18."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 Animals everywhere",
+"pagina": "PB p.23",
+"ejercicios": "Fichas descriptivas de 3 animales (pez payaso, cóndor andino, ardilla listada): hábitat, alimentación, años de vida. Predicciones, escuchar y leer (pista 1:31); responder preguntas de comprensión; decir de qué animal se habla."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 Animals everywhere",
+"pagina": "AB p.19, AB p.20",
+"ejercicios": "Escribir una ficha descriptiva sobre un animal (verbos \"lives\"/\"eats\"); repaso de la unidad y autoevaluación con caras."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 Animals everywhere",
+"pagina": "AB pp.20-21",
+"ejercicios": "\"Adivinanza sobre un animal\": investigar un animal propio, completar una tabla (hábitat, alimentación, habilidades) y escribir una adivinanza siguiendo el modelo de Maria e Ivan; se lee en voz alta y la clase adivina el animal."
+},
+{
+"fecha": "9–13 nov",
+"unidad": "Refuerzo de Unidades 1 y 2",
+"pagina": "AB pp.22-23",
+"ejercicios": "5.º no tiene bloque \"Consolidation\" en Steps into English 5 (sí lo tiene 6.º, con quien comparte sesión). Esta semana se dedica a repaso oral/escrito de las Unidades 1 y 2: actividades sobre animales (adivinanzas, cadena de frases con \"It lives/eats/hunts...\") y sobre el tiempo libre, con apoyo del Portfolio Europeo de las Lenguas para la autoevaluación."
+},
+{
+"fecha": "16 nov–22 dic",
+"unidad": "Refuerzo y cierre",
+"pagina": "—",
+"ejercicios": "Repaso y consolidación oral/escrita de las Unidades 1 y 2; actividades temáticas de Halloween y Navidad; cierre de evidencias del trimestre."
+}
+],
+"6": [
+{
+"fecha": "9–18 sept",
+"unidad": "Evaluación inicial + apertura",
+"pagina": "—",
+"ejercicios": "Evaluación inicial (registro anecdótico, guía de observación, cuaderno de trabajo, pruebas orales/escritas breves). Feria \"Hello, C.R.A. Jimena Muñiz!\": tarjeta de presentación — + dato biográfico a modo de \"famous person\" (I was born in...)."
+},
+{
+"fecha": "21–25 sept",
+"unidad": "Hello! (repaso)",
+"pagina": "PB pp.4-5",
+"ejercicios": "1. Listen and read (pista 1:02) — escena del equipo (Kate, Phil, Clare, Ana, Tim, Mr Green); comprobar predicciones sobre sus objetos y vacaciones; dramatizar el diálogo. 2. Who is it? Read again and say Kate, Tim, Clare, Phil or Ana — identificar quién dice cada frase. 3. Read again. Then look at the picture and correct the sentences — corregir en el cuaderno las frases falsas sobre la escena. Let's have fun! “Who is it?”: mimar a un personaje. “Correct what is wrong”: frases verdadero/falso sobre la escena."
+},
+{
+"fecha": "21–25 sept",
+"unidad": "Hello! (repaso)",
+"pagina": "PB p.6",
+"ejercicios": "1. Listen and read (pista 1:03) — presentación del equipo y sus “followers” (900); predecir y comprobar; practicar la pronunciación de “our”. 2. Read again and say the missing words — completar información sobre la página web del equipo. 3. Listen and read (pista 1:04) — identificar adjetivos posesivos (his, her, its, their…) en el diálogo. 4. Read the sentences and choose the correct possessive adjectives — elegir el adjetivo posesivo correcto. Let's have fun! Caja con objetos de aula: adivinar el dueño y decir “This is his/her…”"
+},
+{
+"fecha": "21–25 sept",
+"unidad": "Hello! (repaso)",
+"pagina": "PB p.7",
+"ejercicios": "1. Listen and read. Then listen again and repeat (pista 1:05) — “Friends race scores”: números de tres cifras. 2. Listen and write the correct scores in your notebook. Who’s the winner? (pista 1:06) — corregir las puntuaciones mal escritas de cada personaje. 3. Look at your answers in Activity 2. Then say the missing words — completar frases con posesivos y números. Let's have fun! “Living numbers!”: en tríos, representar un número de 3 cifras con el cuerpo. “Spinning wheels combo!” con ruletas de centenas/decenas/unidades."
+},
+{
+"fecha": "21–25 sept",
+"unidad": "Hello! (repaso)",
+"pagina": "PB pp.8-9",
+"ejercicios": "1. Listen and read (pista 1:08) — dos noticias: un koala perdido (Whitton) y el pueblo turístico Berry Lake Town. 2. What do these sentences refer to? — decidir si cada frase habla de Whitton o de Berry Lake Town. 3. Read the news story about Whitton again and say true or false. Then correct the false sentences. 4. Read the news story about Berry Lake Town again and choose the correct options — formas comparativas (busier, dirtier…). 5. Play. In turns, say a false sentence about the news stories. Then your partner corrects it. Let's have fun! 4 de 4"
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 On screen",
+"pagina": "PB p.10, AB p.6",
+"ejercicios": "Vocab: action films, animated films, comedies, horror films, science fiction films, sports programmes, the news, TV series. Escuchar y elegir el número de votos de cada categoría en una encuesta (pista 1:09); repetir vocabulario (pista 1:10); juego por parejas nombre↔tipo de programa. AB p.6."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 On screen",
+"pagina": "PB p.11, AB p.7",
+"ejercicios": "Gram: I always watch (horror films). I usually watch (animated films). I sometimes watch (comedies). I never watch (the news). Diálogo Tim/Clare en el estudio, escuchar-leer-dramatizar (pista 1:11); caja de adverbios de frecuencia (pista 1:12); decir frases propias con los adverbios. AB p.7."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 On screen",
+"pagina": "PB p.12, AB p.8",
+"ejercicios": "Gram: Do you (watch TV) (at night)? Yes, I do./No, I don't. Completar un gráfico con los adverbios de frecuencia; interpretar los datos del gráfico y escribir frases. AB p.8."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 On screen",
+"pagina": "PB p.13, AB p.9",
+"ejercicios": "Gram: Do you (always) (watch action films)? Kate entrevista a Phil sobre sus hábitos de TV, escuchar y completar huecos (pista 1:15); entrevistarse en parejas con la tabla de Actividad 1. AB p.9."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 On screen",
+"pagina": "PB p.14, AB p.10",
+"ejercicios": "Vocab: chat with friends, follow YouTube channels, play online games, post photos, read ebooks, watch music videos. Escuchar y elegir las opciones correctas sobre hábitos de Internet (pista 1:16); responder sobre los propios hábitos con adverbios de frecuencia. AB p.10."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 On screen",
+"pagina": "PB p.15",
+"ejercicios": "Artículo \"New screens, new habits\" sobre hábitos de pantalla de los jóvenes. Predicciones, escuchar y leer (pista 1:18); corregir frases falsas sobre el texto; hablar sobre los propios programas favoritos."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 On screen",
+"pagina": "AB p.11, AB p.12",
+"ejercicios": "Escribir un párrafo sobre los propios hábitos de TV/Internet a partir de un modelo; repaso de la unidad y autoevaluación con caras."
+},
+{
+"fecha": "28 sept–16 oct",
+"unidad": "U1 On screen",
+"pagina": "PB pp.16-17, AB p.13",
+"ejercicios": "\"Crea tu propia encuesta\": clasificar tipos de programas/actividades de Internet, leer la encuesta de ejemplo de Pam, y diseñar y pasar una encuesta propia a un compañero."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 Famous people",
+"pagina": "PB p.18, AB p.14",
+"ejercicios": "Vocab: artist, doctor, inventor, musician, pilot, sailor + verbos en pasado (arrived, crossed, helped, invented, lived, painted...). Leer y emparejar personajes históricos (Bell, Mozart, Blackwell, Van Gogh, Chojnowska-Liskiewicz, Earhart) con su profesión, escuchar y comprobar (pista 1:20); repetir vocabulario (pista 1:21). AB p.14."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 Famous people",
+"pagina": "PB p.19, AB p.15",
+"ejercicios": "Gram: He/She (liked) the sea. He/She didn't (live) in Italy. Phil hace un quiz de historia a Kate, escuchar y leer (pista 1:22); decir verdadero/falso y corregir; caja de pasado simple afirmativo/negativo (pista 1:23-24). AB p.15."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 Famous people",
+"pagina": "PB p.20, AB p.16",
+"ejercicios": "Gram: Did you/he/she/they (invent the telephone)? Escuchar y emparejar personaje-profesión (pista 1:25); escribir preguntas sobre 5 personajes famosos y sus respuestas. AB p.16."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 Famous people",
+"pagina": "PB p.21, AB p.77, AB p.17",
+"ejercicios": "Mr Green entrevista a Phil y Clare sobre sus abuelos (marinero, música, doctora, artista), escuchar y emparejar profesión-fotograma (pista 1:29); juego de memoria por parejas con preguntas \"Did...?\". Recortables (AB p.77). AB p.17."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 Famous people",
+"pagina": "PB p.22, AB p.18",
+"ejercicios": "Vocab: chef, mechanic, nurse, painter, scientist; garage, hospital, lab, restaurant, workshop. Gram: He/She (does experiments) in a (lab). I want to be... Completar notas de Clare sobre profesiones; hablar sobre lo que cada uno quiere ser de mayor y dibujarlo. AB p.18."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 Famous people",
+"pagina": "PB p.23",
+"ejercicios": "Biografía de Leonardo da Vinci: infancia, aprendizaje con Verrocchio, inventos. Predicciones, escuchar y leer (pista 1:32); corregir frases falsas sobre su vida."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 Famous people",
+"pagina": "AB p.19, AB p.20",
+"ejercicios": "Escribir sobre un personaje famoso usando una línea temporal (modelo: Alexander Bell); repaso de la unidad y autoevaluación con caras."
+},
+{
+"fecha": "19 oct–6 nov",
+"unidad": "U2 Famous people",
+"pagina": "PB pp.24-25, AB p.21",
+"ejercicios": "\"Trivial de personajes famosos\": investigar un personaje histórico en pequeño grupo, preparar una tarjeta con datos verdaderos y falsos, e intercambiarla con otro grupo para adivinar cuál es la opción correcta."
+},
+{
+"fecha": "9–13 nov",
+"unidad": "Consolidation 1 y 2",
+"pagina": "AB pp.22-23",
+"ejercicios": "Repaso conjunto de U1 (tipos de programas, adverbios de frecuencia) y U2 (profesiones, pasado simple, personajes famosos). Actividades de completar textos, escribir frases sobre un personaje (Steve) y juego \"Who is it?\" con pistas escritas por los propios alumnos."
+},
+{
+"fecha": "16 nov–22 dic",
+"unidad": "Refuerzo y cierre",
+"pagina": "—",
+"ejercicios": "Repaso y consolidación oral/escrita de las Unidades 1 y 2; actividades temáticas de Halloween y Navidad; cierre de evidencias del trimestre."
+}
+]
+};
+const COURSE_LABEL = {'2':'2.º Primaria','3':'3.º Primaria','4':'4.º Primaria','5':'5.º Primaria','6':'6.º Primaria'};
+const COURSES = ['2','3','4','5','6'];
+let cursoActivo = '2';
+
+function escapeHtml(s){ return (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function tablaHtml(curso){
+  const rows = DATASET[curso] || [];
+  return `<table class="listado">
+    <thead><tr><th>Fecha</th><th>Unidad</th><th>Página</th><th>Ejercicios</th></tr></thead>
+    <tbody>
+      ${rows.map(r=>`<tr>
+        <td class="fecha">${escapeHtml(r.fecha)}</td>
+        <td class="unidad">${escapeHtml(r.unidad)}</td>
+        <td class="pagina">${escapeHtml(r.pagina)}</td>
+        <td>${escapeHtml(r.ejercicios)}</td>
+      </tr>`).join('')}
+    </tbody>
+  </table>`;
+}
+
+function render(){
+  const tabs = document.getElementById('tabsCurso');
+  tabs.innerHTML = COURSES.map(c=>`<button class="${c===cursoActivo?'active':''}" data-c="${c}">${COURSE_LABEL[c]}</button>`).join('')
+    + `<button data-c="TODOS" class="${cursoActivo==='TODOS'?'active':''}">Todos los cursos</button>`;
+  tabs.querySelectorAll('button').forEach(b=> b.onclick = ()=>{ cursoActivo = b.dataset.c; render(); });
+
+  const main = document.getElementById('main');
+  main.innerHTML = '';
+
+  const toolbar = document.createElement('div');
+  toolbar.className = 'toolbar';
+  toolbar.innerHTML = `<span style="flex:1"></span><button class="btn" id="btnImprimir">🖨️ Imprimir este listado</button>`;
+  toolbar.querySelector('#btnImprimir').onclick = imprimir;
+  main.appendChild(toolbar);
+
+  if(cursoActivo === 'TODOS'){
+    COURSES.forEach(c=>{
+      const h = document.createElement('h2');
+      h.className = 'section-title';
+      h.textContent = COURSE_LABEL[c];
+      main.appendChild(h);
+      const div = document.createElement('div');
+      div.innerHTML = tablaHtml(c);
+      main.appendChild(div);
+    });
+  } else {
+    const div = document.createElement('div');
+    div.innerHTML = tablaHtml(cursoActivo);
+    main.appendChild(div);
+  }
+}
+
+function imprimir(){
+  const printarea = document.getElementById('printarea');
+  const cursos = cursoActivo === 'TODOS' ? COURSES : [cursoActivo];
+  printarea.innerHTML = cursos.map(c => `
+    <div class="psheet">
+      <h1>${COURSE_LABEL[c]} — Inglés</h1>
+      <div class="meta">C.R.A. Jimena Muñiz &middot; Listado de actividades del 1.er trimestre</div>
+      ${tablaHtml(c)}
+    </div>
+  `).join('');
+  window.print();
+}
+
+render();
+</script>
+</body>
+</html>

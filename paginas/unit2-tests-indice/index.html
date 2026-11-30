@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 2 Tests</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clear, classroom-friendly index
+   IDEA: a shelf of exam sheets, one per course
+   PICTURE: thumbnails of each real test sheet
+   COLOUR and TYPE: ultramarine field, white cards, orange accent; Lexend
+   LAYOUT: header, grid of five course cards, short notes */
+:root{color-scheme:light dark;--bg:light-dark(#1f3c88,#0f1a3a);--paper:light-dark(#ffffff,#18213d);--ink:light-dark(#141a2b,#eef1fb);--mut:light-dark(#5a6378,#a6afc6);--line:light-dark(#d7dceb,#2d3a63);--acc:#ff7a1a;--soft:light-dark(#eef2fc,#212c50)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,14px) 48px}
+header{color:#fff;margin-bottom:24px}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;opacity:.85;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:18px}
+a.card{display:flex;flex-direction:column;background:var(--paper);color:var(--ink);text-decoration:none;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.2);transition:transform .15s}
+a.card:hover{transform:translateY(-3px)}a.card:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.thumb{aspect-ratio:4/3;background:#fff center top/cover no-repeat;border-bottom:1px solid var(--line);position:relative}
+.badge{position:absolute;left:12px;top:12px;background:var(--acc);color:#fff;font-weight:700;font-size:22px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h2{margin:0;font-size:19px;line-height:1.2}
+.meta{font-size:14px;color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tag{font-size:13px;background:var(--soft);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tag.c{background:color-mix(in srgb,var(--acc) 20%,transparent)}
+.notes{margin-top:24px;background:var(--paper);border-radius:18px;padding:18px 20px;font-size:15px}
+.notes h2{font-size:17px;margin:0 0 6px}.notes ul{margin:0;padding-left:1.2em}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Unit 2 Tests · Steps into English</h1>
+    <p>C.R.A. Jimena Muñiz · 2.º a 6.º de Primaria. Cada página tiene los modos Student, Class y Answer key.</p>
+  </header>
+  <main class="grid" id="grid"></main>
+  <section class="notes">
+    <h2>Cómo usarlo</h2>
+    <ul>
+      <li><b>Student:</b> el alumno escribe su nombre, hace el test y copia el resultado.</li>
+      <li><b>Class:</b> en la pizarra digital, sobre la hoja real del examen.</li>
+      <li><b>Answer key:</b> las hojas corregidas y el audio con su transcripción.</li>
+    </ul>
+  </section>
+</div>
+<script>
+{
+const C=[
+ {n:'2.º',u:'The art lesson',p:31,t:['Test A','Test B'],url:'../unit2-test-2/',img:'t/2.jpg'},
+ {n:'3.º',u:'Animal watch',p:37,t:['Test A','Test B'],url:'../unit2-test-3/',img:'t/3.jpg'},
+ {n:'4.º',u:'What’s the weather like?',p:44,t:['Test A','Test B'],url:'../unit2-test-4/',img:'t/4.jpg'},
+ {n:'5.º',u:'Animals everywhere',p:61,t:['Test A','Test B','Test C · nivel 3.º'],url:'../unit2-test-5/',img:'t/5.jpg'},
+ {n:'6.º',u:'Famous people',p:62,t:['Test A','Test B','Test C · nivel 4.º–5.º'],url:'../unit2-test-6/',img:'t/6.jpg'}];
+document.getElementById('grid').innerHTML=C.map(c=>`<a class="card" href="${c.url}" target="_blank" rel="noopener">
+  <div class="thumb" style="background-image:url('${c.img}')"><span class="badge">${c.n.replace('.º','º')}</span></div>
+  <div class="body"><h2>${c.n} · ${c.u}</h2><div class="meta">Unit 2 · Tests A y B: ${c.p} puntos</div>
+  <div class="tags">${c.t.map(x=>`<span class="tag${x.includes('C')?' c':''}">${x}</span>`).join('')}</div></div></a>`).join('');
+}
+</script>
+</body>
+</html>

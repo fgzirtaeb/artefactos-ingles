@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 2 Test 4.º</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, clear, exam-calm for 11-12 year olds
+   IDEA: an inventor's workshop notebook page (Leonardo, Quinquela)
+   PICTURE: the test itself, one sheet in a deep blue band
+   COLOUR and TYPE: ultramarine field, white paper, signal orange accent, teal for time words; Lexend
+   LAYOUT: start screen with three modes, single column of exercise cards, sticky submit bar */
+:root{color-scheme:light dark;--bg:light-dark(#1f3c88,#0f1a3a);--paper:light-dark(#ffffff,#18213d);--ink:light-dark(#141a2b,#eef1fb);--mut:light-dark(#5a6378,#a6afc6);--line:light-dark(#d7dceb,#2d3a63);--acc:#ff7a1a;--adv:light-dark(#0b7a8c,#4fd3e6);--ok:light-dark(#127a3c,#4fd48a);--bad:light-dark(#c4221f,#ff7b77);--key:light-dark(#d0021b,#ff6b6b);--soft:light-dark(#eef2fc,#212c50)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+body.big{font-size:20px}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(16px,4vw,40px) max(4vw,12px) 120px}
+header{color:#fff;margin-bottom:20px;display:flex;gap:12px;align-items:end;flex-wrap:wrap}
+header div{flex:1 1 300px}
+header h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+header p{margin:0;opacity:.85}
+#home{background:rgba(255,255,255,.15);color:#fff}
+.card{background:var(--paper);border-radius:18px;padding:clamp(18px,3vw,30px);margin-bottom:18px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+h2{font-size:1.2em;margin:0 0 12px;display:flex;gap:12px;align-items:center}
+h3{margin:22px 0 8px;font-size:1.05em}
+.n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:18px}
+.pts{margin-left:auto;font-size:14px;color:var(--mut);font-weight:400;white-space:nowrap}
+label.f{display:block;font-weight:500;margin-bottom:6px}
+input[type=text],select{font:inherit;font-size:max(16px,.95em);width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);min-height:44px}
+input:focus-visible,select:focus-visible,button:focus-visible,.opt:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1 1 200px}
+button{font:inherit;font-weight:500;min-height:44px;padding:10px 18px;border-radius:12px;border:0;cursor:pointer;background:var(--soft);color:var(--ink)}
+button.main{background:var(--acc);color:#fff}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.mode{text-align:left;padding:18px;border:3px solid transparent;display:flex;flex-direction:column;gap:4px}
+.mode b{font-size:1.15em}.mode span{font-weight:400;color:var(--mut);font-size:15px}
+.mode[aria-pressed=true]{border-color:var(--acc);background:var(--paper)}
+.ab{display:flex;gap:10px}.ab button{flex:1;font-size:20px;border:3px solid transparent}.ab button[aria-pressed=true]{border-color:var(--acc);background:var(--paper)}
+audio{width:100%;margin:4px 0 14px}
+.q{margin:14px 0;padding-top:12px;border-top:1px solid var(--line)}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:2px solid var(--line);border-radius:12px;margin:6px 0;cursor:pointer}
+.opt input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--acc)}
+.opt:has(input:checked){border-color:var(--acc);background:var(--soft)}
+.text{background:var(--soft);border-radius:12px;padding:14px 16px;margin-bottom:12px;font-size:.95em}
+.stmt{font-weight:500;margin-bottom:6px}
+.prompt{font-weight:500;margin-bottom:8px}.prompt i{color:var(--mut);font-style:normal}
+.adv{color:var(--adv);font-weight:700}
+.grp{margin:18px 0 0;color:var(--acc);font-weight:700}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.tile{padding:8px 14px;min-height:40px;border-radius:10px;background:var(--soft);border:2px solid var(--line)}
+.tile[disabled]{opacity:.25;cursor:default}
+.built{min-height:52px;border:2px dashed var(--line);border-radius:12px;padding:10px 14px;font-weight:500}
+.built:empty::before{content:"Tap the words in order…";color:var(--mut);font-weight:400}
+.fb{margin-top:8px;font-size:15px;border-radius:10px;padding:8px 12px;display:none}
+.done .fb{display:block}.fb.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}.fb.bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.done input,.done select,.done .tile,.done .q button{pointer-events:none}
+.k{color:var(--key);font-weight:700}
+.kl{margin:6px 0;padding-left:1.6em;text-indent:-1.6em}
+.sheet{position:relative;container-type:inline-size;background:#fff;border-radius:8px;overflow:hidden;margin-bottom:16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.sheet img{display:block;width:100%;height:auto}
+.ov{position:absolute;font:500 1.75cqw/1 Lexend,system-ui,sans-serif;color:#1f3c88;background:rgba(255,255,255,.55);border:0;border-radius:.4cqw;padding:0 .4cqw;margin:0;min-height:0;outline-offset:1px}
+.ov:focus{background:#fff8d6;outline:2px solid #ff7a1a}
+.bx{position:absolute;background:transparent;border:0;padding:0;min-height:0;cursor:pointer;color:#d0021b;font:700 2.6cqw/1 Lexend,sans-serif;display:grid;place-items:center}
+.bx:hover{background:rgba(255,122,26,.15)}
+.ov.ok,.bx.ok{background:rgba(18,122,60,.18);box-shadow:0 0 0 2px #127a3c}
+.ov.bad,.bx.bad{background:rgba(196,34,31,.15);box-shadow:0 0 0 2px #c4221f}
+.done .ov,.done .bx{pointer-events:none}
+.solved .ov,.solved .bx{display:none}
+.kimg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin-bottom:14px;background:#fff}
+.kx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.note{font-size:14px;color:var(--mut)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:12px max(4vw,12px)}
+.bar .in{max-width:860px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.score{font-size:clamp(40px,9vw,64px);font-weight:700;line-height:1;color:var(--acc)}
+.small{font-size:14px;color:var(--mut)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){.card{animation:up .35s ease both}@keyframes up{from{opacity:0;transform:translateY(8px)}}}
+
+.op{position:absolute;background:transparent;border:2px solid transparent;border-radius:50%;padding:0;min-height:0;cursor:pointer}
+.op:hover{border-color:rgba(255,122,26,.5)}
+.op.on{border-color:#d0021b}
+.op.ok{border-color:#127a3c;background:rgba(18,122,60,.12)}.op.bad{border-color:#c4221f;background:rgba(196,34,31,.12)}
+.done .op{pointer-events:none}.solved .op,.solved .ta{display:none}
+textarea.ov{background:rgba(255,255,255,.35)}
+
+.ov.big{font-size:3.6cqw;font-weight:700;color:#d0021b;background:rgba(255,255,255,.6)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><h1 id="h1">Unit 2 Test · What’s the weather like?</h1><p id="hp">Steps into English 4 · Test A and Test B · 44 points</p></div>
+    <button id="home" hidden>Back to start</button>
+  </header>
+  <section class="card" id="start">
+    <h2>Choose a mode</h2>
+    <div class="modes">
+      <button class="mode" data-m="student" aria-pressed="false"><b>Student</b><span>Write your name and do the test on the sheet.</span></button>
+      <button class="mode" data-m="class" aria-pressed="false"><b>Class</b><span>For the board: no name, the whole class answers together.</span></button>
+      <button class="mode" data-m="key" aria-pressed="false"><b>Answer key</b><span>Tests A and B corrected on the sheet.</span></button>
+    </div>
+    <div id="setup" hidden style="margin-top:18px">
+      <div id="nameBox"><label class="f" for="name">My name is:</label><input type="text" id="name" autocomplete="off"></div>
+      <p class="prompt" style="margin-top:16px">Choose the test:</p>
+      <div class="ab"><button id="bA" aria-pressed="false">Test A</button><button id="bB" aria-pressed="false">Test B</button></div>
+      <p class="small" id="startMsg"></p>
+    </div>
+  </section>
+  <section class="card" id="result" hidden>
+    <h2>Result</h2>
+    <div class="row" style="align-items:center">
+      <div><div class="score" id="sc"></div><div class="small" id="sc2"></div></div>
+      <div id="who" style="font-weight:500"></div>
+    </div>
+    <p class="small">Green / ✓ = right, red / ✗ = wrong.</p>
+    <div class="row"><button id="copy">Copy result for the teacher</button><button id="solv" hidden>Show the correct answers</button><button id="again">Back to start</button></div>
+    <p class="small" id="copied"></p>
+  </section>
+  <div id="test"></div>
+</div>
+<div class="bar" id="bar" hidden><div class="in"><span class="small" id="prog"></span><button class="main" id="send" style="margin-left:auto">Finish and check</button></div></div>
+<script>
+{
+const B={"A": {"page": 2, "items": [{"ex": 1, "ans": ["raining|it's raining|it is raining"], "f": [{"x0": 145, "x1": 254, "top": 142, "h": 14}], "show": ["raining"]}, {"ex": 1, "ans": ["sunny|it's sunny|it is sunny"], "f": [{"x0": 145, "x1": 254, "top": 202, "h": 14}], "show": ["sunny"]}, {"ex": 1, "ans": ["it's snowing|it is snowing|snowing"], "f": [{"x0": 393, "x1": 527, "top": 142, "h": 14}], "show": ["It’s snowing."]}, {"ex": 1, "ans": ["it's windy|it is windy|windy"], "f": [{"x0": 395, "x1": 529, "top": 203, "h": 14}], "show": ["It’s windy."]}, {"ex": 2, "ans": ["2"], "f": [{"x0": 155, "x1": 188, "top": 400, "h": 30, "big": true}], "show": ["2"]}, {"ex": 2, "ans": ["3"], "f": [{"x0": 281, "x1": 314, "top": 400, "h": 30, "big": true}], "show": ["3"]}, {"ex": 2, "ans": ["1"], "f": [{"x0": 407, "x1": 440, "top": 400, "h": 30, "big": true}], "show": ["1"]}, {"ex": 2, "ans": ["4"], "f": [{"x0": 530, "x1": 563, "top": 400, "h": 30, "big": true}], "show": ["4"]}, {"ex": 3, "ans": ["what's|what is", "like"], "f": [{"x0": 342, "x1": 431, "top": 491, "h": 13}, {"x0": 320, "x1": 384, "top": 521, "h": 13}], "show": ["What’s", "like"]}, {"ex": 3, "ans": ["is it"], "f": [{"x0": 338, "x1": 435, "top": 567, "h": 13}], "show": ["Is it"]}, {"ex": 3, "ans": ["no it isn't|no it is not"], "f": [{"x0": 213, "x1": 309, "top": 591, "h": 13}], "show": ["No, it isn’t."]}, {"ex": 3, "ans": ["is it"], "f": [{"x0": 325, "x1": 422, "top": 627, "h": 13}], "show": ["Is it"]}, {"ex": 3, "ans": ["yes it is"], "f": [{"x0": 184, "x1": 281, "top": 642, "h": 13}], "show": ["Yes, it is."]}, {"ex": 4, "ans": ["beach"], "f": [{"x0": 140, "x1": 206, "top": 704, "h": 14}], "show": ["beach"]}, {"ex": 4, "ans": ["summer"], "f": [{"x0": 501, "x1": 568, "top": 704, "h": 14}], "show": ["summer"]}, {"ex": 4, "ans": ["jumper"], "f": [{"x0": 416, "x1": 487, "top": 735, "h": 14}], "show": ["jumper"]}, {"ex": 4, "ans": ["cold"], "f": [{"x0": 381, "x1": 452, "top": 766, "h": 14}], "show": ["cold"]}]}, "B": {"page": 3, "items": [{"ex": 1, "ans": ["hot|it's hot|it is hot"], "f": [{"x0": 145, "x1": 254, "top": 137, "h": 14}], "show": ["hot"]}, {"ex": 1, "ans": ["cloudy|it's cloudy|it is cloudy"], "f": [{"x0": 145, "x1": 254, "top": 197, "h": 14}], "show": ["cloudy"]}, {"ex": 1, "ans": ["it's snowing|it is snowing|snowing"], "f": [{"x0": 393, "x1": 527, "top": 137, "h": 14}], "show": ["It’s snowing."]}, {"ex": 1, "ans": ["it's cold|it is cold|cold"], "f": [{"x0": 395, "x1": 529, "top": 198, "h": 14}], "show": ["It’s cold."]}, {"ex": 2, "ans": ["4"], "f": [{"x0": 155, "x1": 188, "top": 394, "h": 30, "big": true}], "show": ["4"]}, {"ex": 2, "ans": ["1"], "f": [{"x0": 281, "x1": 314, "top": 394, "h": 30, "big": true}], "show": ["1"]}, {"ex": 2, "ans": ["3"], "f": [{"x0": 407, "x1": 440, "top": 394, "h": 30, "big": true}], "show": ["3"]}, {"ex": 2, "ans": ["2"], "f": [{"x0": 530, "x1": 563, "top": 394, "h": 30, "big": true}], "show": ["2"]}, {"ex": 3, "ans": ["what's|what is", "like"], "f": [{"x0": 342, "x1": 431, "top": 474, "h": 13}, {"x0": 320, "x1": 384, "top": 504, "h": 13}], "show": ["What’s", "like"]}, {"ex": 3, "ans": ["is it"], "f": [{"x0": 338, "x1": 435, "top": 548, "h": 13}], "show": ["Is it"]}, {"ex": 3, "ans": ["no it isn't|no it is not"], "f": [{"x0": 213, "x1": 309, "top": 573, "h": 13}], "show": ["No, it isn’t."]}, {"ex": 3, "ans": ["is it"], "f": [{"x0": 325, "x1": 422, "top": 610, "h": 13}], "show": ["Is it"]}, {"ex": 3, "ans": ["yes it is"], "f": [{"x0": 184, "x1": 281, "top": 625, "h": 13}], "show": ["Yes, it is."]}, {"ex": 4, "ans": ["sunny"], "f": [{"x0": 235, "x1": 302, "top": 706, "h": 14}], "show": ["sunny"]}, {"ex": 4, "ans": ["summer"], "f": [{"x0": 493, "x1": 560, "top": 706, "h": 14}], "show": ["summer"]}, {"ex": 4, "ans": ["jacket"], "f": [{"x0": 416, "x1": 487, "top": 732, "h": 14}], "show": ["jacket"]}, {"ex": 4, "ans": ["mountains"], "f": [{"x0": 150, "x1": 221, "top": 758, "h": 14}], "show": ["mountains"]}]}};
+const X={"A": {"ex": [{"n": 5, "title": "Weather and seasons. Write the words in English.", "cols": 2, "items": ["nublado → {cloudy}", "hace frío → {cold}", "hace calor → {hot}", "lloviendo → {raining}", "nevando → {snowing}", "soleado → {sunny}", "ventoso → {windy}", "otoño → {autumn}"], "pts": 8}, {"n": 6, "title": "It’s … / It isn’t … / Is it …? Complete.", "groups": true, "gap": 25, "box": "It’s sunny [today].  →  It isn’t sunny [today].  →  Is it sunny [today]?  Yes, it is. / No, it isn’t.", "box3": "Questions: Is it …? (not It is …?)", "items": ["[Today] {it's|it is} sunny. (yes)", "[In winter] {it's|it is} cold. (yes)", "[Today] it {isn't|is not} raining. (no)", "[In summer] it {isn't|is not} snowing. (no)", "{Is} it windy [today]? (yes) Yes, it {is}.", "{Is} it cloudy [now]? (no) No, it {isn't|is not}."], "pts": 6}, {"n": 7, "title": "Seasons. Complete with the box.", "box": "autumn · spring · summer · winter", "items": ["It’s cold and it’s snowing. It’s {winter}.", "It’s hot and sunny. It’s {summer}.", "It’s windy and the leaves are brown. It’s {autumn}.", "It’s warm and there are flowers. It’s {spring}."], "pts": 4}, {"n": 8, "title": "What do you do? Complete with the box.", "box": "beach · football · mountains · sledge · snowman", "items": ["In winter I make a {snowman}.", "In summer I go to the {beach}.", "In autumn I play {football}.", "In winter I ride a {sledge} in the snow.", "I go skiing in the {mountains}."], "pts": 5}, {"n": 9, "title": "The weather around the world. Complete with the box.", "box": "calm · north · sledge · south", "items": ["In the {north} it’s very cold.", "In the {south} it’s hot.", "Children play on a {sledge} in the snow.", "There is no wind. The sea is {calm}."], "pts": 4}], "total": 44, "pos": [{"id": "x5-0-0", "p": 0, "x0": 151.2, "x1": 213.9, "y": 118.0}, {"id": "x5-1-0", "p": 0, "x0": 385.2, "x1": 439.2, "y": 118.0}, {"id": "x5-2-0", "p": 0, "x0": 163.9, "x1": 217.9, "y": 145.0}, {"id": "x5-3-0", "p": 0, "x0": 385.9, "x1": 449.9, "y": 145.0}, {"id": "x5-4-0", "p": 0, "x0": 154.5, "x1": 227.2, "y": 172.0}, {"id": "x5-5-0", "p": 0, "x0": 380.5, "x1": 439.9, "y": 172.0}, {"id": "x5-6-0", "p": 0, "x0": 150.5, "x1": 208.5, "y": 199.0}, {"id": "x5-7-0", "p": 0, "x0": 368.5, "x1": 435.9, "y": 199.0}, {"id": "x6-0-0", "p": 0, "x0": 128.7, "x1": 182.7, "y": 378.0}, {"id": "x6-1-0", "p": 0, "x0": 142.7, "x1": 196.7, "y": 403.0}, {"id": "x6-2-0", "p": 0, "x0": 138.0, "x1": 192.0, "y": 450.0}, {"id": "x6-3-0", "p": 0, "x0": 163.4, "x1": 217.4, "y": 475.0}, {"id": "x6-4-0", "p": 0, "x0": 90, "x1": 144, "y": 522.0}, {"id": "x6-4-1", "p": 0, "x0": 305.4, "x1": 359.4, "y": 522.0}, {"id": "x6-5-0", "p": 0, "x0": 90, "x1": 144, "y": 547.0}, {"id": "x6-5-1", "p": 0, "x0": 290.7, "x1": 344.7, "y": 547.0}, {"id": "x7-0-0", "p": 1, "x0": 244.7, "x1": 304.1, "y": 148.0}, {"id": "x7-1-0", "p": 1, "x0": 209.4, "x1": 280.1, "y": 175.0}, {"id": "x7-2-0", "p": 1, "x0": 302.8, "x1": 370.1, "y": 202.0}, {"id": "x7-3-0", "p": 1, "x0": 279.4, "x1": 340.1, "y": 229.0}, {"id": "x8-0-0", "p": 1, "x0": 188.0, "x1": 267.4, "y": 364.0}, {"id": "x8-1-0", "p": 1, "x0": 206.7, "x1": 265.4, "y": 391.0}, {"id": "x8-2-0", "p": 1, "x0": 178.7, "x1": 246.0, "y": 418.0}, {"id": "x8-3-0", "p": 1, "x0": 178.7, "x1": 240.7, "y": 445.0}, {"id": "x8-4-0", "p": 1, "x0": 180.0, "x1": 264.7, "y": 472.0}, {"id": "x9-0-0", "p": 1, "x0": 123.4, "x1": 178.0, "y": 607.0}, {"id": "x9-1-0", "p": 1, "x0": 123.4, "x1": 180.0, "y": 634.0}, {"id": "x9-2-0", "p": 1, "x0": 190.0, "x1": 252.1, "y": 661.0}, {"id": "x9-3-0", "p": 1, "x0": 243.4, "x1": 297.4, "y": 688.0}], "heights": [622, 765]}, "B": {"ex": [{"n": 5, "title": "Weather and seasons. Write the words in English.", "cols": 2, "items": ["invierno → {winter}", "primavera → {spring}", "verano → {summer}", "otoño → {autumn}", "playa → {beach}", "montañas → {mountains}", "muñeco de nieve → {snowman}", "nublado → {cloudy}"], "pts": 8}, {"n": 6, "title": "It’s … / It isn’t … / Is it …? Complete.", "groups": true, "gap": 25, "box": "It’s sunny [today].  →  It isn’t sunny [today].  →  Is it sunny [today]?  Yes, it is. / No, it isn’t.", "box3": "Questions: Is it …? (not It is …?)", "items": ["[Now] {it's|it is} raining. (yes)", "[In summer] {it's|it is} hot. (yes)", "[Today] it {isn't|is not} windy. (no)", "[In autumn] it {isn't|is not} hot. (no)", "{Is} it snowing [now]? (no) No, it {isn't|is not}.", "{Is} it sunny [today]? (yes) Yes, it {is}."], "pts": 6}, {"n": 7, "title": "Seasons. Complete with the box.", "box": "autumn · spring · summer · winter", "items": ["We go to the beach. It’s {summer}.", "We make a snowman. It’s {winter}.", "There are lots of flowers. It’s {spring}.", "It’s windy and rainy. The leaves fall. It’s {autumn}."], "pts": 4}, {"n": 8, "title": "What do you do? Complete with the box.", "box": "beach · fishing · mountains · snorkelling · snowman", "items": ["In summer I go {snorkelling|snorkeling} in the sea.", "In spring I go {fishing} with my dad.", "In winter we go to the {mountains}.", "It’s snowing! Let’s make a {snowman}.", "It’s sunny. Let’s go to the {beach}."], "pts": 5}, {"n": 9, "title": "The weather around the world. Complete with the box.", "box": "around the world · calm · lots of · on top of", "items": ["There is snow {on top of} the mountains.", "There are {lots of} fish in the sea.", "The weather is different {around the world}.", "There is no wind. The sea is {calm}."], "pts": 4}], "total": 44, "pos": [{"id": "x5-0-0", "p": 0, "x0": 150.5, "x1": 209.9, "y": 118.0}, {"id": "x5-1-0", "p": 0, "x0": 391.9, "x1": 452.5, "y": 118.0}, {"id": "x5-2-0", "p": 0, "x0": 145.2, "x1": 215.9, "y": 145.0}, {"id": "x5-3-0", "p": 0, "x0": 368.5, "x1": 435.9, "y": 145.0}, {"id": "x5-4-0", "p": 0, "x0": 137.2, "x1": 195.9, "y": 172.0}, {"id": "x5-5-0", "p": 0, "x0": 391.2, "x1": 475.9, "y": 172.0}, {"id": "x5-6-0", "p": 0, "x0": 199.9, "x1": 279.2, "y": 199.0}, {"id": "x5-7-0", "p": 0, "x0": 381.2, "x1": 443.9, "y": 199.0}, {"id": "x6-0-0", "p": 0, "x0": 118.7, "x1": 172.7, "y": 378.0}, {"id": "x6-1-0", "p": 0, "x0": 154.0, "x1": 208.0, "y": 403.0}, {"id": "x6-2-0", "p": 0, "x0": 138.0, "x1": 192.0, "y": 450.0}, {"id": "x6-3-0", "p": 0, "x0": 160.0, "x1": 214.0, "y": 475.0}, {"id": "x6-4-0", "p": 0, "x0": 90, "x1": 144, "y": 522.0}, {"id": "x6-4-1", "p": 0, "x0": 300.0, "x1": 354.0, "y": 522.0}, {"id": "x6-5-0", "p": 0, "x0": 90, "x1": 144, "y": 547.0}, {"id": "x6-5-1", "p": 0, "x0": 306.7, "x1": 360.7, "y": 547.0}, {"id": "x7-0-0", "p": 1, "x0": 219.4, "x1": 290.1, "y": 148.0}, {"id": "x7-1-0", "p": 1, "x0": 230.7, "x1": 290.1, "y": 175.0}, {"id": "x7-2-0", "p": 1, "x0": 244.1, "x1": 304.7, "y": 202.0}, {"id": "x7-3-0", "p": 1, "x0": 301.4, "x1": 368.7, "y": 229.0}, {"id": "x8-0-0", "p": 1, "x0": 173.4, "x1": 261.4, "y": 364.0}, {"id": "x8-1-0", "p": 1, "x0": 162.7, "x1": 226.0, "y": 391.0}, {"id": "x8-2-0", "p": 1, "x0": 207.4, "x1": 292.1, "y": 418.0}, {"id": "x8-3-0", "p": 1, "x0": 230.7, "x1": 310.1, "y": 445.0}, {"id": "x8-4-0", "p": 1, "x0": 226.1, "x1": 284.8, "y": 472.0}, {"id": "x9-0-0", "p": 1, "x0": 168.0, "x1": 243.3, "y": 607.0}, {"id": "x9-1-0", "p": 1, "x0": 145.4, "x1": 205.4, "y": 634.0}, {"id": "x9-2-0", "p": 1, "x0": 218.7, "x1": 340.1, "y": 661.0}, {"id": "x9-3-0", "p": 1, "x0": 243.4, "x1": 297.4, "y": 688.0}], "heights": [622, 765]}};
+const SCRIPT=["Look at Natalie! She is on the beach. She is happy. It’s a sunny day.","Natalie is not at home. It’s a very cold day. It’s snowing. Natalie is playing in the snow.","It is three o’clock. Natalie is in the park. It’s cold and rainy.","Natalie’s favourite season is autumn. It’s a windy day today!"];
+const BX={1:4,2:4,3:5,4:4};
+const PW=595.276,H1=841.89;
+const norm=s=>(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+const fix=s=>s.replace(/\bis not\b/g,"isn't").replace(/\bisnt\b/g,"isn't").replace(/\bdoes not\b/g,"doesn't");
+const at=(x0,x1,top,h,H)=>`left:${x0/PW*100}%;width:${(x1-x0)/PW*100}%;top:${top/H*100}%;height:${h/H*100}%`;
+const $=id=>document.getElementById(id);
+const ok1=(v,a)=>a.split('|').map(x=>fix(norm(x))).includes(fix(norm(v)));
+let mode=null,ver=null,summary='';
+
+const pickMode=m=>{mode=m;document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+ if(m==='key'){showKey();return}
+ $('setup').hidden=false;$('nameBox').hidden=m!=='student';$('startMsg').textContent='';if(m==='student')$('name').focus()};
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>pickMode(b.dataset.m));
+const go=v=>{if(mode==='student'&&!$('name').value.trim()){$('startMsg').textContent='Write your name first.';$('name').focus();return}
+ ver=v;$('h1').textContent=`Unit 2 · Test ${v}`;$('hp').textContent=`Steps into English 4 · ${X[v].total} points`;
+ $('start').hidden=true;$('home').hidden=false;$('bar').hidden=false;render();window.scrollTo(0,0)};
+$('bA').onclick=()=>go('A');$('bB').onclick=()=>go('B');
+
+const xIns=(n,i)=>[...document.querySelectorAll(`[id^="x${n}-${i}-"]`)];
+const bIns=i=>[...document.querySelectorAll(`[id^="b-${i}-"]`)];
+function render(){
+ let o='';
+ B[ver].items.forEach((it,i)=>it.f.forEach((f,k)=>{o+=`<input class="ov${f.big?' big':''}" id="b-${i}-${k}" autocomplete="off" spellcheck="false" ${f.big?'inputmode="numeric" maxlength="1"':''} style="${at(f.x0,f.x1,f.top,f.h,H1)}${f.big?';text-align:center':''}" aria-label="Exercise ${it.ex}">`}));
+ const ex=X[ver].heights.map(()=>''),hs=X[ver].heights;
+ X[ver].pos.forEach(q=>{ex[q.p]+=`<input class="ov" id="${q.id}" autocomplete="off" spellcheck="false" style="${at(q.x0,q.x1,q.y-15,15,hs[q.p])};text-align:center" aria-label="${q.id}">`});
+ $('test').innerHTML=`<section class="card"><h2>Listening · Track 02</h2><audio controls preload="auto" src="track02.mp3"></audio><p class="small">Exercise 2: listen and write the numbers in the boxes. Write on the lines to answer.</p></section>
+  <div class="sheet" id="sh1"><img src="s/${ver}1.png" alt="Unit 2 Test ${ver}, page 1">${o}</div>`+ex.map((h,p)=>`<div class="sheet" id="sh${p+2}"><img src="s/${ver}${p+2}.png" alt="Unit 2 Test ${ver}, page ${p+2}">${h}</div>`).join('');
+ $('test').classList.remove('done','solved');$('test').oninput=prog;prog();
+}
+function prog(){let n=0;
+ B[ver].items.forEach((_,i)=>{if(bIns(i).every(x=>x.value.trim()))n++});
+ X[ver].ex.forEach(e=>e.items.forEach((_,i)=>{if(xIns(e.n,i).every(x=>x.value.trim()))n++}));
+ $('prog').textContent=`${n} of ${X[ver].total} answered`}
+const mk=(el,ok)=>el.classList.add(ok?'ok':'bad');
+function check(){
+ let s=0;const pts={};
+ B[ver].items.forEach((it,i)=>{const els=bIns(i);const ok=it.ans.every((a,k)=>ok1(els[k].value,a));els.forEach(e=>mk(e,ok));if(ok){s++;pts[it.ex]=(pts[it.ex]||0)+1}});
+ const parts=[1,2,3,4].map(n=>`Ex.${n} ${pts[n]||0}/${BX[n]}`);
+ X[ver].ex.forEach(e=>{let p=0;e.items.forEach((t,i)=>{const ans=[...t.matchAll(/\{(.*?)\}/g)].map(m=>m[1]);const els=xIns(e.n,i);
+  const ok=ans.every((a,k)=>ok1(els[k].value,a));els.forEach(x=>mk(x,ok));if(ok)p++});s+=p;parts.push(`Ex.${e.n} ${p}/${e.pts}`)});
+ $('test').classList.add('done');
+ const TT=X[ver].total,nm=mode==='student'?$('name').value.trim():'',mark=(s/TT*10).toFixed(1).replace('.',',');
+ $('sc').textContent=`${s} / ${TT}`;$('sc2').textContent=`Mark: ${mark} / 10`;$('who').textContent=`${nm?nm+' · ':''}Test ${ver} · ${parts.join(' · ')}`;
+ summary=`${nm} – Unit 2 Test ${ver} (4.º): ${s}/${TT} (${mark}) · ${parts.join(' · ')}`;
+ $('copy').hidden=mode!=='student';$('solv').hidden=false;$('solv').textContent='Show the correct answers';$('copied').textContent='';
+ $('result').hidden=false;$('bar').hidden=true;$('result').scrollIntoView({behavior:'smooth'});
+}
+function toggleSolved(){const on=!$('test').classList.contains('solved');$('test').classList.toggle('solved',on);
+ [...document.querySelectorAll('.sheet')].forEach((sh,i)=>{sh.querySelector('img').src=`${on?'k':'s'}/${ver}${i+1}.png`});
+ $('solv').textContent=on?'Show our answers':'Show the correct answers'}
+function showKey(){
+ $('start').hidden=true;$('home').hidden=false;$('bar').hidden=true;$('h1').textContent='Unit 2 · Answer key';$('hp').textContent=`Steps into English 4 · ${X.A.total} points each test`;
+ $('test').innerHTML=`<section class="card"><div class="ab" style="margin-bottom:14px"><button id="kA" aria-pressed="true">Test A</button><button id="kB" aria-pressed="false">Test B</button></div><div id="kimg"></div>
+  <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:500">Audioscript · Track 02</summary><audio controls preload="none" src="track02.mp3"></audio><ol>${SCRIPT.map(x=>`<li>${x}</li>`).join('')}</ol></details></section>`;
+ const show=v=>{['A','B'].forEach(x=>$('k'+x).setAttribute('aria-pressed',v===x));
+  $('kimg').innerHTML=Array.from({length:X[v].heights.length+1},(_,i)=>i+1).map(p=>`<img class="kimg" src="k/${v}${p}.png" alt="Unit 2 Test ${v} corrected, page ${p}">`).join('')};
+ $('kA').onclick=()=>show('A');$('kB').onclick=()=>show('B');show('A');window.scrollTo(0,0);
+}
+$('send').onclick=check;$('solv').onclick=toggleSolved;
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(summary);$('copied').textContent='Copied.'}catch(e){$('copied').textContent=summary}};
+const reset=()=>{ver=null;mode=null;$('h1').textContent='Unit 2 Test · What’s the weather like?';$('hp').textContent=`Steps into English 4 · Test A and Test B · ${X.A.total} points`;
+ $('result').hidden=true;$('test').innerHTML='';$('start').hidden=false;$('setup').hidden=true;$('home').hidden=true;$('bar').hidden=true;$('name').value='';
+ document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-pressed',false));window.scrollTo(0,0)};
+$('again').onclick=reset;$('home').onclick=reset;
+}
+
+</script>
+</body>
+</html>

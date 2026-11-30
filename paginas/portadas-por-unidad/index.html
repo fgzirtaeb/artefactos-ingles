@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Portadas por unidad — Inglés C.R.A. Jimena Muñiz</title>
+<style>
+:root{
+  --ink:#1f2937; --sub:#6b7280; --line:#d9dee6; --bg:#ffffff; --panel:#f6f8fb;
+  --accent:#2563eb; --accent-soft:#eaf1ff; --card:#ffffff;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e5e7eb; --sub:#9ca3af; --line:#33404f; --bg:#0f1520; --panel:#161e2b;
+    --accent:#60a5fa; --accent-soft:#1b2740; --card:#141c29;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e5e7eb; --sub:#9ca3af; --line:#33404f; --bg:#0f1520; --panel:#161e2b;
+  --accent:#60a5fa; --accent-soft:#1b2740; --card:#141c29;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.4;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);}
+header{padding:16px 18px 0;max-width:1100px;margin:0 auto;}
+h1{font-size:1.2rem;margin:0 0 2px;}
+.subtitle{color:var(--sub);font-size:0.85rem;margin-bottom:10px;}
+nav.tabs{max-width:1100px;margin:0 auto;display:flex;gap:6px;flex-wrap:wrap;padding:8px 18px;border-bottom:1px solid var(--line);}
+nav.tabs button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 16px;font-size:0.9rem;cursor:pointer;font-family:inherit;font-weight:600;}
+nav.tabs button.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+nav.tabs.units button{font-size:0.82rem;padding:6px 13px;}
+main{max-width:1100px;margin:0 auto;padding:16px 18px 80px;}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px;}
+button.btn{background:var(--accent);color:#fff;border:none;border-radius:7px;padding:10px 18px;font-size:0.9rem;cursor:pointer;font-family:inherit;font-weight:600;}
+button.btn.secondary{background:var(--panel);color:var(--ink);border:1px solid var(--line);}
+
+.preview{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 26px;}
+.preview .top-row{display:flex;justify-content:space-between;gap:16px;font-size:0.85rem;color:var(--sub);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px;}
+.preview .datos span{display:inline-block;border-bottom:1px dotted var(--line);min-width:130px;margin-left:6px;}
+.titulo-box{border:2px dashed var(--accent);border-radius:10px;padding:18px 16px;text-align:center;margin-bottom:20px;background:var(--accent-soft);}
+.titulo-box .label{font-size:0.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);font-weight:700;margin-bottom:6px;}
+.titulo-box .lines div{border-bottom:1px solid var(--accent);height:22px;margin:0 30px;}
+.leccion-title{font-size:0.78rem;text-transform:uppercase;letter-spacing:.03em;color:var(--accent);font-weight:700;margin:16px 0 6px;}
+.leccion-title:first-of-type{margin-top:0;}
+table.check{width:100%;border-collapse:collapse;font-size:0.88rem;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:4px;}
+table.check th{text-align:left;background:var(--accent-soft);color:var(--accent);padding:8px 10px;font-size:0.74rem;text-transform:uppercase;letter-spacing:.03em;border-bottom:1px solid var(--line);}
+table.check td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+table.check tr:last-child td{border-bottom:none;}
+td.num{width:34px;text-align:center;font-weight:700;color:var(--accent);}
+td.casilla{width:44px;text-align:center;}
+td.casilla .box{display:inline-block;width:18px;height:18px;border:1.4px solid var(--ink);border-radius:4px;}
+td.fecha{width:110px;}
+td.fecha .box{display:block;height:18px;border-bottom:1px dotted var(--sub);}
+</style>
+</head>
+<body>
+<header>
+  <h1>📔 Portadas por unidad — Inglés</h1>
+  <div class="subtitle">C.R.A. Jimena Muñiz · Actividad, página y resumen de cada unidad (Steps into English, Teacher's Book)</div>
+</header>
+<nav class="tabs" id="tabsCurso"></nav>
+<nav class="tabs units" id="tabsUnidad"></nav>
+<main id="main"></main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const DATASET = {
+"2": {
+  "Hello!": [
+    {leccion:"Lección 1 · PB pp.4-5", items:[
+      {n:1, r:"Listen, point and say (1:02) — conocer a los personajes y saludar (Hello! I'm...)"},
+      {n:2, r:"Tell the class your name — presentarse diciendo el propio nombre"},
+      {n:3, r:"Look, count and match. Then listen (1:03) — contar 1-10 y resolver sumas sencillas con la canción de los números"},
+      {n:4, r:"Listen and colour. Then listen again and sing (1:04) — colores 0-20 con la canción \"Mixing colours\""}
+    ]},
+    {leccion:"Lección 2 · PB pp.6-7", items:[
+      {n:1, r:"Look and listen. Then sing (1:05) — escena de la clase, juego \"I spy\" y canción \"Hello!\""},
+      {n:2, r:"Look and colour — localizar y colorear objetos de la escena según el color indicado"},
+      {n:3, r:"Find and colour — localizar y colorear los números indicados en la escena"},
+      {n:4, r:"Find and write the numbers — completar operaciones matemáticas sencillas"}
+    ]},
+    {leccion:"Lección 3 · PB p.8", items:[
+      {n:1, r:"Look and listen (1:06) — observar las viñetas y predecir la historia"},
+      {n:2, r:"Listen and read (1:07) — escuchar y seguir la historia leyendo los bocadillos"}
+    ]},
+    {leccion:"Lección 4 · PB p.9", items:[
+      {n:1, r:"Listen. Then tick or cross (1:08) — escuchar y marcar si lo que se dice de un personaje es verdadero o falso"},
+      {n:2, r:"Listen and colour (1:09) — escuchar y colorear los números según el color indicado"},
+      {n:3, r:"Write the numbers. Then ask and answer — completar operaciones y practicarlas oralmente en parejas"}
+    ]}
+  ],
+  "U1 Good morning!": [
+    {leccion:"Lección 1 · PB p.10", items:[
+      {n:1, r:"Look, listen and chant. Then play (1:10) — vocabulario de ropa y tiempo atmosférico"},
+      {n:2, r:"Look, trace and colour — repasar y colorear prendas según el modelo"},
+      {n:3, r:"Listen and number. Then sing (1:11) — ordenar prendas según la canción \"Get your clothes!\""},
+      {n:4, r:"Listen and circle. Then sing (1:12) — identificar el tiempo que hace con la canción \"Good morning!\""}
+    ]},
+    {leccion:"Lección 2 · PB p.11", items:[
+      {n:1, r:"Read, look and tick — identificar prendas presentes en la escena"},
+      {n:2, r:"Look again, listen and circle (1:13) — escuchar y marcar dónde está cada prenda"},
+      {n:3, r:"Read and colour. Then look and colour — colorear la escena según lo leído"},
+      {n:4, r:"Go to page 67. Make and sing. Then play — recortar tarjetas y jugar con ellas"}
+    ]},
+    {leccion:"Lección 3 · PB p.12", items:[
+      {n:1, r:"Look and listen (1:14) — predecir el problema de Sally (prendas perdidas)"},
+      {n:2, r:"Listen and read (1:15) — seguir la historia leyendo los bocadillos"}
+    ]},
+    {leccion:"Lección 4 · PB p.13", items:[
+      {n:1, r:"Look, listen again and number (1:16) — ordenar las prendas según se mencionan en la historia"},
+      {n:2, r:"Look and match — relacionar cada prenda con su ubicación (in/on/under)"}
+    ]},
+    {leccion:"Lección 5 · PB p.14", items:[
+      {n:1, r:"Look, listen and stick. Then chant (1:17) — completar la escena con pegatinas de ropa perdida"},
+      {n:2, r:"Look, listen and stick. Then chant (1:18) — completar con pegatinas según el tiempo que hace"}
+    ]},
+    {leccion:"Lección 6 · PB p.15", items:[
+      {n:1, r:"Look, listen and circle (1:19) — reconocer ropa, tiempo y preposiciones de lugar integrados"},
+      {n:2, r:"Listen and stick. Then write and chant (1:20) — mini diccionario: pegar y escribir el vocabulario de la unidad"}
+    ]}
+  ],
+  "U2 The art lesson": [
+    {leccion:"Lección 1 · PB p.16", items:[
+      {n:1, r:"Look, listen and chant. Then play (1:21) — vocabulario de objetos de la clase de plástica"},
+      {n:2, r:"Look, listen and find (1:22) — localizar en la escena los objetos mencionados"},
+      {n:3, r:"Listen and number. Then sing (1:23) — ordenar objetos según la canción \"Whose brush is this?\""}
+    ]},
+    {leccion:"Lección 2 · PB p.17", items:[
+      {n:1, r:"Look, listen and match (1:24) — relacionar cada objeto con su dueño"},
+      {n:2, r:"Read and say — leer y decir el nombre de cada objeto y su propietario"},
+      {n:3, r:"Go to page 69. Make and sing. Then play — recortar tarjetas y jugar con ellas"}
+    ]},
+    {leccion:"Lección 3 · PB p.18", items:[
+      {n:1, r:"Look and listen (1:25) — predecir la historia (Jack pierde sus objetos de plástica)"},
+      {n:2, r:"Listen and read (1:26) — seguir la historia leyendo los bocadillos"}
+    ]},
+    {leccion:"Lección 4 · PB p.19", items:[
+      {n:1, r:"Look and stick — completar la escena con pegatinas según la historia"},
+      {n:2, r:"Look, listen again and number (1:27) — reconstruir la secuencia de la historia"},
+      {n:3, r:"Look at page 18. Then read and tick or cross — relacionar objetos con su ubicación en la historia"}
+    ]},
+    {leccion:"Lección 5 · PB p.20", items:[
+      {n:1, r:"Look, listen and stick. Then chant (1:28) — completar con pegatinas (tiza perdida de Ms Rainbow)"},
+      {n:2, r:"Look, listen and stick. Then chant (1:29) — completar con pegatinas (objeto perdido de Ms Rainbow)"}
+    ]},
+    {leccion:"Lección 6 · PB p.21", items:[
+      {n:1, r:"Look, listen and match (1:30) — relacionar cada estuche con su dueño según el contenido"},
+      {n:2, r:"Listen and stick. Then write and chant (1:31) — mini diccionario de la unidad"}
+    ]}
+  ],
+  "Consolidación 1-2": [
+    {leccion:"PB pp.22-23", items:[
+      {n:1, r:"Look, listen and number (1:32) — interpretar situaciones y responder preguntas variadas de las dos unidades"},
+      {n:2, r:"Read, look and match — leer preguntas (Who/What/Where/Whose) y relacionarlas con la imagen"},
+      {n:3, r:"Juego de tablero — repaso oral de vocabulario y preguntas de las unidades 1 y 2"}
+    ]}
+  ]
+},
+"3": {
+  "Hello!": [
+    {leccion:"Lección 1 · PB p.4", items:[
+      {n:1, r:"Find the numbers. Point and say — localizar los números 1-10 en la escena"},
+      {n:2, r:"Listen and read (1:02) — predecir y seguir la presentación de los personajes"},
+      {n:3, r:"Match and say — relacionar cada nombre con su personaje"}
+    ]},
+    {leccion:"Lección 2 · PB p.5", items:[
+      {n:1, r:"Listen and say. Then act out (1:04) — presentarse y preguntar la edad"},
+      {n:2, r:"Listen. Then say yes or no (1:05) — identificar personajes a partir de una descripción"},
+      {n:3, r:"Ask and answer — practicar en parejas presentarse y decir la edad"}
+    ]},
+    {leccion:"Lección 3 · PB p.6", items:[
+      {n:1, r:"Listen and point. Then listen again and repeat (1:06) — vocabulario de objetos de clase"},
+      {n:2, r:"Listen and read. Then sing and act out (1:07) — canción \"In the classroom\""}
+    ]},
+    {leccion:"Lección 4 · PB p.7", items:[
+      {n:1, r:"Point, ask and answer — adivinar objetos escondidos en una bolsa"},
+      {n:2, r:"Look and answer. Then listen and check (1:08) — preguntar \"Is it a...?\" y comprobar la respuesta"},
+      {n:3, r:"Read and act out. Then play the game — diálogo y juego de adivinar el objeto"}
+    ]},
+    {leccion:"Lección 5 · PB p.8", items:[
+      {n:1, r:"Read and say a or b — discriminar formas singulares y plurales (It's / They're)"},
+      {n:2, r:"Look and guess — practicar formas contraídas It's / They're con objetos escolares"}
+    ]},
+    {leccion:"Lección 6 · PB p.9", items:[
+      {n:1, r:"Read and act out — diálogo sobre objetos guardados en el estuche"},
+      {n:2, r:"Look and answer — responder preguntas \"Are they...?\" sobre objetos en plural"},
+      {n:3, r:"Look at Activity 1. Then play the game — adivinar un objeto por cantidad y color"}
+    ]}
+  ],
+  "U1 Time for sport": [
+    {leccion:"Lección 1 · PB p.10", items:[
+      {n:1, r:"Listen and point. Then listen again and repeat (1:09) — vocabulario de deportes"},
+      {n:2, r:"Listen and read. Then sing and act out (1:10) — canción \"Let's play sports!\""},
+      {n:3, r:"Listen and write (1:11) — completar la letra de la canción con las palabras que faltan"}
+    ]},
+    {leccion:"Lección 2 · PB p.11", items:[
+      {n:1, r:"Play a memory game — recordar el orden de los deportes mostrados"},
+      {n:2, r:"Listen to Hassan. Then say yes or no (1:12) — identificar qué deportes puede o no hacer Hassan"},
+      {n:3, r:"Write the sentences. Then write the number — ordenar palabras y numerar según los dibujos"}
+    ]},
+    {leccion:"Lección 3 · PB p.12", items:[
+      {n:1, r:"Listen and read. Then act out (1:13) — diálogo con la profesora de Educación Física sobre habilidades deportivas"},
+      {n:2, r:"Read again and say — completar frases sobre lo que sabe hacer la profesora"},
+      {n:3, r:"Ask and answer — preguntar y responder sobre la propia habilidad deportiva"}
+    ]},
+    {leccion:"Lección 4 · PB p.13", items:[
+      {n:1, r:"Listen and point. Then listen again and repeat (1:14) — vocabulario de material deportivo"},
+      {n:2, r:"Listen and say (1:15) — identificar el objeto y el color que menciona cada personaje"},
+      {n:3, r:"Look and say — completar frases de posesión sobre material deportivo"}
+    ]},
+    {leccion:"Lección 5 · Let's read! PB p.14", items:[
+      {n:1, r:"Look. What can you see? — predecir el contenido del cuento (Joe, Tony y Mandy)"},
+      {n:2, r:"Listen and read. Then say who (1:16) — identificar quién habla en cada parte del cuento"}
+    ]},
+    {leccion:"Lección 6 · Your turn! Mini proyecto PB p.15", items:[
+      {n:1, r:"Mini proyecto — escribir y dibujar sobre lo que uno sabe hacer y lo que tiene (deportes)"}
+    ]},
+    {leccion:"Diamond Quest · PB pp.16-17", items:[
+      {n:1, r:"Listen and read. Then answer the questions (1:17) — cuento de Ronnie y Casey buscando el diamante en el bosque"},
+      {n:2, r:"Write the questions and answers — practicar preguntas con \"Have you got...?\" y \"Can you...?\""}
+    ]}
+  ],
+  "U2 Animal watch": [
+    {leccion:"Lección 1 · PB p.18", items:[
+      {n:1, r:"Listen, find and point. Then listen again and repeat (1:18) — vocabulario de animales"},
+      {n:2, r:"Listen and read. Then sing and act out (1:19) — canción \"Where's the elephant?\""}
+    ]},
+    {leccion:"Lección 2 · PB p.19", items:[
+      {n:1, r:"Ask and answer — preposiciones de lugar (in/on/under/behind) con animales"},
+      {n:2, r:"Listen and read (1:20) — localizar cada animal según lo que se escucha"},
+      {n:3, r:"Look at Activity 2. Then ask and answer — practicar preguntas sobre la ubicación de un animal"}
+    ]},
+    {leccion:"Lección 3 · PB p.20", items:[
+      {n:1, r:"Listen and read. Then act out (1:21) — diálogo sobre dónde está el mono"},
+      {n:2, r:"Read again. Then choose and say — completar frases del diálogo"},
+      {n:3, r:"Ask and answer — preguntas de sí/no sobre la ubicación del mono"}
+    ]},
+    {leccion:"Lección 4 · PB p.21", items:[
+      {n:1, r:"Listen, find and point. Then listen again and repeat (1:22) — verbos de movimiento de los animales (fly, run, climb...)"},
+      {n:2, r:"Look and read — decir qué pueden y qué no pueden hacer los animales"},
+      {n:3, r:"Look at Activity 2. Then say — frases afirmativas y negativas sobre habilidades animales"}
+    ]},
+    {leccion:"Lección 5 · Let's read! PB p.22", items:[
+      {n:1, r:"Look at the pictures. Name the animals and their colours — introducir el vocabulario del texto sobre camuflaje"},
+      {n:2, r:"Listen and read. How many animals hide in grass? (1:23) — texto sobre cómo se camuflan los animales"},
+      {n:3, r:"Read. Then match and say — relacionar las partes de las frases del texto"}
+    ]},
+    {leccion:"Lección 6 · Your turn! Mini proyecto PB p.23", items:[
+      {n:1, r:"Mini proyecto — escribir y dibujar sobre el animal favorito"}
+    ]},
+    {leccion:"Diamond Quest · PB pp.24-25", items:[
+      {n:1, r:"Listen and read. Then answer the questions (1:24) — cuento de Ronnie y Casey: un frog y una snake junto al diamante"},
+      {n:2, r:"Read again. Then say yes or no — comprensión del cuento"}
+    ]}
+  ],
+  "Consolidación 1-2": [
+    {leccion:"AB pp.22-23", items:[
+      {n:1, r:"Look and circle — repaso de habilidades deportivas (can/can't)"},
+      {n:2, r:"Look, choose and write — mini diálogos sobre posesión y habilidad deportiva"},
+      {n:3, r:"Write the questions. Then look and write the answers — preguntas sobre la ubicación de animales"},
+      {n:4, r:"Look and complete with in, on, under or behind — repaso de preposiciones de lugar"}
+    ]}
+  ]
+},
+"4": {
+  "Hello!": [
+    {leccion:"Lección 1 · PB p.4", items:[
+      {n:1, r:"Listen and read. Then act out (1:02) — reencuentro de los personajes, \"I'm back\""},
+      {n:2, r:"Match and say — relacionar cada personaje con su frase"}
+    ]},
+    {leccion:"Lección 2 · PB p.5", items:[
+      {n:1, r:"Complete. Then act out — completar el saludo \"Hi.../How are you?\""},
+      {n:2, r:"Find the numbers on page 4. Then listen and repeat (1:03) — números 11-20"},
+      {n:3, r:"Listen, point and say (1:04) — identificar números al escucharlos"},
+      {n:4, r:"Ask and answer — sumas y restas sencillas en parejas"}
+    ]},
+    {leccion:"Lección 3 · PB p.6", items:[
+      {n:1, r:"Look and read. Then say yes or no — comprensión de tres textos breves (playa, parque, eco-parque)"},
+      {n:2, r:"Look again at the pictures in Activity 1. What can you say? — describir a los personajes de los textos"}
+    ]},
+    {leccion:"Lección 4 · PB p.7", items:[
+      {n:1, r:"Look at page 6. Find two examples for each category. Then say — clasificar vocabulario por categorías"},
+      {n:2, r:"Look again at page 6. Then choose and say — identificar personajes a partir de una descripción"},
+      {n:3, r:"Say about you — elaborar frases personales con el vocabulario visto"}
+    ]},
+    {leccion:"Lección 5 · PB p.8", items:[
+      {n:1, r:"Listen and point. Then listen again and repeat (1:05) — días de la semana"},
+      {n:2, r:"Listen and say. Then sing (1:06) — canción de los días de la semana"},
+      {n:3, r:"Play a game. Take turns to say a day of the week — practicar el orden de los días"}
+    ]},
+    {leccion:"Lección 6 · PB p.9", items:[
+      {n:1, r:"Read. Then say the school objects you see — vocabulario de objetos escolares en contexto"},
+      {n:2, r:"Do the sums in Activity 1. Then write the results in words — sumas con el resultado escrito en letras"},
+      {n:3, r:"Look again at Activity 1, point and say — decir si unas afirmaciones sobre la escena son correctas"},
+      {n:4, r:"Look at Activity 3. Then correct the wrong sentences — corregir las frases falsas"}
+    ]}
+  ],
+  "U1 At school": [
+    {leccion:"Lección 1 · PB p.10", items:[
+      {n:1, r:"Listen and point. Then listen again and repeat (1:08) — vocabulario de asignaturas"},
+      {n:2, r:"Listen and say. Then sing (1:09) — canción \"Our school week\""}
+    ]},
+    {leccion:"Lección 2 · PB p.11", items:[
+      {n:1, r:"Look at Activity 1 on page 10. Then play a memory game — recordar el horario escolar"},
+      {n:2, r:"Listen to Natalie. Then copy the timetable and complete (1:11) — completar un horario según el audio"},
+      {n:3, r:"Look at Activity 2. Then take turns and act out — practicar frases afirmativas y negativas del horario"}
+    ]},
+    {leccion:"Lección 3 · PB p.12", items:[
+      {n:1, r:"Listen and read. Then act out (1:12) — diálogo padre-hijo sobre el horario escolar"},
+      {n:2, r:"Read again and say — identificar las asignaturas del miércoles"},
+      {n:3, r:"Ask and answer — preguntar \"Have you got...?\" sobre el propio horario"}
+    ]},
+    {leccion:"Lección 4 · PB p.13", items:[
+      {n:1, r:"Listen and repeat (1:13) — decir la hora (en punto / y media)"},
+      {n:2, r:"Look at Activity 1. Then match and say — relacionar horas con relojes"},
+      {n:3, r:"Look and say the missing word — completar frases sobre la hora"},
+      {n:4, r:"Complete a timetable for you. Then say — elaborar un horario personal usando \"at\" y \"on\""}
+    ]},
+    {leccion:"Lección 5 · PB p.14", items:[
+      {n:1, r:"Look. What can you see? — predecir el tema (asignatura favorita)"},
+      {n:2, r:"Listen and read. Then say yes or no (1:14) — comprensión de cuatro testimonios sobre asignaturas favoritas"}
+    ]},
+    {leccion:"Lección 6 · PB p.15", items:[
+      {n:1, r:"Go to Activity Book. Make the game. Then play — recortables de horario y diálogo sobre el horario ideal"},
+      {n:2, r:"Read. Go to Activity Book — mini proyecto sobre el día escolar favorito"}
+    ]},
+    {leccion:"Diamond Quest · PB pp.16-17", items:[
+      {n:1, r:"Listen and read. Then answer the questions (1:15) — cuento de Ronnie y Casey: el diamante está en un árbol"},
+      {n:2, r:"Complete the school subjects. Then complete the sentences — crucigrama de asignaturas y frases sobre el cuento"}
+    ]}
+  ],
+  "U2 What's the weather like?": [
+    {leccion:"Lección 1 · PB p.18", items:[
+      {n:1, r:"Listen and point. Then listen again and repeat (1:16) — vocabulario del tiempo atmosférico"},
+      {n:2, r:"Listen and say. Then sing (1:17) — canción \"It's raining today\""}
+    ]},
+    {leccion:"Lección 2 · PB p.19", items:[
+      {n:1, r:"Look at Activity 1 on page 18. Then play a memory game — recordar el número de cada condición meteorológica"},
+      {n:2, r:"Listen, point and say (1:19) — identificar el tiempo que se describe en el audio"},
+      {n:3, r:"Look and read. Then say yes or no — verdadero/falso sobre una escena con el tiempo"}
+    ]},
+    {leccion:"Lección 3 · PB p.20", items:[
+      {n:1, r:"Listen and read. Then act out (1:20) — diálogo sobre el tiempo que hace en Australia"},
+      {n:2, r:"Read again. Then choose and say — completar el diálogo con la opción correcta"},
+      {n:3, r:"Draw in your notebook. Then ask and guess — dibujar un tiempo y adivinarlo preguntando en parejas"}
+    ]},
+    {leccion:"Lección 4 · PB p.21", items:[
+      {n:1, r:"Listen and point. Then listen again and repeat (1:21) — vocabulario de las estaciones del año"},
+      {n:2, r:"Listen, match and say (1:22) — relacionar cada niño/a con su estación y actividad favorita"},
+      {n:3, r:"Look at Activity 2 and say. Then write about you — frases sobre la propia estación favorita"}
+    ]},
+    {leccion:"Lección 5 · PB p.22", items:[
+      {n:1, r:"Look. What different weather can you see? — predecir el contenido del texto \"El tiempo en el mundo\""},
+      {n:2, r:"Listen and read. Then say who (1:23) — comprensión de un texto sobre el tiempo en distintos países"},
+      {n:3, r:"Write the answer — dar una opinión personal sobre el tema"}
+    ]},
+    {leccion:"Lección 6 · PB p.23", items:[
+      {n:1, r:"Go to Activity Book. Make the game. Then play — recortables y juego de adivinar el tiempo"},
+      {n:2, r:"Read. Go to Activity Book — mini proyecto sobre el tiempo de hoy"}
+    ]},
+    {leccion:"Diamond Quest · PB pp.24-25", items:[
+      {n:1, r:"Listen and read. Then answer the questions (1:24) — cuento de Ronnie y Casey bajo la lluvia"},
+      {n:2, r:"Read again. Then say the sentences in the correct order — ordenar los sucesos del cuento"}
+    ]}
+  ],
+  "Consolidación 1-2": [
+    {leccion:"AB pp.22-23", items:[
+      {n:1, r:"Write the questions. Then look at Vicky's notebook and write the answers — repaso de \"Have you got...?\" sobre el horario"},
+      {n:2, r:"Look and complete — repaso del tiempo atmosférico (excursión de Vicky)"},
+      {n:3, r:"Look and complete — repaso de horario y estaciones con pictogramas (diálogo Natalie-Lara)"},
+      {n:4, r:"Answer about you — preguntas personales de repaso de las dos unidades"}
+    ]}
+  ]
+},
+"5": {
+  "Hello!": [
+    {leccion:"Lección 1 · PB pp.4-5", items:[
+      {n:1, r:"Listen and read (1:02) — presentación del equipo \"Friends Online\" (Kate, Clare, Tim, Phil, Mr Green) y su web"},
+      {n:2, r:"Look. Then find these things in the picture — localizar objetos del estudio en la escena"},
+      {n:3, r:"Read the definitions. Then say the words from Activity 2 — vocabulario de objetos a partir de definiciones"},
+      {n:4, r:"Read and match. Write the answers in your notebook — comprensión del texto de presentación"}
+    ]},
+    {leccion:"Lección 2 · PB p.6", items:[
+      {n:1, r:"Listen and read. Then listen again and repeat (1:03) — números de 20 a 100"},
+      {n:2, r:"Read. Guess the names. Then listen and check (1:04) — identificar a cada miembro del equipo por sus datos"},
+      {n:3, r:"Read the sums. Then write the answers — practicar números con operaciones matemáticas"},
+      {n:4, r:"Complete the sentences so they are true about you — frases personales con información propia"}
+    ]},
+    {leccion:"Lección 3 · PB p.7", items:[
+      {n:1, r:"Who is it? Read and say Kate, Tim, Clare or Phil — identificar al personaje a partir de una descripción"},
+      {n:2, r:"Read the cards on page 6 again. Then play a guessing game — adivinar el personaje en parejas"},
+      {n:3, r:"Complete the Friends Online Team card. Then write a paragraph about you — ficha personal y párrafo sobre uno mismo"}
+    ]},
+    {leccion:"Lección 4 · PB pp.8-9", items:[
+      {n:1, r:"Listen and read (1:06) — cuatro textos sobre lugares de vacaciones (campamento, playa, montaña, tienda de mascotas)"},
+      {n:2, r:"Read the definitions. Then say the words — vocabulario relacionado con los lugares de vacaciones"},
+      {n:3, r:"Look at Activity 1. Then write the answers in your notebook — comprensión detallada de los cuatro textos"},
+      {n:4, r:"Ask and answer — hablar sobre el propio lugar de vacaciones favorito"}
+    ]}
+  ],
+  "U1 Free time": [
+    {leccion:"Lección 1 · PB p.10", items:[
+      {n:1, r:"Listen, find and point. Then listen and say (1:07) — vocabulario de actividades de tiempo libre"},
+      {n:2, r:"Listen and repeat the words in orange in Activity 1 (1:08) — pronunciación del vocabulario de tiempo libre"},
+      {n:3, r:"Play. In turns, draw and your partner guesses — dibujar y adivinar actividades de tiempo libre"}
+    ]},
+    {leccion:"Lección 2 · PB p.11", items:[
+      {n:1, r:"Listen and read (1:09) — Tim y Kate hablan de lo que hacen en su tiempo libre"},
+      {n:2, r:"Read again and say Tim or Kate — identificar quién hace cada actividad"},
+      {n:3, r:"Listen and read (1:10) — presentar el presente simple afirmativo/negativo (I play.../I don't play...)"},
+      {n:4, r:"Talk about your free time. Tell your partner — hablar de las propias actividades de tiempo libre"}
+    ]},
+    {leccion:"Lección 3 · PB p.12", items:[
+      {n:1, r:"Listen and read (1:12) — entrevista en la biblioteca sobre actividades de tiempo libre"},
+      {n:2, r:"Read again. Then say yes or no for Lily's free-time activities — comprensión de la entrevista"},
+      {n:3, r:"Listen and read (1:13) — presentar preguntas con Do you...? y respuestas cortas"},
+      {n:4, r:"Ask and answer — practicar preguntas sobre tiempo libre en parejas"}
+    ]},
+    {leccion:"Lección 4 · PB p.13", items:[
+      {n:1, r:"Guess Mr Green's answers. Then listen and say Yes, I do or No, I don't (1:14) — predecir y comprobar hábitos de tiempo libre"},
+      {n:2, r:"Look at the pictures in Activity 1. Then interview a partner — practicar preguntas y respuestas sobre tiempo libre"},
+      {n:3, r:"Go to Activity Book page 75. Cut out the cards. In turns, get six cards and form a sentence or a question — juego con tarjetas recortables"}
+    ]},
+    {leccion:"Lección 5 · PB p.14", items:[
+      {n:1, r:"Listen and choose the correct words (1:15) — rutina diaria: empezar/acabar el cole, comer, hacer deberes"},
+      {n:2, r:"Listen and repeat the actions in Activity 1 (1:16) — pronunciación del vocabulario de rutina"},
+      {n:3, r:"Say the times — decir la hora (o'clock, half past, quarter past/to)"},
+      {n:4, r:"Read about Phil's routine. Compare it with your routine — comprensión y comparación de rutinas"},
+      {n:5, r:"Make sentences about you in your notebook. Compare with a partner — frases personales sobre la propia rutina"}
+    ]},
+    {leccion:"Lección 6 · Let's read! PB p.15", items:[
+      {n:1, r:"Read — texto \"International corner\": niños de distintos países hablan de sus actividades"},
+      {n:2, r:"Read again and match. Then say the names and finish the sentences — comprensión de los textos"}
+    ]},
+    {leccion:"Let's write! · AB p.11", items:[
+      {n:1, r:"Read — leer un párrafo modelo sobre la rutina semanal de una niña"},
+      {n:2, r:"Write the answers. Then write about your week — escribir un texto sobre la propia semana usando el modelo"}
+    ]},
+    {leccion:"Project · PB pp.16-17", items:[
+      {n:1, r:"Classify the activities according to your preference — clasificar las actividades de tiempo libre según gustos"},
+      {n:2, r:"Choose a typical day of your weekend. Write a list of the activities you do. Add the number of hours — lista de actividades del fin de semana"},
+      {n:3, r:"Look at Jenny's pie chart. Then read the steps and draw your pie chart — representar las propias actividades en un gráfico circular"},
+      {n:4, r:"Show your pie chart to the class and talk about it — presentación oral del proyecto"}
+    ]}
+  ],
+  "U2 Animals everywhere": [
+    {leccion:"Lección 1 · PB p.18", items:[
+      {n:1, r:"Solve the riddles and match. Then listen and check (1:20) — adivinanzas sobre animales (tigres, murciélagos, ballenas, mapaches)"},
+      {n:2, r:"Listen and repeat the words in orange in Activity 1 (1:21) — pronunciación del vocabulario de animales"},
+      {n:3, r:"Play a game — describir animales mediante adivinanzas orales por parejas"}
+    ]},
+    {leccion:"Lección 2 · PB p.19", items:[
+      {n:1, r:"Read, listen and match (1:22) — relacionar animales con su hábitat y comportamiento"},
+      {n:2, r:"Listen and read (1:24) — diálogo sobre el mapache (ficha KWL: sé/quiero saber/he aprendido)"},
+      {n:3, r:"Listen and read (1:25) — presentar el presente simple en 3ª persona (afirmativo/negativo)"},
+      {n:4, r:"Choose an animal on page 18. Tell your partner about it — practicar frases sobre un animal elegido"}
+    ]},
+    {leccion:"Lección 3 · PB p.20", items:[
+      {n:1, r:"Listen and read (1:26) — entrevista con el guarda forestal sobre los animales del parque"},
+      {n:2, r:"Read again. Then choose and say — comprensión de la entrevista"},
+      {n:3, r:"Listen and read (1:27-1:28) — entrevista sobre el abuelo (piloto) de Tim; preguntas Does...? y respuestas cortas"}
+    ]},
+    {leccion:"Lección 4 · PB p.21", items:[
+      {n:1, r:"Listen and look (1:28) — predecir y comprobar qué come cada animal"},
+      {n:2, r:"Look at Activity 1. Then ask and answer — practicar preguntas Does...eat...?"},
+      {n:3, r:"Go to Activity Book page 77. Cut out the cards. In turns, look at a card and say three clues. Your partner guesses the animal"}
+    ]},
+    {leccion:"Lección 5 · PB p.22", items:[
+      {n:1, r:"Solve the riddles and match. Then listen and check (1:29) — adivinanzas sobre el hábitat de los animales"},
+      {n:2, r:"Listen and repeat the words in orange in Activity 1 (1:30) — pronunciación del vocabulario de hábitats"},
+      {n:3, r:"Read again. Then choose and say — comprensión sobre los hábitats de los animales"}
+    ]},
+    {leccion:"Lección 6 · Let's read! PB p.23", items:[
+      {n:1, r:"What animals can you see? What do you think they eat? — predecir el contenido sobre clownfish, cóndor y ardilla listada"},
+      {n:2, r:"Listen and read (1:31) — textos informativos sobre tres animales y su hábitat"},
+      {n:3, r:"Read again. Then answer the questions in your notebook — comprensión de los tres textos"},
+      {n:4, r:"Say the animal — adivinar el animal a partir de pistas del texto"}
+    ]},
+    {leccion:"Let's write! · AB p.19", items:[
+      {n:1, r:"Read — leer una ficha modelo sobre un pingüino"},
+      {n:2, r:"Choose your favourite animal. Write the answers. Then write about your favourite animal — elaborar una ficha del animal favorito"}
+    ]},
+    {leccion:"Project · PB pp.24-25", items:[
+      {n:1, r:"Look back at the unit. Then make a list of animals and their habitats — listas de animales y hábitats"},
+      {n:2, r:"Work with a partner and read the table. Then research your own animal and complete the table — investigar un animal y completar una tabla"},
+      {n:3, r:"Read the tips and Maria and Ivan's riddle. Then write a riddle about your own animal — escribir una adivinanza sobre el animal investigado"},
+      {n:4, r:"Read out your riddle. The class guesses the animal — presentación oral de la adivinanza"}
+    ]}
+  ],
+  "Consolidación 1-2": [
+    {leccion:"AB pp.22-23", items:[
+      {n:1, r:"Look and answer the questions — comprensión de una escena en el eco-parque (Brad y Mel dando de comer a las jirafas)"},
+      {n:2, r:"Complete Brad's conversation with Nick, the park ranger — preguntas y respuestas con Does...? sobre una jirafa"},
+      {n:3, r:"Complete the riddle with the correct form of the verbs from the box — adivinanza de repaso sobre un animal"},
+      {n:4, r:"Brad meets a new friend at the eco-park. Complete the dialogue — repaso de Do you...? sobre tiempo libre"},
+      {n:5, r:"Complete the text. Use the words from the box — repaso de vocabulario de tiempo libre en un texto"},
+      {n:6, r:"Complete the sentences about Brad's routine. Then write the times in words — repaso de la hora y las rutinas"}
+    ]}
+  ]
+},
+"6": {
+  "Hello!": [
+    {leccion:"Lección 1 · PB pp.4-5", items:[
+      {n:1, r:"Listen and read (1:02) — reencuentro del equipo tras las vacaciones (bici nueva, amiga Ana de Portugal...)"},
+      {n:2, r:"Who is it? Read again and say Kate, Tim, Clare, Phil or Ana — identificar quién dice o hace qué"},
+      {n:3, r:"Read again. Then look at the picture and correct the sentences in your notebook — corregir frases falsas sobre la escena"}
+    ]},
+    {leccion:"Lección 2 · PB p.6", items:[
+      {n:1, r:"Listen and read (1:03) — presentación del equipo \"Friends Online\" y sus seguidores"},
+      {n:2, r:"Read again and say the missing words — comprensión del texto de presentación"},
+      {n:3, r:"Listen and read (1:04) — presentar pronombres y adjetivos posesivos (his/her/its/their)"},
+      {n:4, r:"Read the sentences and choose the correct possessive adjectives — practicar los adjetivos posesivos"}
+    ]},
+    {leccion:"Lección 3 · PB p.7", items:[
+      {n:1, r:"Listen and read. Then listen again and repeat (1:05) — números de 100 a 900"},
+      {n:2, r:"Listen and write the correct scores in your notebook. Who's the winner? (1:06) — corregir puntuaciones al dictado"},
+      {n:3, r:"Look at your answers in Activity 2. Then say the missing words — repaso con adjetivos posesivos"}
+    ]},
+    {leccion:"Lección 4 · PB pp.8-9", items:[
+      {n:1, r:"Listen and read (1:08) — dos noticias: un koala perdido y un pueblo turístico (Berry Lake Town)"},
+      {n:2, r:"What do these sentences refer to? Read the news stories. Then say Whitton or Berry Lake Town — comprensión de las dos noticias"},
+      {n:3, r:"Read the news story about Whitton again and say true or false. Then correct the false sentences — comprensión detallada"},
+      {n:4, r:"Read the news story about Berry Lake Town again and choose the correct options — comprensión detallada"},
+      {n:5, r:"Play. In turns, say a false sentence about the news stories. Then your partner corrects it — práctica oral de corrección"}
+    ]}
+  ],
+  "U1 On screen": [
+    {leccion:"Lección 1 · PB p.10", items:[
+      {n:1, r:"Listen and choose the correct numbers (1:09) — votos de los seguidores sobre tipos de películas y programas"},
+      {n:2, r:"Listen and repeat the words in Activity 1 (1:10) — pronunciación del vocabulario de cine y TV"},
+      {n:3, r:"Play. In turns, say a name. Then your partner says the kind of film or TV programme — practicar vocabulario en parejas"}
+    ]},
+    {leccion:"Lección 2 · PB p.11", items:[
+      {n:1, r:"Listen and read (1:11) — diálogo entre Tim y Clare sobre sus gustos de cine"},
+      {n:2, r:"Read again and say — comprensión del diálogo"},
+      {n:3, r:"Listen and read (1:12) — presentar los adverbios de frecuencia (always/usually/sometimes/never)"},
+      {n:4, r:"Say sentences about you using the adverbs of frequency in Activity 3 — practicar adverbios de frecuencia oralmente"}
+    ]},
+    {leccion:"Lección 3 · PB p.12", items:[
+      {n:1, r:"Listen and read (1:13) — entrevista a Mr Green sobre sus hábitos de cine y TV"},
+      {n:2, r:"Read again and say true or false. Then correct the false sentences — comprensión de la entrevista"},
+      {n:3, r:"Listen and read (1:14) — presentar preguntas con Do you...? y respuestas cortas"},
+      {n:4, r:"Imagine that Kate asks Mr Green more questions. Then ask and answer about the TV programmes and films in the box"}
+    ]},
+    {leccion:"Lección 4 · PB p.13", items:[
+      {n:1, r:"Listen and say the missing words (1:15) — Kate y Phil hablan de qué ve Phil y con qué frecuencia"},
+      {n:2, r:"Look at Activity 1 and interview a partner — practicar preguntas sobre frecuencia en parejas"},
+      {n:3, r:"Go to Activity Book page 75. Cut out the cards. Pick up a blue card and a picture to form a sentence about you using adverbs of frequency"}
+    ]},
+    {leccion:"Lección 5 · PB p.14", items:[
+      {n:1, r:"Listen and choose the correct options (1:16) — hábitos de uso de internet (chatear, leer, publicar fotos...)"},
+      {n:2, r:"Listen and repeat the activities in Activity 1 (1:17) — pronunciación de actividades de internet"},
+      {n:3, r:"In turns, say true and false sentences about your Internet habits using the words below. Then your partner guesses if your ideas are true or false"}
+    ]},
+    {leccion:"Lección 6 · Let's read! PB p.15", items:[
+      {n:1, r:"Listen and read (1:18) — artículo \"New screens, new habits\" sobre hábitos de pantalla de los jóvenes"},
+      {n:2, r:"Read again and correct the sentences in your notebook — comprensión del artículo"},
+      {n:3, r:"Answer about you. What programmes do you watch? — reflexión personal"}
+    ]},
+    {leccion:"Let's write! · AB p.11", items:[
+      {n:1, r:"Write about you in your notebook. Use the questions in Activity 2 as a guide and Activity 1 as a model — escribir sobre los propios hábitos de TV/internet"}
+    ]},
+    {leccion:"Project · PB pp.16-17", items:[
+      {n:1, r:"Look back at the unit. Then classify kinds of films, TV programmes and Internet activities — clasificar el vocabulario de la unidad"},
+      {n:2, r:"Read Pam's survey. Then say complete sentences for your answers. What have you got in common with Pam? — comparar hábitos propios con los de Pam"},
+      {n:3, r:"Read the steps and create your survey — diseñar una encuesta propia sobre hábitos de TV/internet"},
+      {n:4, r:"Exchange surveys with a partner. Then tell your partner about your answers — intercambiar y comentar encuestas"}
+    ]}
+  ],
+  "U2 Famous people": [
+    {leccion:"Lección 1 · PB p.18", items:[
+      {n:1, r:"Read and match. Then say the correct names — identificar a seis personajes históricos por su profesión y logro (Bell, Mozart, Blackwell...)"},
+      {n:2, r:"Listen and check (1:20) — comprobar las respuestas sobre los personajes históricos"},
+      {n:3, r:"Listen and repeat the words in blue in Activity 1 (1:21) — pronunciación de profesiones y verbos en pasado"},
+      {n:4, r:"Play. In turns, say a key word from the box. Then your partner says the profession — practicar vocabulario de profesiones"}
+    ]},
+    {leccion:"Lección 2 · PB p.19", items:[
+      {n:1, r:"Listen and read (1:22) — Kate y Phil hacen un quiz de historia"},
+      {n:2, r:"Read again and say true or false. Then correct the false sentences — comprensión del quiz"},
+      {n:3, r:"Listen and read (1:23) — presentar el pasado simple afirmativo/negativo"},
+      {n:4, r:"Look at Activity 1 on page 18. Then listen and repeat the words in green (1:24) — pronunciación de verbos en pasado"},
+      {n:5, r:"Read and correct the sentences — corregir información falsa del quiz usando el pasado"}
+    ]},
+    {leccion:"Lección 3 · PB p.20", items:[
+      {n:1, r:"Listen and match (1:25) — relacionar cada personaje histórico con su profesión"},
+      {n:2, r:"Listen again and correct the mistakes (1:26) — corregir información falsa sobre los personajes"},
+      {n:3, r:"Read the notes and write about these great people — escribir frases en pasado sobre personajes históricos"},
+      {n:4, r:"Listen and read (1:27-1:28) — entrevista sobre el abuelo (piloto) de Tim; preguntas Did...? y respuestas cortas"}
+    ]},
+    {leccion:"Lección 4 · PB p.21", items:[
+      {n:1, r:"What were their professions? Listen and answer. Then choose the correct sentences (1:29) — profesiones de los abuelos de Phil y Clare"},
+      {n:2, r:"Look at Activity 1 and play a memory game — practicar preguntas Did...? sobre los abuelos"},
+      {n:3, r:"Go to Activity Book page 77. Cut out the cards. In turns, pick up a blue card and read out the sentences. Your partner says the person"}
+    ]},
+    {leccion:"Lección 5 · PB p.22", items:[
+      {n:1, r:"Match. Say the number and the letter. Then listen and check (1:30) — relacionar profesiones actuales con su descripción"},
+      {n:2, r:"Listen and repeat the words in blue in Activity 1 (1:31) — pronunciación de profesiones (chef, mecánico, enfermero...)"},
+      {n:3, r:"Say sentences about the professions using the phrases in each column — construir frases sobre qué hace cada profesión y dónde"},
+      {n:4, r:"Answer about you — qué se quiere ser de mayor"}
+    ]},
+    {leccion:"Lección 6 · Let's read! PB p.23", items:[
+      {n:1, r:"Listen and read (1:32) — biografía de Leonardo da Vinci"},
+      {n:2, r:"Read again and correct the mistakes in the sentences. Then write the correct sentences — comprensión de la biografía"}
+    ]},
+    {leccion:"Let's write! · AB p.19", items:[
+      {n:1, r:"Read — leer una biografía modelo de Alexander Graham Bell"},
+      {n:2, r:"Read again and complete Alexander Bell's timeline — completar una línea del tiempo"},
+      {n:3, r:"Look at Thomas Edison's timeline — comprensión de otra línea del tiempo"},
+      {n:4, r:"In your notebook, write about Thomas Edison. Use the information in Activity 3 and Activity 1 as a model — escribir una biografía siguiendo el modelo"}
+    ]},
+    {leccion:"Project · PB pp.24-25", items:[
+      {n:1, r:"Look back at the unit and find jobs, professions and workplaces. Then complete the tables in your Activity Book"},
+      {n:2, r:"Read the website article and look on the Internet for more information on Marie Curie. Then read Brian's trivia game and choose the correct options"},
+      {n:3, r:"Read the steps and create your trivia game — crear un juego de preguntas sobre un personaje histórico"},
+      {n:4, r:"Exchange trivia games with a partner and choose the correct options. Then check your answers with your partner"}
+    ]}
+  ],
+  "Consolidación 1-2": [
+    {leccion:"AB pp.22-23", items:[
+      {n:1, r:"Look and answer the questions — Brandy (científica) y Steve (músico): completar los bocadillos de la escena"},
+      {n:2, r:"Complete the texts — repaso de profesiones y lugares de trabajo"},
+      {n:3, r:"Write sentences about Steve — repaso de adverbios de frecuencia y hábitos"},
+      {n:4, r:"Brandy and Steve meet during break time. Complete the dialogue with the present simple form of the verbs — repaso de gustos y profesión deseada"},
+      {n:5, r:"Complete the fact file with the past simple form of the verbs — repaso de personajes históricos (afirmativo/negativo)"},
+      {n:6, r:"Brandy talks to Steve about Einstein. Complete the dialogue with the past simple form of the verbs — repaso de preguntas Did...?"}
+    ]}
+  ]
+}
+};
+const COURSE_LABEL = {'2':'2.º Primaria','3':'3.º Primaria','4':'4.º Primaria','5':'5.º Primaria','6':'6.º Primaria'};
+const COURSES = ['2','3','4','5','6'];
+
+let cursoActivo = '2';
+let unidadActiva = null;
+
+function escapeHtml(s){ return (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function unidadesDe(curso){ return Object.keys(DATASET[curso]); }
+
+function contenidoHtml(curso, unidad, cls){
+  const lecciones = DATASET[curso][unidad];
+  const tabla = lecciones.map(l => `
+    <div class="leccion-title">${escapeHtml(l.leccion)}</div>
+    <table class="check">
+      <thead><tr><th>Nº</th><th>Actividad</th><th>Hecho</th><th>Fecha</th></tr></thead>
+      <tbody>
+        ${l.items.map(it=>`<tr>
+          <td class="num">${it.n}</td>
+          <td>${escapeHtml(it.r)}</td>
+          <td class="casilla"><span class="box"></span></td>
+          <td class="fecha"><span class="box"></span></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  `).join('');
+  return `<div class="${cls}">
+    <div class="top-row">
+      <div class="datos">Nombre: <span>&nbsp;</span></div>
+      <div class="datos">Curso: <span>${COURSE_LABEL[curso]}</span></div>
+    </div>
+    <div class="titulo-box">
+      <div class="label">Título — ${escapeHtml(unidad)}</div>
+      <div class="lines"><div></div></div>
+    </div>
+    ${tabla}
+  </div>`;
+}
+
+function renderTabsCurso(){
+  const tabs = document.getElementById('tabsCurso');
+  tabs.innerHTML = COURSES.map(c=>`<button class="${c===cursoActivo?'active':''}" data-c="${c}">${COURSE_LABEL[c]}</button>`).join('');
+  tabs.querySelectorAll('button').forEach(b=> b.onclick = ()=>{
+    cursoActivo = b.dataset.c;
+    unidadActiva = unidadesDe(cursoActivo)[0];
+    renderTabsCurso(); renderTabsUnidad(); renderMain();
+  });
+}
+
+function renderTabsUnidad(){
+  const tabs = document.getElementById('tabsUnidad');
+  const unidades = unidadesDe(cursoActivo);
+  if(!unidadActiva || !unidades.includes(unidadActiva)) unidadActiva = unidades[0];
+  tabs.innerHTML = unidades.map(u=>`<button class="${u===unidadActiva?'active':''}" data-u="${u}">${escapeHtml(u)}</button>`).join('');
+  tabs.querySelectorAll('button').forEach(b=> b.onclick = ()=>{ unidadActiva = b.dataset.u; renderTabsUnidad(); renderMain(); });
+}
+
+function renderMain(){
+  const main = document.getElementById('main');
+  main.innerHTML = '';
+  const toolbar = document.createElement('div');
+  toolbar.className = 'toolbar';
+  toolbar.innerHTML = `<span style="flex:1"></span>
+    <button class="btn" id="btnPdfUnidad">📄 Descargar PDF (esta unidad)</button>
+    <button class="btn secondary" id="btnPdfCurso">📄 Descargar PDF (todo el curso)</button>
+    <button class="btn secondary" id="btnImprimir">🖨️ Imprimir</button>`;
+  toolbar.querySelector('#btnPdfUnidad').onclick = ()=>descargarPDF(false);
+  toolbar.querySelector('#btnPdfCurso').onclick = ()=>descargarPDF(true);
+  toolbar.querySelector('#btnImprimir').onclick = ()=>imprimir(false);
+  main.appendChild(toolbar);
+
+  const div = document.createElement('div');
+  div.className = 'preview';
+  div.innerHTML = contenidoHtml(cursoActivo, unidadActiva, 'onscreen');
+  main.appendChild(div);
+}
+
+function slug(s){
+  return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w]+/g,'-').replace(/^-+|-+$/g,'').toLowerCase();
+}
+
+// Columnas de la tabla: [ancho mm, alineación]
+const COLS = [
+  {w: 10, align: 'center'},   // Nº
+  {w: 122, align: 'left'},    // Actividad
+  {w: 18, align: 'center'},   // Hecho
+  {w: 22, align: 'left'}      // Fecha
+];
+const HEADERS = ['Nº','Actividad','Hecho','Fecha'];
+
+function dibujarFilaTabla(doc, x0, y, cols, textos, opts){
+  const cellPad = 1.6;
+  // altura de fila según el texto más largo (columna Actividad)
+  const linesPerCol = cols.map((c,i)=> doc.splitTextToSize(String(textos[i] ?? ''), c.w - 2*cellPad));
+  const maxLines = Math.max(1, ...linesPerCol.map(l=>l.length));
+  const lineH = opts.lineH || 3.6;
+  const rowH = Math.max(opts.minH || 7, maxLines * lineH + 2*cellPad);
+
+  let x = x0;
+  cols.forEach((c, i)=>{
+    doc.setDrawColor(210,214,222);
+    doc.setLineWidth(0.15);
+    if(opts.headRow){
+      doc.setFillColor(234,241,255);
+      doc.rect(x, y, c.w, rowH, 'FD');
+    } else {
+      doc.rect(x, y, c.w, rowH, 'S');
+    }
+    doc.setFont('helvetica', opts.headRow ? 'bold' : (i===0 ? 'bold' : 'normal'));
+    doc.setFontSize(opts.headRow ? 7.5 : 8);
+    doc.setTextColor(...(opts.headRow ? [37,99,235] : (i===0 ? [37,99,235] : [30,30,30])));
+    const lines = linesPerCol[i];
+    lines.forEach((ln, li)=>{
+      const ty = y + cellPad + lineH*(li+1) - 1.2;
+      if(c.align === 'center'){
+        doc.text(ln, x + c.w/2, ty, {align:'center'});
+      } else {
+        doc.text(ln, x + cellPad, ty);
+      }
+    });
+    x += c.w;
+  });
+  return rowH;
+}
+
+function dibujarUnidadPDF(doc, curso, unidad){
+  const margin = 14, pageW = 210, pageH = 297;
+  let y = 18;
+  doc.setFont('helvetica','normal');
+  doc.setFontSize(9);
+  doc.setTextColor(90,90,90);
+  doc.text('Nombre: ______________________________', margin, y);
+  doc.text('Curso: ' + COURSE_LABEL[curso], pageW - margin - 55, y);
+  y += 8;
+
+  doc.setDrawColor(37,99,235);
+  doc.setLineWidth(0.3);
+  doc.roundedRect(margin, y, pageW - 2*margin, 20, 2, 2);
+  doc.setFontSize(8);
+  doc.setTextColor(37,99,235);
+  doc.setFont('helvetica','bold');
+  doc.text(('TÍTULO — ' + unidad).toUpperCase(), pageW/2, y + 7, {align:'center'});
+  doc.setDrawColor(37,99,235);
+  doc.line(margin + 25, y + 15, pageW - margin - 25, y + 15);
+  y += 28;
+
+  const lecciones = DATASET[curso][unidad];
+  lecciones.forEach(l=>{
+    if(y > pageH - 40){ doc.addPage(); y = 18; }
+    doc.setFontSize(9);
+    doc.setTextColor(70,70,70);
+    doc.setFont('helvetica','bold');
+    doc.text(l.leccion.toUpperCase(), margin, y);
+    y += 4;
+
+    y += dibujarFilaTabla(doc, margin, y, COLS, HEADERS, {headRow:true});
+    l.items.forEach(it=>{
+      const filaTexto = [String(it.n), it.r, '', ''];
+      // estimar altura antes de dibujar para saltar de página si no cabe
+      const cellPad = 1.6, lineH = 3.6;
+      const lines = doc.splitTextToSize(it.r, COLS[1].w - 2*cellPad);
+      const estH = Math.max(7, lines.length*lineH + 2*cellPad);
+      if(y + estH > pageH - 14){
+        doc.addPage();
+        y = 18;
+        y += dibujarFilaTabla(doc, margin, y, COLS, HEADERS, {headRow:true});
+      }
+      y += dibujarFilaTabla(doc, margin, y, COLS, filaTexto, {});
+    });
+    y += 6;
+  });
+}
+
+async function descargarPDF(todoElCurso){
+  try{
+    if(!window.jspdf || !window.jspdf.jsPDF){
+      alert('No se ha podido cargar la librería de PDF (revisa la conexión) y recarga la página.');
+      return;
+    }
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({unit:'mm', format:'a4'});
+    const unidades = todoElCurso ? unidadesDe(cursoActivo) : [unidadActiva];
+    unidades.forEach((u, idx) => {
+      if(idx > 0) doc.addPage();
+      dibujarUnidadPDF(doc, cursoActivo, u);
+    });
+    const blob = doc.output('blob');
+    const filename = `portada-${slug(COURSE_LABEL[cursoActivo])}-${todoElCurso ? 'todas-las-unidades' : slug(unidadActiva)}.pdf`;
+
+    let guardado = false;
+    try{
+      const downloads = await claude.use('downloads');
+      if(downloads){
+        await downloads.save({filename, data: blob});
+        guardado = true;
+      }
+    }catch(e){
+      // el viewer rechazó, hubo un rate limit, o no está disponible: probamos el respaldo
+    }
+    if(!guardado){
+      const url = URL.createObjectURL(blob);
+      const win = window.open(url, '_blank');
+      if(!win){
+        alert('El navegador ha bloqueado la descarga. Permite las ventanas emergentes para esta página e inténtalo de nuevo.');
+      }
+    }
+  }catch(err){
+    console.error(err);
+    alert('No se ha podido generar el PDF: ' + (err && err.message ? err.message : err));
+  }
+}
+
+function imprimir(todoElCurso){
+  const unidades = todoElCurso ? unidadesDe(cursoActivo) : [unidadActiva];
+  const hojas = unidades.map(u => contenidoHtml(cursoActivo, u, 'psheet')).join('');
+  const printCss = `
+    *{box-sizing:border-box;}
+    body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#111;}
+    .psheet{padding:16mm 14mm;}
+    .psheet + .psheet{page-break-before:always;}
+    .top-row{display:flex;justify-content:space-between;gap:16pt;font-size:9.5pt;border-bottom:1pt solid #111;padding-bottom:7pt;margin-bottom:14pt;}
+    .datos span{display:inline-block;border-bottom:0.75pt dotted #111;min-width:120pt;margin-left:6pt;}
+    .titulo-box{border:1.4pt dashed #111;border-radius:8pt;padding:14pt 12pt;text-align:center;margin-bottom:16pt;}
+    .titulo-box .label{font-size:8.5pt;text-transform:uppercase;letter-spacing:.05em;color:#444;font-weight:700;margin-bottom:6pt;}
+    .titulo-box .lines div{border-bottom:0.9pt solid #111;height:18pt;margin:0 24pt;}
+    .leccion-title{font-size:9pt;text-transform:uppercase;letter-spacing:.03em;color:#444;font-weight:700;margin:12pt 0 4pt;}
+    .leccion-title:first-of-type{margin-top:0;}
+    table{width:100%;border-collapse:collapse;font-size:9pt;margin-bottom:2pt;}
+    th{text-align:left;border-bottom:1pt solid #111;padding:4pt 3pt;}
+    td{padding:4pt 3pt;border-bottom:0.5pt solid #bbb;vertical-align:top;}
+    td.num{width:20pt;text-align:center;font-weight:700;}
+    td.casilla{width:28pt;text-align:center;}
+    td.casilla .box{display:inline-block;width:11pt;height:11pt;border:1pt solid #111;}
+    td.fecha{width:70pt;}
+    td.fecha .box{display:block;height:12pt;border-bottom:0.75pt dotted #444;}
+  `;
+  const doc = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
+    <title>Portadas — Inglés</title><style>${printCss}</style></head>
+    <body>${hojas}</body></html>`;
+
+  const win = window.open('', '_blank');
+  if(!win){
+    alert('El navegador ha bloqueado la ventana de impresión. Permite las ventanas emergentes para esta página e inténtalo de nuevo.');
+    return;
+  }
+  win.document.open();
+  win.document.write(doc);
+  win.document.close();
+  win.onload = () => { win.focus(); win.print(); };
+  setTimeout(() => { win.focus(); win.print(); }, 300);
+}
+
+unidadActiva = unidadesDe(cursoActivo)[0];
+renderTabsCurso();
+renderTabsUnidad();
+renderMain();
+</script>
+</body>
+</html>

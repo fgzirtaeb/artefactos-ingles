@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Catch the Wolf! · Teams</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{--bg:#eef5ec;--surface:#fff;--ink:#1f3326;--muted:#5d7466;--line:#cfe0d2;--red:#d93a35;--ok:#2e9e5b;--bad:#d9443b;--wood:#8a5a32;--sun:#f5b521;--teal:#1f9688;
+--display:"Fredoka","Trebuchet MS",system-ui,sans-serif;--body:"Nunito","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#10201a;--surface:#1a3027;--ink:#e6f2ea;--muted:#9ab8a6;--line:#2e4b3e}}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+button{font-family:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:relative;z-index:10}
+h1{font-family:var(--display);font-size:1.35rem;margin:0 auto 0 0}
+h1 small{display:block;font-family:var(--body);font-size:.72rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.seg{display:flex;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:3px;gap:3px}
+.seg button{border:none;background:transparent;border-radius:10px;padding:7px 10px;font-weight:800;font-size:.82rem;min-height:40px}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.small{font-size:.8rem;color:var(--muted);font-weight:700}
+/* board */
+.board{position:relative;margin:12px 0 8px;background:linear-gradient(180deg,#bfe3b8,#9fd197);border-radius:22px;padding:12px;border:3px solid #7fbf77;overflow:hidden}
+@media (prefers-color-scheme:dark){.board{background:linear-gradient(180deg,#24442f,#1d3a28);border-color:#2f5a3d}}
+.trees{position:absolute;inset:0;pointer-events:none;font-size:1.6rem;opacity:.5}
+.path{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.sq{position:relative;height:clamp(52px,9.5vh,92px);background:#f3e3c3;border:3px solid #d9bf8c;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;color:#8a6a3a;font-size:.9rem}
+.sq.done{background:#e6d2a8}
+.sq.next{border-color:var(--sun);box-shadow:0 0 0 3px color-mix(in srgb,var(--sun) 50%,transparent)}
+.sq.house{background:#ffe9a8;border-color:var(--sun);font-size:1.8rem}
+.sq .tok{position:absolute;font-size:clamp(1.3rem,4.2vw,2.6rem);line-height:1;transition:transform .3s}
+.sq .tok.r{left:2%;bottom:2%}.sq .tok.w{right:2%;top:2%}
+.sq .num{opacity:.55}
+.gap{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-weight:800;margin-top:8px;font-size:.95rem}
+.gap b{font-family:var(--display);font-size:1.2rem}
+/* play */
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;align-items:start}
+@media (max-width:760px){main{grid-template-columns:1fr}}
+.card{background:var(--surface);border:3px solid var(--line);border-radius:24px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.q{font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,4.5vw,2.6rem);margin:0;text-align:center}
+svg.clock{width:min(100%,300px);height:auto}
+.digital{font-family:var(--display);font-size:2.2rem;font-weight:700;font-variant-numeric:tabular-nums}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+@media (max-width:420px){.opts{grid-template-columns:1fr}}
+.opt{border:3px solid var(--line);background:var(--surface);border-radius:18px;padding:14px 10px;font-family:var(--display);font-weight:600;font-size:clamp(1.05rem,2.6vw,1.45rem);min-height:64px}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--surface));animation:bounce .4s}
+.opt.wrong{border-color:var(--bad);animation:shake .35s}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;border-width:4px}
+.opt .shp{flex:none;display:grid;place-items:center;width:48px;height:48px}
+.sh0{border-color:#d93a35}
+.sh1{border-color:#2f6fd6}
+.sh2{border-color:#e0a800}
+.sh3{border-color:#2e9e5b}
+.opt.sh0{background:color-mix(in srgb,#d93a35 10%,var(--surface))}.opt.sh1{background:color-mix(in srgb,#2f6fd6 10%,var(--surface))}.opt.sh2{background:color-mix(in srgb,#e0a800 12%,var(--surface))}.opt.sh3{background:color-mix(in srgb,#2e9e5b 10%,var(--surface))}
+.opt.dim{opacity:.45}
+.opt.right{outline:5px solid var(--ok);outline-offset:2px}
+.opt.wrong{outline:5px dashed var(--bad);outline-offset:2px}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes bounce{40%{transform:scale(1.06)}}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{border:none;background:var(--red);color:#fff;border-radius:14px;padding:12px 18px;font-weight:800;font-size:1rem;min-height:48px}
+.btn.ghost{background:var(--surface);color:var(--ink);border:2px solid var(--line)}
+.btn.ok{background:var(--ok)}.btn.bad{background:var(--bad)}
+.say{font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,3.4vw,2rem);text-align:center;min-height:1.4em}
+.say .pos{color:var(--ok)}.say .neg{color:var(--bad)}
+.turn{display:inline-block;font-family:var(--display);font-size:1.4rem;color:#fff;border-radius:14px;padding:6px 16px}.turn.tw{background:#5b6b7a}.turn.tr{background:var(--red)}
+.story{font-weight:700;color:var(--muted);text-align:center;font-size:.95rem;margin:0}
+.end{position:fixed;inset:0;background:color-mix(in srgb,var(--ink) 55%,transparent);display:flex;align-items:center;justify-content:center;z-index:9;padding:16px}
+.end .card{max-width:520px;text-align:center}
+.end .big{font-size:5rem;line-height:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header>
+  <button class="btn ghost" id="close" type="button" aria-label="Cerrar y volver al Morning Circle" style="font-size:1.3rem;padding:8px 16px">✕</button>
+  <h1>🐺 Catch the Wolf! · Teams <small>🐺 2º·3º·4º vs 👧🏻 5º·6º · What time is it?</small></h1>
+  <div class="seg" id="lvl" role="group" aria-label="Nivel"></div>
+  <div class="seg" id="mode" role="group" aria-label="Modo"></div>
+  <button class="btn ghost" id="snd" type="button" aria-label="Sonido">🔊</button>
+  <button class="btn ghost" id="restart" type="button">↺ Nueva partida</button>
+</header>
+
+<div class="board" aria-label="Tablero">
+  <div class="trees" aria-hidden="true" id="trees"></div>
+  <div class="path" id="path"></div>
+  <div class="gap" id="gap"></div>
+</div>
+
+<main>
+  <section class="card" id="clockCard">
+    <p class="story" id="story"></p>
+    <svg class="clock" id="clock" viewBox="0 0 220 220" aria-label="Reloj"></svg>
+    <div class="row"><button class="btn ghost" id="digBtn" type="button">🔢 Ver en digital</button></div>
+    <div class="digital" id="digital" hidden></div>
+  </section>
+  <section class="card">
+    <h2 class="q">What time is it?</h2>
+    <div id="answer" style="width:100%"></div>
+    <div class="say" id="say"></div>
+    <div class="row" id="after"></div>
+    <p class="small" id="tip"></p>
+  </section>
+</main>
+
+<div class="end" id="end" hidden><div class="card"><div class="big" id="endIcon"></div><h2 class="q" id="endTitle"></h2><p class="story" id="endText"></p><div class="row"><button class="btn" id="again" type="button">↺ Play again</button></div></div></div>
+
+<script>
+/* Versión por equipos: Equipo Lobo = 2º·3º·4º; Equipo Caperucita = 5º·6º.
+   Turnos alternos. El lobo sale 3 casillas por delante.
+   Acierto → la ficha del equipo que responde avanza 1. Fallo → no avanza.
+   Gana el Lobo si llega a su cueva; gana Caperucita si lo alcanza. */
+const N=16, HOUSE=N-1, START_GAP=3;
+const LEVELS=[
+  {id:"a",name:"2º · 3º",hint:"o'clock · half past",mins:[0,30]},
+  {id:"b",name:"4º",hint:"o'clock · half · quarter",mins:[0,15,30,45]},
+  {id:"c",name:"5º · 6º",hint:"cada 5 minutos",mins:[0,5,10,15,20,25,30,35,40,45,50,55]}
+];
+const curLvl=()=>G&&G.team==="r"?"c":S.lvl;
+const SHAPES=[["▲","#d93a35",'<polygon points="50,6 96,92 4,92"/>'],["◆","#2f6fd6",'<polygon points="50,2 98,50 50,98 2,50"/>'],["●","#e0a800",'<circle cx="50" cy="50" r="46"/>'],["■","#2e9e5b",'<rect x="8" y="8" width="84" height="84" rx="6"/>']];
+const shapeSVG=i=>`<svg viewBox="0 0 100 100" width="44" height="44" fill="${SHAPES[i][1]}">${SHAPES[i][2]}</svg>`;
+const MODES=[{id:"opt",name:"4 opciones"},{id:"oral",name:"Oral (maestra ✔/✘)"}];
+const NUM=["twelve","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"];
+const mw=x=>x===20?"twenty":x===25?"twenty-five":NUM[x];
+function words(h,m){h=h%12;const H=NUM[h],Nx=NUM[(h+1)%12];
+  if(m===0)return `It's ${H} o'clock.`;if(m===15)return `It's quarter past ${H}.`;if(m===30)return `It's half past ${H}.`;if(m===45)return `It's quarter to ${Nx}.`;
+  return m<30?`It's ${mw(m)} past ${H}.`:`It's ${mw(60-m)} to ${Nx}.`}
+const store={get(k,d){try{const v=localStorage.getItem("lobo-"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("lobo-"+k,JSON.stringify(v))}catch(e){}}};
+let S={lvl:store.get("tlvl","a"),mode:store.get("mode","opt"),snd:store.get("snd",true)};
+let G;
+const $=s=>document.querySelector(s);
+const rnd=n=>Math.floor(Math.random()*n);
+function newTime(prev){const L=LEVELS.find(l=>l.id===curLvl());let t;do{t={h:1+rnd(12),m:L.mins[rnd(L.mins.length)]}}while(prev&&t.h===prev.h&&t.m===prev.m);return t}
+function newGame(){G={team:"w",red:0,wolf:START_GAP,turn:0,ok:0,ko:0,okW:0,koW:0,okR:0,koR:0,t:null,ans:null,dig:false,over:false};G.t=newTime();G.opts=makeOpts(G.t);render();say("Wolf team, it's your turn! What time is it?")}
+function makeOpts(t){const L=LEVELS.find(l=>l.id===curLvl());const set=new Map();set.set(words(t.h,t.m),true);
+  const cands=[];
+  cands.push({h:t.h,m:(t.m+30)%60});cands.push({h:(t.h%12)+1,m:t.m});cands.push({h:t.h===1?12:t.h-1,m:t.m});
+  if(L.mins.length>2){cands.push({h:t.h,m:(60-t.m)%60});cands.push({h:t.h,m:L.mins[rnd(L.mins.length)]})}
+  // confusión clásica: "quarter past" vs "quarter to" con la otra hora
+  if(t.m===45)cands.push({h:t.h,m:15});if(t.m===15)cands.push({h:t.h,m:45});
+  for(const c of cands.sort(()=>Math.random()-.5)){if(set.size>=4)break;if(!L.mins.includes(c.m))continue;const w=words(c.h,c.m);if(!set.has(w))set.set(w,false)}
+  while(set.size<4){const c=newTime();const w=words(c.h,c.m);if(!set.has(w))set.set(w,false)}
+  return [...set.entries()].sort(()=>Math.random()-.5)}
+function say(t){if(!S.snd)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function beep(ok){if(!S.snd)return;try{const A=window._ac||(window._ac=new (window.AudioContext||window.webkitAudioContext)());const o=A.createOscillator(),g=A.createGain();o.connect(g);g.connect(A.destination);o.frequency.value=ok?660:200;o.type=ok?"triangle":"sawtooth";g.gain.setValueAtTime(.08,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+.35);o.start();o.stop(A.currentTime+.35)}catch(e){}}
+
+function clockSVG(h,m){const cx=110,cy=110;let s=`<circle cx="110" cy="110" r="102" fill="var(--surface)" stroke="var(--red)" stroke-width="8"/>`;
+  for(let i=0;i<60;i++){const a=i*6*Math.PI/180,r1=i%5?92:86,r2=96;s+=`<line x1="${cx+r1*Math.sin(a)}" y1="${cy-r1*Math.cos(a)}" x2="${cx+r2*Math.sin(a)}" y2="${cy-r2*Math.cos(a)}" stroke="var(--ink)" stroke-width="${i%5?1.5:3.5}" stroke-linecap="round"/>`}
+  for(let n=1;n<=12;n++){const a=n*30*Math.PI/180;s+=`<text x="${cx+72*Math.sin(a)}" y="${cy-72*Math.cos(a)+8}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="22" fill="var(--ink)">${n}</text>`}
+  const ha=((h%12)+m/60)*30,ma=m*6;
+  const hand=(ang,len,w,c)=>{const a=ang*Math.PI/180;return `<line x1="${cx}" y1="${cy}" x2="${cx+len*Math.sin(a)}" y2="${cy-len*Math.cos(a)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`};
+  s+=hand(ha,48,9,"var(--ink)")+hand(ma,78,5,"var(--red)")+`<circle cx="110" cy="110" r="7" fill="var(--ink)"/>`;
+  return s}
+
+function renderBoard(){
+  const p=$("#path");let h="";
+  for(let i=0;i<N;i++){const cls=[i===HOUSE?"house":"",i<G.red?"done":"",i===(G.team==="w"?Math.min(G.wolf+1,HOUSE):G.red+1)&&!G.over?"next":""].join(" ");
+    h+=`<div class="sq ${cls}" aria-label="Casilla ${i+1}">${i===HOUSE?"⛰️":`<span class="num">${i+1}</span>`}
+    ${G.red===i?`<span class="tok r" title="Little Red Riding Hood">👧🏻</span>`:""}${G.wolf===i?`<span class="tok w" title="Wolf">🐺</span>`:""}</div>`}
+  p.innerHTML=h;
+  const d=G.wolf-G.red;
+  $("#gap").innerHTML=`<span>🐺 2º·3º·4º · casilla <b>${G.wolf+1}</b> · ✔ <b>${G.okW}</b> ✘ <b>${G.koW}</b></span><span>Distance: <b>${Math.max(d,0)}</b></span><span>👧🏻 5º·6º · casilla <b>${G.red+1}</b> · ✔ <b>${G.okR}</b> ✘ <b>${G.koR}</b></span>`;
+}
+function render(){
+  $("#lvl").innerHTML='<span class="small" style="padding:0 6px;align-self:center">🐺 nivel:</span>'+LEVELS.filter(l=>l.id!=="c").map(l=>`<button type="button" class="${S.lvl===l.id?"on":""}" data-l="${l.id}" title="${l.hint}">${l.name==="4º"?"+ quarter (4º)":"o'clock · half"}</button>`).join("");
+  $("#mode").innerHTML=MODES.map(m=>`<button type="button" class="${S.mode===m.id?"on":""}" data-m="${m.id}">${m.name}</button>`).join("");
+  $("#snd").textContent=S.snd?"🔊":"🔇";
+  renderBoard();
+  $("#clock").innerHTML=clockSVG(G.t.h,G.t.m);
+  $("#digital").hidden=!G.dig;$("#digital").textContent=`${G.t.h}:${String(G.t.m).padStart(2,"0")}`;
+  $("#digBtn").textContent=G.dig?"🙈 Ocultar digital":"🔢 Ver en digital";
+  const d=G.wolf-G.red;
+  $("#story").innerHTML=G.team==="w"?`<span class="turn tw">🐺 WOLF TEAM · 2º·3º·4º</span>`:`<span class="turn tr">👧🏻 LITTLE RED TEAM · 5º·6º</span>`;
+  const A=$("#answer"),F=$("#after");
+  if(S.mode==="opt"){
+    A.innerHTML=`<div class="opts">${G.opts.map(([w,ok],i)=>`<button type="button" class="opt sh${i} ${G.ans!=null?(ok?"right":G.ans===i?"wrong":"dim"):""}" data-o="${i}" ${G.ans!=null?"disabled":""}><span class="shp" aria-hidden="true">${shapeSVG(i)}</span><span>${w}</span></button>`).join("")}</div>`;
+    $("#tip").textContent="Cada alumno levanta la tarjeta o señala la forma/color de su respuesta (▲ rojo · ◆ azul · ● amarillo · ■ verde); después se toca la elegida.";
+  }else{
+    A.innerHTML=G.ans==null?`<div class="row"><button class="btn ghost" id="reveal" type="button">👀 Ver la respuesta</button></div>`:"";
+    $("#tip").textContent="El alumno dice la hora; la maestra marca ✔ o ✘.";
+  }
+  if(G.ans==null){
+    $("#say").innerHTML=S.mode==="oral"&&G.shown?`<span class="pos">${words(G.t.h,G.t.m)}</span>`:"";
+    F.innerHTML=S.mode==="oral"?`<button class="btn ok" id="yes" type="button">✔ Correct</button><button class="btn bad" id="no" type="button">✘ Try again</button>`:"";
+  }else{
+    const ok=G.lastOk;
+    $("#say").innerHTML=ok?`<span class="pos">${words(G.t.h,G.t.m)}</span> Well done! ${G.team==="w"?"🐺💨":"👧🏻💨"}`:`<span class="neg">Oh no! No move!</span> <span class="pos">${words(G.t.h,G.t.m)}</span>`;
+    F.innerHTML=`<button class="btn ghost" id="hear" type="button">🔊 Listen</button><button class="btn" id="next" type="button">Next square →</button>`;
+  }
+  bind();
+}
+function answer(ok,i){if(G.ans!=null||G.over)return;G.ans=i??-1;G.lastOk=ok;G.turn++;
+  const W=G.team==="w";
+  if(W){if(ok){G.okW++;G.wolf=Math.min(G.wolf+1,HOUSE);if(G.wolf>=HOUSE)G.over="win"}else G.koW++}
+  else{if(ok){G.okR++;G.red=Math.min(G.red+1,G.wolf);if(G.red>=G.wolf)G.over="lose"}else G.koR++}
+  beep(ok);say(ok?words(G.t.h,G.t.m)+" Well done!":"Oh no! "+words(G.t.h,G.t.m));render();
+  if(G.over)setTimeout(showEnd,900)}
+function next(){if(G.over)return;G.team=G.team==="w"?"r":"w";G.t=newTime(G.t);G.opts=makeOpts(G.t);G.ans=null;G.shown=false;G.dig=false;render();say((G.team==="w"?"Wolf team":"Little Red Riding Hood team")+", what time is it?")}
+function showEnd(){const win=G.over==="win";$("#endIcon").textContent=win?"🐺⛰️":"👧🏻🐺";
+  $("#endTitle").textContent=win?"Wolf team wins! 🐺 2º·3º·4º":"Little Red team wins! 👧🏻 5º·6º";
+  $("#endText").textContent=win?`The wolf is safe in his cave! (🐺 ✔ ${G.okW} · 👧🏻 ✔ ${G.okR})`:`Little Red Riding Hood caught the wolf! (👧🏻 ✔ ${G.okR} · 🐺 ✔ ${G.okW})`;
+  $("#end").hidden=false;say(win?"The wolf team wins! The wolf is safe in his cave!":"The Little Red Riding Hood team wins! She caught the wolf!")}
+function bind(){
+  document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{S.lvl=b.dataset.l;store.set("tlvl",S.lvl);if(G.team==="w"&&G.ans==null){G.t=newTime();G.opts=makeOpts(G.t)}render()});
+  document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;store.set("mode",S.mode);render()});
+  document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const i=+b.dataset.o;answer(G.opts[i][1],i)});
+  const on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
+  on("yes",()=>answer(true));on("no",()=>answer(false));
+  on("reveal",()=>{G.shown=true;render();say(words(G.t.h,G.t.m))});
+  on("hear",()=>say(words(G.t.h,G.t.m)));on("next",next);
+}
+$("#snd").onclick=()=>{S.snd=!S.snd;store.set("snd",S.snd);render()};
+$("#restart").onclick=newGame;
+const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+if(!inFrame)$("#close").hidden=true;
+$("#close").onclick=()=>{try{speechSynthesis.cancel()}catch(e){}try{window.parent.postMessage("wolf-close","*")}catch(e){}};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&inFrame)$("#close").click()});$("#again").onclick=()=>{$("#end").hidden=true;newGame()};
+$("#digBtn").onclick=()=>{G.dig=!G.dig;render()};
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&G.ans!=null&&!G.over)next()});
+$("#trees").innerHTML=Array.from({length:14},(_,i)=>`<span style="position:absolute;left:${(i*7.3)%100}%;top:${(i*37)%90}%">${i%3?"🌲":"🌳"}</span>`).join("");
+newGame();
+</script>
+</body></html>

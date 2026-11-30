@@ -1,0 +1,242 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Morning Circle 2º·3º·4º</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* Layout: barra superior (pasos + temporizador) · escena grande para proyectar · navegación inferior */
+:root{
+  --bg:#eaf2f6; --surface:#ffffff; --ink:#15324a; --muted:#5b7488; --line:#cddbe5;
+  --accent:#f26b3a; --teal:#1f9688; --sun:#f5b521; --ok:#2e9e5b; --bad:#d9443b;
+  --c2:#f5b521; --c3:#1f9688; --c4:#f26b3a; --c5:#1f9688; --c6:#f26b3a;
+  --display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1c28; --surface:#16293a; --ink:#e6f0f6; --muted:#9db3c4; --line:#294257;
+  --accent:#ff8a5c; --teal:#3cc2b1; --sun:#ffcb4d; --ok:#4cc27c; --bad:#ff6b61;
+  --c2:#ffcb4d; --c3:#3cc2b1; --c4:#ff8a5c; --c5:#3cc2b1; --c6:#ff8a5c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1c28; --surface:#16293a; --ink:#e6f0f6; --muted:#9db3c4; --line:#294257;
+  --accent:#ff8a5c; --teal:#3cc2b1; --sun:#ffcb4d; --ok:#4cc27c; --bad:#ff6b61;
+  --c2:#ffcb4d; --c3:#3cc2b1; --c4:#ff8a5c; --c5:#3cc2b1; --c6:#ff8a5c; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;display:flex;flex-direction:column;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font-family:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:12px;border-bottom:2px solid var(--line)}
+.brand{font-family:var(--display);font-weight:700;font-size:1.15rem;margin-right:auto}
+.brand small{display:block;font-family:var(--body);font-weight:700;font-size:.72rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps button{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-weight:800;font-size:.8rem}
+.steps button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.timer{display:flex;align-items:center;gap:8px;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:4px 6px 4px 12px}
+.timer b{font-family:var(--display);font-size:1.5rem;font-variant-numeric:tabular-nums;min-width:4.2ch}
+.timer.end b{color:var(--bad)}
+.timer button{border:none;background:var(--bg);border-radius:10px;padding:6px 10px;font-weight:800;font-size:.8rem}
+main{flex:1;overflow:auto;padding-block:20px;display:flex;flex-direction:column;align-items:center}
+.scene{width:100%;max-width:1150px;display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center}
+.q{font-family:var(--display);font-weight:700;font-size:clamp(2rem,5.5vw,3.6rem);line-height:1.05;margin:0;text-wrap:balance}
+.hint{color:var(--muted);font-weight:700;font-size:.9rem;margin:0}
+.answer{font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,4vw,2.6rem);background:var(--surface);border:3px solid var(--line);border-radius:22px;padding:14px 24px;min-height:1.5em;text-wrap:balance}
+.answer .neg{color:var(--bad)} .answer .pos{color:var(--ok)}
+.grid{display:grid;gap:12px;width:100%;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.tile{background:var(--surface);border:3px solid var(--line);border-radius:20px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:1.05rem;transition:transform .15s}
+.tile .em{font-size:2.6rem;line-height:1}
+.tile .count{font-family:var(--display);font-size:.85rem;background:var(--bg);border-radius:999px;padding:1px 10px;font-variant-numeric:tabular-nums}
+.tile.on{border-color:var(--accent);transform:translateY(-3px)}
+.tile.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--surface))}
+.tile.wrong{border-color:var(--bad);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.small .tile{padding:10px 6px;font-size:.95rem}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{border:none;background:var(--accent);color:#fff;border-radius:14px;padding:12px 20px;font-weight:800;font-size:1rem}
+.btn.ghost{background:var(--surface);color:var(--ink);border:2px solid var(--line)}
+.levels{display:grid;gap:12px;width:100%;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));text-align:left}
+.lv{background:var(--surface);border-radius:16px;padding:12px 16px;border-top:6px solid var(--lc)}
+.lv h4{margin:0 0 4px;font-family:var(--display);font-size:1rem;color:var(--lc)}
+.lv p{margin:0;font-weight:700;font-size:1.15rem}
+/* repaso */
+.ctabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.ctabs button{border:3px solid var(--lc,var(--line));background:var(--surface);border-radius:999px;padding:7px 18px;font-family:var(--display);font-weight:700;font-size:1.05rem}
+.ctabs button.on{background:var(--lc,var(--ink));color:var(--bg)}
+.rule{background:color-mix(in srgb,var(--lc) 16%,var(--surface));border:2px dashed var(--lc);border-radius:16px;padding:10px 18px;font-weight:800;font-size:1.2rem}
+.cards{display:grid;gap:12px;width:100%;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));text-align:left}
+.card{background:var(--surface);border:3px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card .tag{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--lc)}
+.card .p{font-family:var(--display);font-weight:600;font-size:1.55rem;line-height:1.2}
+.card .a{font-family:var(--display);font-weight:600;font-size:1.4rem;color:var(--ok);border-top:2px dashed var(--line);padding-top:8px}
+.card .a .mark{background:color-mix(in srgb,var(--sun) 45%,transparent);border-radius:6px;padding:0 3px;color:var(--ink)}
+.card button{align-self:flex-start;border:2px solid var(--lc);background:transparent;border-radius:10px;padding:5px 12px;font-weight:800;font-size:.85rem}
+footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-block:10px;border-top:2px solid var(--line)}
+footer .info{color:var(--muted);font-weight:700;font-size:.8rem;text-align:center}
+@media (max-width:520px){body{font-size:16px}.steps{order:3;width:100%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header>
+  <div class="brand">Morning Circle<small>Desdoble 1 · 2º · 3º · 4º · C.R.A. Jimena Muñiz</small></div>
+  <nav class="steps" id="steps"></nav>
+  <div class="timer" id="timer"><b id="tm">5:00</b><button id="tPlay" type="button">▶ Empezar</button><button id="tReset" type="button">↺</button></div>
+</header>
+<main><div class="scene" id="scene"></div></main>
+<footer>
+  <button class="btn ghost" id="prev" type="button">← Back</button>
+  <div class="info" id="info">Flechas ← → del teclado para avanzar</div>
+  <button class="btn" id="next" type="button">Next →</button>
+</footer>
+
+<script>
+const CFG = {"advanced": false, "helloLevels": [["2", "Hello! / Good morning!"], ["3", "Good morning, teacher! I'm fine, thank you."], ["4", "Good morning, teacher! I'm fine, thanks. And you?"]], "moodLevels": [["2", "I'm happy. 😀"], ["3", "I'm happy. I'm not tired."], ["4", "I'm happy today. I'm not tired."]], "weatherLevels": [["2", "It's sunny."], ["3", "It's cloudy. It isn't sunny."], ["4", "It's cold and windy. It isn't rainy."]], "exitQ": "One YES sentence and one NO sentence!", "exitLevels": [["2", "I've got a hat. / sunny · rainy (deletrear)"], ["3", "I can swim. I can't play tennis."], ["4", "I've got Maths. I haven't got Art."]], "courses": [{"id": "2", "name": "2º", "title": "Missing letters!", "rule": "Deletrea en voz alta 🔤 y después escribe la palabra completa.", "items": [{"t": "Clothes 🧢", "q": "h _ t", "a": "h[[a]]t"}, {"t": "Clothes 🧥", "q": "c _ a t", "a": "c[[o]]at"}, {"t": "Clothes 🧦", "q": "s _ c k s", "a": "s[[o]]cks"}, {"t": "Clothes 👟", "q": "s h _ _ s", "a": "sh[[oe]]s"}, {"t": "Weather ☀️", "q": "s _ n n y", "a": "s[[u]]nny"}, {"t": "Weather 🌧️", "q": "r _ _ n y", "a": "r[[ai]]ny"}]}, {"id": "3", "name": "3º", "title": "can / can't · It is / It isn't", "rule": "can't = can [[not]] · It isn't = It is [[not]] · and = las DOS cosas ✔✔", "items": [{"t": "Order the words", "q": "swim / can / I", "a": "I can swim."}, {"t": "Order the words", "q": "football / can't / play / I", "a": "I [[can't]] play football."}, {"t": "Order the words", "q": "tennis / you / play / can / ?", "a": "Can you play tennis?"}, {"t": "Write what you hear", "q": "I c _ _ ' _ ride a bike.", "a": "I c[[an't]] ride a bike."}, {"t": "It is / It isn't", "q": "✏️ It ___ a pencil.", "a": "It [[is]] a pencil. ✔"}, {"t": "It is / It isn't", "q": "📏 It ___ a book.", "a": "It [[isn't]] a book. ✘"}, {"t": "and = 2 ticks", "q": "I can swim and run. 🏊 🏃 → ¿cuántos ✔?", "a": "🏊 ✔ + 🏃 ✔ → los [[dos]]"}]}, {"id": "4", "name": "4º", "title": "have got / haven't got", "rule": "I've got = I have got · I haven't got = I have [[not]] got", "items": [{"t": "✔ → sentence", "q": "I ✔ Maths on Monday.", "a": "I[['ve got]] Maths on Monday."}, {"t": "✘ → sentence", "q": "I ✘ Art on Monday.", "a": "I [[haven't got]] Art on Monday."}, {"t": "✘ → sentence", "q": "I ✘ PE on Tuesday.", "a": "I [[haven't got]] PE on Tuesday."}, {"t": "Question", "q": "Have you got English on Friday?", "a": "Yes, I [[have]]. / No, I [[haven't]]."}, {"t": "Correct it", "q": "I not have got Music.", "a": "I [[haven't got]] Music."}, {"t": "Time", "q": "🕘 What time is it?", "a": "It's nine [[o'clock]]."}]}]};
+
+const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const NUMW=["","first","second","third","fourth","fifth","sixth","seventh","eighth","ninth","tenth","eleventh","twelfth","thirteenth","fourteenth","fifteenth","sixteenth","seventeenth","eighteenth","nineteenth","twentieth","twenty-first","twenty-second","twenty-third","twenty-fourth","twenty-fifth","twenty-sixth","twenty-seventh","twenty-eighth","twenty-ninth","thirtieth","thirty-first"];
+const ord=n=>n+((n%100>=11&&n%100<=13)?"th":({1:"st",2:"nd",3:"rd"}[n%10]||"th"));
+const season=m=>[11,0,1].includes(m)?"winter":[2,3,4].includes(m)?"spring":[5,6,7].includes(m)?"summer":"autumn";
+
+const MOODS=[["😀","happy"],["😢","sad"],["😴","tired"],["😠","angry"],["🤩","excited"],["😋","hungry"],["🤒","ill"],["😌","calm"]];
+const WEATHER=[["☀️","sunny"],["☁️","cloudy"],["🌧️","rainy"],["💨","windy"],["❄️","snowy"],["🌫️","foggy"],["🥶","cold"],["🥵","hot"]];
+
+const state={step:0,mood:null,moodCount:{},weather:[],day:null,month:null,dateShown:false,course:CFG.courses[0].id,shown:{}};
+
+const STEPS=[
+  {id:"hello",label:"Hello"},
+  {id:"mood",label:"How are you?"},
+  {id:"date",label:"Date"},
+  {id:"weather",label:"Weather"},
+  {id:"review",label:"Review"},
+  {id:"bye",label:"Goodbye"}
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=s=>esc(s).replace(/\[\[(.+?)\]\]/g,'<span class="mark">$1</span>');
+
+function levels(rows){
+  return `<div class="levels">${rows.map(r=>{const c=CFG.courses.find(x=>x.id===r[0]);return `<div class="lv" style="--lc:var(--c${c.id})"><h4>${esc(c.name)}</h4><p>${esc(r[1])}</p></div>`}).join("")}</div>`;
+}
+
+function renderSteps(){
+  $("#steps").innerHTML=STEPS.map((s,i)=>`<button type="button" class="${i===state.step?"on":""}" data-i="${i}">${i+1}. ${s.label}</button>`).join("");
+  $("#steps").querySelectorAll("button").forEach(b=>b.onclick=()=>go(+b.dataset.i));
+  $("#prev").disabled=state.step===0; $("#next").textContent=state.step===STEPS.length-1?"Start again ↺":"Next →";
+}
+
+function render(){
+  renderSteps();
+  const now=new Date(), h=now.getHours();
+  const greet=h<14?"Good morning":"Good afternoon";
+  const sc=$("#scene"); let html="";
+  const id=STEPS[state.step].id;
+
+  if(id==="hello"){
+    html=`<p class="hint">SALUDO</p><h1 class="q">${greet}, class! 👋</h1>
+    <div class="answer">${greet}, teacher!</div>
+    <p class="hint">Y la respuesta de cada curso:</p>${levels(CFG.helloLevels)}`;
+  }
+
+  if(id==="mood"){
+    const m=state.mood;
+    let ans="I'm …";
+    if(m){ans=`I'm <span class="pos">${m}</span>.`;
+      const other=MOODS.find(x=>x[1]!==m&&x[1]!=="ill")[1];
+      ans+=` <span class="neg">I'm not ${m==="tired"?"sad":"tired"}</span>.`;}
+    html=`<p class="hint">ESTADO DE ÁNIMO · toca una cara (cada toque suma un voto)</p><h1 class="q">How are you today?</h1>
+    <div class="grid">${MOODS.map(([e,w])=>`<button type="button" class="tile ${state.mood===w?"on":""}" data-m="${w}"><span class="em">${e}</span>${w}<span class="count">${state.moodCount[w]||0}</span></button>`).join("")}</div>
+    <div class="answer">${ans}</div>
+    ${levels(CFG.moodLevels)}
+    <div class="row"><button class="btn ghost" id="moodReset" type="button">Borrar votos</button></div>`;
+  }
+
+  if(id==="date"){
+    const d=now.getDay(), mo=now.getMonth(), n=now.getDate(), y=now.getFullYear();
+    const yd=new Date(now); yd.setDate(n-1); const tm=new Date(now); tm.setDate(n+1);
+    html=`<p class="hint">FECHA · que adivinen; la buena se pone en verde</p><h1 class="q">What day is it today?</h1>
+    <div class="grid small">${[1,2,3,4,5,6,0].map(i=>`<button type="button" class="tile ${state.day===i?(i===d?"right":"wrong"):""}" data-d="${i}">${DAYS[i]}</button>`).join("")}</div>
+    <h1 class="q" style="font-size:clamp(1.6rem,4vw,2.6rem)">What month is it?</h1>
+    <div class="grid small">${MONTHS.map((x,i)=>`<button type="button" class="tile ${state.month===i?(i===mo?"right":"wrong"):""}" data-mo="${i}">${x}</button>`).join("")}</div>
+    <div class="row"><button class="btn" id="showDate" type="button">${state.dateShown?"Ocultar":"Mostrar"} la fecha completa</button></div>
+    ${state.dateShown?`<div class="answer">Today is <span class="pos">${DAYS[d]}</span>, the ${ord(n)} of ${MONTHS[mo]}, ${y}.</div>
+    ${CFG.advanced?`<div class="levels">
+      <div class="lv" style="--lc:var(--teal)"><h4>Yesterday was…</h4><p>${DAYS[yd.getDay()]}, the ${NUMW[yd.getDate()]} of ${MONTHS[yd.getMonth()]}.</p></div>
+      <div class="lv" style="--lc:var(--accent)"><h4>Tomorrow is…</h4><p>${DAYS[tm.getDay()]}, the ${NUMW[tm.getDate()]} of ${MONTHS[tm.getMonth()]}.</p></div>
+      <div class="lv" style="--lc:var(--sun)"><h4>Season</h4><p>It's ${season(mo)}.</p></div></div>`
+    :`<div class="levels">
+      <div class="lv" style="--lc:var(--sun)"><h4>Number</h4><p>It's the ${ord(n)} (${NUMW[n]}).</p></div>
+      <div class="lv" style="--lc:var(--teal)"><h4>Tomorrow is…</h4><p>${DAYS[tm.getDay()]}.</p></div>
+      <div class="lv" style="--lc:var(--accent)"><h4>Season</h4><p>It's ${season(mo)}.</p></div></div>`}`:""}`;
+  }
+
+  if(id==="weather"){
+    const ws=state.weather; let ans="It's …";
+    if(ws.length){
+      const pos=ws.length===1?ws[0]:ws.slice(0,-1).join(", ")+" and "+ws[ws.length-1];
+      const notW=WEATHER.map(x=>x[1]).find(w=>!ws.includes(w)&&!(ws.includes("hot")&&w==="cold")&&!(ws.includes("cold")&&w==="hot"));
+      ans=`It's <span class="pos">${pos}</span>. <span class="neg">It isn't ${notW}</span>.`;
+    }
+    html=`<p class="hint">EL TIEMPO · se pueden marcar varias (sunny + cold…)</p><h1 class="q">What's the weather like today?</h1>
+    <div class="grid">${WEATHER.map(([e,w])=>`<button type="button" class="tile ${ws.includes(w)?"on":""}" data-w="${w}"><span class="em">${e}</span>${w}</button>`).join("")}</div>
+    <div class="answer">${ans}</div>${levels(CFG.weatherLevels)}`;
+  }
+
+  if(id==="review"){
+    const c=CFG.courses.find(x=>x.id===state.course);
+    html=`<p class="hint">REPASO · toca el curso y descubre las respuestas una a una</p>
+    <div class="ctabs">${CFG.courses.map(x=>`<button type="button" style="--lc:var(--c${x.id})" class="${x.id===state.course?"on":""}" data-c="${x.id}">${esc(x.name)}</button>`).join("")}</div>
+    <h1 class="q" style="font-size:clamp(1.7rem,4.5vw,2.8rem)">${esc(c.title)}</h1>
+    <div class="rule" style="--lc:var(--c${c.id})">${fmt(c.rule)}</div>
+    <div class="cards">${c.items.map((it,i)=>{const k=c.id+"-"+i,open=state.shown[k];
+      return `<div class="card" style="--lc:var(--c${c.id})"><span class="tag">${esc(it.t)}</span><div class="p">${fmt(it.q)}</div>
+      ${open?`<div class="a">${fmt(it.a)}</div>`:""}<button type="button" data-k="${k}">${open?"Ocultar":"Ver respuesta"}</button></div>`}).join("")}</div>
+    <div class="row"><button class="btn ghost" id="allAns" type="button">Mostrar todas las respuestas</button></div>`;
+  }
+
+  if(id==="bye"){
+    const tm=new Date(now); tm.setDate(now.getDate()+1);
+    html=`<p class="hint">CIERRE</p><h1 class="q">${esc(CFG.exitQ)}</h1>
+    ${levels(CFG.exitLevels)}
+    <div class="answer">Goodbye, class! See you soon! 👋</div>`;
+  }
+
+  sc.innerHTML=html; bind();
+}
+
+function bind(){
+  const sc=$("#scene");
+  sc.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const w=b.dataset.m;state.mood=w;state.moodCount[w]=(state.moodCount[w]||0)+1;render()});
+  const mr=$("#moodReset"); if(mr) mr.onclick=()=>{state.moodCount={};state.mood=null;render()};
+  sc.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{state.day=+b.dataset.d;render()});
+  sc.querySelectorAll("[data-mo]").forEach(b=>b.onclick=()=>{state.month=+b.dataset.mo;render()});
+  const sd=$("#showDate"); if(sd) sd.onclick=()=>{state.dateShown=!state.dateShown;render()};
+  sc.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{const w=b.dataset.w;state.weather=state.weather.includes(w)?state.weather.filter(x=>x!==w):[...state.weather,w];render()});
+  sc.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{state.course=b.dataset.c;render()});
+  sc.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{state.shown[b.dataset.k]=!state.shown[b.dataset.k];render()});
+  const aa=$("#allAns"); if(aa) aa.onclick=()=>{const c=CFG.courses.find(x=>x.id===state.course);c.items.forEach((_,i)=>state.shown[c.id+"-"+i]=true);render()};
+}
+
+function go(i){
+  if(i>=STEPS.length){ // reinicio
+    Object.assign(state,{step:0,mood:null,moodCount:{},weather:[],day:null,month:null,dateShown:false,shown:{}});
+  } else state.step=Math.max(0,i);
+  render(); $("main").scrollTop=0;
+}
+$("#prev").onclick=()=>go(state.step-1);
+$("#next").onclick=()=>go(state.step+1);
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(state.step+1);if(e.key==="ArrowLeft"&&state.step>0)go(state.step-1)});
+
+// temporizador 5 min
+let left=300,tick=null;
+function drawT(){const m=Math.floor(left/60),s=left%60;$("#tm").textContent=m+":"+String(s).padStart(2,"0");$("#timer").classList.toggle("end",left<=30)}
+$("#tPlay").onclick=()=>{
+  if(tick){clearInterval(tick);tick=null;$("#tPlay").textContent="▶ Seguir";return}
+  if(left<=0)left=300;
+  tick=setInterval(()=>{left--;drawT();if(left<=0){clearInterval(tick);tick=null;$("#tPlay").textContent="▶ Empezar"}},1000);
+  $("#tPlay").textContent="⏸ Pausa";
+};
+$("#tReset").onclick=()=>{clearInterval(tick);tick=null;left=300;drawT();$("#tPlay").textContent="▶ Empezar"};
+drawT(); render();
+</script>
+
+</body></html>

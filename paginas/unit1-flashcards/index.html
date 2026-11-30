@@ -1,0 +1,293 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Unit 1 Flashcards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap">
+<style>
+/* Layout: una tarjeta grande en el centro que se voltea; selector de unidad arriba; botones de autoevaluación debajo */
+:root{
+  --bg:#f3f6fb; --paper:#ffffff; --ink:#1c2433; --muted:#5d6b80; --line:#dbe3ee;
+  --ok:#1f8a4c; --okbg:#e3f5ea; --again:#b5520f; --againbg:#fbe9dc;
+  --u1:#1a6bb3; --u2:#2f7d39; --u3:#6a42a0; --u4:#b5520f; --u5:#0e7490;
+  --f-display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --accent:var(--u1);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121722; --paper:#1b2230; --ink:#eaf0f8; --muted:#9fb0c6; --line:#2c3647;
+  --ok:#4cc97f; --okbg:#173326; --again:#f39a52; --againbg:#3a2616;
+  --u1:#5aa8ec; --u2:#6cc176; --u3:#ad8ae0; --u4:#f39a52; --u5:#4cc3e0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121722; --paper:#1b2230; --ink:#eaf0f8; --muted:#9fb0c6; --line:#2c3647;
+  --ok:#4cc97f; --okbg:#173326; --again:#f39a52; --againbg:#3a2616;
+  --u1:#5aa8ec; --u2:#6cc176; --u3:#ad8ae0; --u4:#f39a52; --u5:#4cc3e0; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.45;padding-inline:16px}
+.wrap{max-width:760px;margin:0 auto;padding-block:16px 32px;display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--f-display);font-weight:700;font-size:1.7rem;margin:0;line-height:1.1;text-wrap:balance}
+h1 small{display:block;font-family:var(--f-body);font-weight:400;font-size:.9rem;color:var(--muted);margin-top:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{font-family:var(--f-display);font-weight:600;font-size:1rem;border:2px solid var(--uc);color:var(--uc);background:transparent;border-radius:999px;padding:4px 14px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--uc);color:var(--paper)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.meter{flex:1;min-width:160px;height:12px;border-radius:99px;background:var(--line);overflow:hidden;display:flex}
+.meter i{display:block;height:100%}
+.meter .k{background:var(--ok)} .meter .r{background:var(--again)}
+.count{font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.scene{perspective:1400px}
+.card{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;position:relative;min-height:300px;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;justify-content:center;align-items:center;text-align:center}
+.front{background:var(--paper);border:3px solid var(--accent)}
+.back{background:var(--accent);color:#fff;transform:rotateY(180deg)}
+.src{position:absolute;top:14px;left:18px;right:18px;display:flex;justify-content:space-between;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.back .src{color:rgba(255,255,255,.85)}
+.task{font-size:.95rem;color:var(--muted);max-width:44ch}
+.q{font-family:var(--f-display);font-weight:600;font-size:clamp(1.6rem,6vw,2.4rem);line-height:1.15;text-wrap:balance;overflow-wrap:anywhere}
+.a{font-family:var(--f-display);font-weight:600;font-size:clamp(1.7rem,6.5vw,2.6rem);line-height:1.15;text-wrap:balance;overflow-wrap:anywhere}
+.tap{font-size:.85rem;color:var(--muted);margin-top:6px}
+.back .tap{color:rgba(255,255,255,.85)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{font-family:var(--f-display);font-weight:600;font-size:1.1rem;border-radius:14px;padding:12px 10px;cursor:pointer;border:2px solid transparent}
+.btn.again{background:var(--againbg);color:var(--again);border-color:var(--again)}
+.btn.ok{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+.btn:disabled{opacity:.4;cursor:default}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tool{font-family:var(--f-body);font-weight:700;font-size:.9rem;background:transparent;border:1.5px solid var(--line);color:var(--muted);border-radius:10px;padding:6px 12px;cursor:pointer}
+.tool[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.done{background:var(--paper);border:3px solid var(--accent);border-radius:24px;padding:28px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.done h2{font-family:var(--f-display);font-weight:700;font-size:2rem;margin:0}
+.big{font-family:var(--f-display);font-size:3.4rem;font-weight:700;color:var(--accent);line-height:1;font-variant-numeric:tabular-nums}
+.hint{font-size:.85rem;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+
+<div class="wrap">
+  <h1>Unit 1 · Flashcards<small>Steps into English · lee, piensa la respuesta, gira la tarjeta y corrígete</small></h1>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="bar"><div class="meter" aria-hidden="true"><i class="k" id="mk"></i><i class="r" id="mr"></i></div><span class="count" id="count"></span></div>
+  <div id="play">
+    <div class="scene"><button class="card" id="card" type="button" aria-label="Girar tarjeta">
+      <div class="face front"><div class="src"><span id="fsrc"></span><span id="fnum"></span></div><p class="task" id="ftask"></p><p class="q" id="fq"></p><p class="tap">Toca para ver la respuesta</p></div>
+      <div class="face back"><div class="src"><span id="bsrc"></span><span id="bnum"></span></div><p class="task" id="btask" style="color:rgba(255,255,255,.85)"></p><p class="a" id="ba"></p><p class="tap">¿La sabías?</p></div>
+    </button></div>
+  </div>
+  <div class="actions" id="actions">
+    <button class="btn again" id="again" type="button" disabled>✘ Repasar</button>
+    <button class="btn ok" id="ok" type="button" disabled>✔ La sabía</button>
+  </div>
+  <div class="tools">
+    <button class="tool" id="shuffle" type="button" aria-pressed="false">Mezclar</button>
+    <button class="tool" id="reverse" type="button" aria-pressed="false">Al revés: respuesta → pregunta</button>
+    <button class="tool" id="restart" type="button">Empezar de nuevo</button>
+  </div>
+  <p class="hint">Teclado: Espacio gira · ← repasar · → la sabía</p>
+</div>
+
+<script>
+const UNITS=[
+{t:"Good morning!",c:"--u1",cards:[
+ ["PB 10","Colour it like the banner.","T-shirt","orange"],
+ ["PB 10","Colour it like the banner.","shorts","grey"],
+ ["PB 10","Colour it like the banner.","glasses","red"],
+ ["PB 10","Colour it like the banner.","boots","yellow"],
+ ["PB 10","Colour it like the banner.","trainers","blue"],
+ ["PB 11","Is it in Jack's room?","glasses","No"],
+ ["PB 11","Is it in Jack's room?","boots","Yes"],
+ ["PB 11","Look at the picture.","Who's this?","It's Lisa."],
+ ["PB 11","Look at the picture.","What's the weather like?","It's cloudy."],
+ ["PB 11","Look at the picture.","What colour are Lisa's trainers?","They're blue."],
+ ["AB 6","Match.","1 boots","e · red"],
+ ["AB 6","Match.","2 socks","d · orange"],
+ ["AB 6","Match.","3 T-shirt","a · yellow"],
+ ["AB 6","Match.","4 shorts","b · green"],
+ ["AB 6","Match.","5 trainers","c · dark blue"],
+ ["AB 6","Match.","6 glasses","f · pink"],
+ ["AB 6","What's the weather like?","☀️ + 🌡️ hot","sunny and hot"],
+ ["AB 6","What's the weather like?","☁️ + 🥶 cold","cloudy and cold"],
+ ["AB 6","What's the weather like?","💨 + 🌧️","windy and rainy"],
+ ["AB 6","What's the weather like?","🌡️ hot + ☁️","hot and cloudy"],
+ ["AB 7","Write.","2 They're …  (grey, short trousers)","They're shorts."],
+ ["AB 7","Write.","3 They're …  (you wear them to see)","They're glasses."],
+ ["AB 7","Write.","4 They're …  (yellow, for rain)","They're boots."],
+ ["AB 7","Write.","5 They're …  (blue, for sport)","They're trainers."],
+ ["AB 7","What colour does Lisa say?","T-shirt","red"],
+ ["AB 7","What colour does Lisa say?","trainers","orange"],
+ ["AB 7","What colour does Lisa say?","glasses","pink"],
+ ["AB 7","What colour does Lisa say?","socks","blue"]
+]},
+{t:"Time for sport",c:"--u2",cards:[
+ ["PB 10","What's number 1 in the picture?","1","swim"],
+ ["PB 10","What's number 2 in the picture?","2","play basketball"],
+ ["PB 10","What's number 3 in the picture?","3","rollerblade"],
+ ["PB 10","What's number 4 in the picture?","4","ride a bike"],
+ ["PB 10","What's number 5 in the picture?","5","play football"],
+ ["PB 10","What's number 6 in the picture?","6","play hockey"],
+ ["AB 6","Match with a–f.","1 play hockey","e"],
+ ["AB 6","Match with a–f.","2 ride a bike","d"],
+ ["AB 6","Match with a–f.","3 swim","a"],
+ ["AB 6","Match with a–f.","4 play basketball","f"],
+ ["AB 6","Match with a–f.","5 rollerblade","c"],
+ ["AB 6","Match with a–f.","6 play football","b"],
+ ["AB 6","Complete the song.","I can … and rollerblade.","swim"],
+ ["AB 6","Complete the song.","I can't … (4)","play hockey"],
+ ["AB 6","Complete the song.","I can't … (5)","play basketball"],
+ ["AB 6","Complete the song.","I can't … (6)","play football"],
+ ["AB 7","can or can't?","⚽ ✔  I … play football.","I can play football."],
+ ["AB 7","can or can't?","🏊 ✘  I … swim.","I can't swim."],
+ ["AB 7","can or can't?","🚲 ✘  I … ride a bike.","I can't ride a bike."],
+ ["AB 7","can or can't?","🏑 ✔  I … play hockey.","I can play hockey."],
+ ["AB 7","can or can't?","🛼 ✘  I … rollerblade.","I can't rollerblade."],
+ ["AB 7","can or can't?","🏀 ✔  I … play basketball.","I can play basketball."],
+ ["AB 7","Put the words in order.","can · swim · I","I can swim."],
+ ["AB 7","Put the words in order.","I · football · can · play","I can play football."],
+ ["AB 7","Put the words in order.","I · basketball · can't · play","I can't play basketball."],
+ ["AB 7","Put the words in order.","play · I · can't · hockey","I can't play hockey."],
+ ["AB 7","Put the words in order.","can · bike · ride · I · a","I can ride a bike."]
+]},
+{t:"At school",c:"--u3",cards:[
+ ["PB 10","Which subject? 1 2 3, triangles…","📐 numbers","maths"],
+ ["PB 10","Which subject?","🎨 paint","art"],
+ ["PB 10","Which subject?","🎵 do, re, mi","music"],
+ ["PB 10","Which subject?","🔬 experiments","science"],
+ ["PB 10","Which subject?","🇬🇧 A, B, C","English"],
+ ["PB 10","Which subject?","🌍 maps","geography"],
+ ["PB 10","Which subject?","🏛️ the past","history"],
+ ["PB 10","Which subject?","⚽ sport","PE"],
+ ["PB 10","Complete the song.","On Monday, I've got … one, two, three.","maths"],
+ ["PB 10","Complete the song.","On Tuesday, I've got art and …","geography"],
+ ["PB 10","Complete the song.","On Wednesday, I've got … do, re, mi.","music"],
+ ["PB 10","Complete the song.","On Thursday, I've got science and …","history"],
+ ["PB 10","Complete the song.","On Friday, I've got … A, B, C.","English"],
+ ["PB 10","Complete the song.","And my favourite subject …!","PE"],
+ ["AB 6","Match.","a saxophone","music"],
+ ["AB 6","Match.","a magnifying glass and a plant","science"],
+ ["AB 6","Match.","a globe","geography"],
+ ["AB 6","Match.","old books","history"],
+ ["AB 7","Put the words in order. True or false?","Tuesday · I've · music · on · got · morning","I've got music on Tuesday morning. ✘ False"],
+ ["AB 7","Put the words in order. True or false?","I · history · on · haven't · got · Wednesday","I haven't got history on Wednesday. ✘ False"],
+ ["AB 7","Put the words in order. True or false?","on · art · Thursday · and · I've · got · history","I've got art and history on Thursday. ✘ False"],
+ ["AB 7","Put the words in order. True or false?","I · on · Friday · haven't · got · PE · afternoon","I haven't got PE on Friday afternoon. ✔ True"],
+ ["AB 7","Complete.","I've … English … Monday.","I've got English on Monday."],
+ ["AB 7","Complete.","… got history on Tuesday and Wednesday.","I've got history on Tuesday and Wednesday."],
+ ["AB 7","Complete.","I … art on Monday, but I haven't … art on Tuesday.","I've got art on Monday, but I haven't got art on Tuesday."],
+ ["AB 7","Complete.","I've got science … Thursday and Friday.","on"],
+ ["AB 7","Complete.","I … PE on Tuesday, but I … got PE on Friday.","I've got PE on Tuesday, but I haven't got PE on Friday."]
+]},
+{t:"Free time",c:"--u4",cards:[
+ ["PB 10","What do you do?","🎸","I play the guitar."],
+ ["PB 10","What do you do?","🎮","I play video games."],
+ ["PB 10","What do you do?","🚲","I ride my bike."],
+ ["PB 10","What do you do?","🐕","I walk the dog."],
+ ["PB 10","What do you do?","🏓","I play table tennis."],
+ ["PB 10","What do you do?","🎧","I listen to music."],
+ ["PB 10","What do you do?","📺","I watch TV."],
+ ["PB 10","What do you do?","💃","I dance to music."],
+ ["PB 11","Tim or Kate?","⚽ football","Tim"],
+ ["PB 11","Tim or Kate?","🎧 music","Kate"],
+ ["PB 11","Tim or Kate?","🎸 guitar","Kate"],
+ ["PB 11","Tim or Kate?","🏓 table tennis","Tim"],
+ ["PB 11","Tim or Kate?","📺 TV","Kate"],
+ ["AB 6","Write the words.","p _ _ y   t _ _   g _ _ _ _ _","play the guitar"],
+ ["AB 6","Write the words.","w _ _ k   t _ _   d _ g","walk the dog"],
+ ["AB 6","Write the words.","d _ _ _ e   t _   m _ _ _ c","dance to music"],
+ ["AB 6","Write the words.","r _ _ e   m _   b _ _ e","ride my bike"],
+ ["AB 6","Phil's text.","At the weekend, I … table tennis. (✘)","don't play"],
+ ["AB 6","Phil's text.","I … to music (✔)","listen"],
+ ["AB 6","Phil's text.","and I … my dog. (✔)","walk"],
+ ["AB 6","Phil's text.","I … football. (✘)","don't play"],
+ ["AB 7","Complete.","I … table tennis … the weekend. ✘","I don't play table tennis at the weekend."],
+ ["AB 7","Complete.","I … TV … the weekend. ✘","I don't watch TV at the weekend."],
+ ["AB 7","Complete.","I … the guitar … my free time. ✔","I play the guitar in my free time."],
+ ["AB 7","Complete.","I … the dog at the … ✔","I walk the dog at the weekend."],
+ ["AB 7","Complete.","I … my bike at … ✔","I ride my bike at the weekend."],
+ ["AB 7","Complete.","I … football on Sunday. I play table tennis. ✘","I don't play football on Sunday."],
+ ["AB 7","Complete.","I … to music in my … ✔","I listen to music in my free time."]
+]},
+{t:"On screen",c:"--u5",cards:[
+ ["AB 6","What kind of programme?","🎾 a tennis match on TV","sports programmes"],
+ ["AB 6","What kind of film?","👻 a scary monster","horror films"],
+ ["AB 6","What kind of film?","🤖 a cartoon","animated films"],
+ ["AB 6","What kind of film?","🏎️ car races and explosions","action films"],
+ ["AB 6","What kind of film?","🤡 funny, you laugh a lot","comedies"],
+ ["AB 6","What kind of film?","🛸 aliens and spaceships","science fiction films"],
+ ["AB 6","What kind of programme?","🩺 doctors, a new episode every week","TV series"],
+ ["AB 6","What kind of programme?","🎙️ a newsreader","the news"],
+ ["PB 10","Say the kind of film.","Star Wars","A science fiction film."],
+ ["AB 6","Complete.","I watch … with my little sister. Despicable Me is great!","animated films"],
+ ["AB 6","Complete.","I like … because they show different worlds and times.","science fiction films"],
+ ["PB 11","Read the dialogue.","Name of the film trailer?","Black House"],
+ ["PB 11","Read the dialogue.","What films does Tim like?","horror films"],
+ ["PB 11","Read the dialogue.","What films does Clare like?","animated films"],
+ ["PB 11","Read the dialogue.","Clare's opinion about animated films?","They're fun!"],
+ ["PB 11","Adverb of frequency.","100%","always"],
+ ["PB 11","Adverb of frequency.","90%","usually"],
+ ["PB 11","Adverb of frequency.","50%","sometimes"],
+ ["PB 11","Adverb of frequency.","0%","never"],
+ ["AB 7","Look at the graph.","Young people … watch animated films. (100%)","always"],
+ ["AB 7","Look at the graph.","Young people … horror films. (70%)","usually watch"],
+ ["AB 7","Look at the graph.","Young people … the news. (0%)","never watch"],
+ ["AB 7","Put the words in order.","comedies · on · watch · sometimes · Friday · I","I sometimes watch comedies on Friday."],
+ ["AB 7","Put the words in order.","the · never · in · I · news · morning · watch · the","I never watch the news in the morning."],
+ ["AB 7","Put the words in order.","usually · programmes · I · weekend · watch · sports · the · at","I usually watch sports programmes at the weekend."],
+ ["AB 7","Put the words in order.","TV series · night · watch · I · always · at","I always watch TV series at night."],
+ ["AB 7","Put the words in order.","evening · films · watch · sometimes · I · the · action · in","I sometimes watch action films in the evening."]
+]}
+];
+const $=s=>document.querySelector(s);
+let u=0, deck=[], i=0, known=0, review=0, rev=false, shuf=false, retry=[];
+function store(){try{localStorage.setItem("u1fc",JSON.stringify({u,rev,shuf}))}catch(_){}}
+try{const s=JSON.parse(localStorage.getItem("u1fc")||"{}");if(UNITS[s.u])u=s.u;rev=!!s.rev;shuf=!!s.shuf}catch(_){}
+const tabs=$("#tabs");
+UNITS.forEach((x,k)=>{const b=document.createElement("button");b.className="tab";b.type="button";b.role="tab";b.textContent=x.t;b.style.setProperty("--uc",`var(${x.c})`);b.onclick=()=>{u=k;start()};tabs.appendChild(b)});
+function mix(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function start(list){
+  const U=UNITS[u];
+  document.documentElement.style.setProperty("--accent",`var(${U.c})`);
+  [...tabs.children].forEach((b,k)=>b.setAttribute("aria-selected",k===u));
+  $("#shuffle").setAttribute("aria-pressed",shuf);$("#reverse").setAttribute("aria-pressed",rev);
+  deck=list||(shuf?mix(U.cards):U.cards.slice()); i=0; known=0; review=0; retry=[];
+  store(); show();
+}
+function show(){
+  const total=deck.length;
+  $("#mk").style.width=(known/total*100)+"%";$("#mr").style.width=(review/total*100)+"%";
+  $("#count").textContent=`${Math.min(i+1,total)} / ${total} · ✔ ${known} · ✘ ${review}`;
+  if(i>=total){return finish()}
+  $("#play").hidden=false;$("#actions").hidden=false;
+  const [src,task,q,a]=deck[i];
+  const front=rev?a:q, back=rev?q:a;
+  $("#card").classList.remove("flip");
+  $("#fsrc").textContent=$("#bsrc").textContent=UNITS[u].t+" · "+src;
+  $("#fnum").textContent=$("#bnum").textContent=(i+1)+"/"+total;
+  $("#ftask").textContent=task;$("#btask").textContent=front;
+  $("#fq").textContent=front;$("#ba").textContent=back;
+  $("#again").disabled=$("#ok").disabled=true;
+  sizeCard();
+}
+function sizeCard(){const c=$("#card");c.style.minHeight="300px";const h=Math.max(...[...c.querySelectorAll(".face")].map(f=>{f.style.position="relative";const v=f.scrollHeight;f.style.position="";return v}));c.style.minHeight=Math.max(300,h)+"px"}
+function flip(){const c=$("#card");c.classList.toggle("flip");if(c.classList.contains("flip")){$("#again").disabled=$("#ok").disabled=false}}
+function mark(ok){if($("#ok").disabled)return;if(ok)known++;else{review++;retry.push(deck[i])}i++;show()}
+function finish(){
+  $("#play").hidden=true;$("#actions").hidden=true;
+  const total=deck.length,pct=Math.round(known/total*100);
+  let box=document.getElementById("done");if(!box){box=document.createElement("div");box.id="done";box.className="done";$("#play").after(box)}
+  box.hidden=false;
+  box.innerHTML=`<h2>${pct===100?"Perfect!":pct>=70?"Well done!":"Keep practising!"}</h2><div class="big">${known}/${total}</div><p>${retry.length?`Tienes ${retry.length} tarjeta${retry.length>1?"s":""} para repasar.`:"Has acertado todas las tarjetas."}</p>
+  <div class="tools">${retry.length?'<button class="btn again" id="redo" type="button">Repasar las falladas</button>':""}<button class="btn ok" id="again2" type="button">Otra vez todo</button></div>`;
+  const r=document.getElementById("redo");if(r)r.onclick=()=>{box.hidden=true;start(mix(retry))};
+  document.getElementById("again2").onclick=()=>{box.hidden=true;start()};
+}
+function hideDone(){const b=document.getElementById("done");if(b)b.hidden=true}
+$("#card").onclick=flip;
+$("#ok").onclick=()=>mark(true);$("#again").onclick=()=>mark(false);
+$("#shuffle").onclick=()=>{shuf=!shuf;hideDone();start()};
+$("#reverse").onclick=()=>{rev=!rev;hideDone();start()};
+$("#restart").onclick=()=>{hideDone();start()};
+tabs.addEventListener("click",hideDone);
+document.addEventListener("keydown",e=>{if(e.key===" "){e.preventDefault();if(!$("#play").hidden)flip()}else if(e.key==="ArrowRight")mark(true);else if(e.key==="ArrowLeft")mark(false)});
+window.addEventListener("resize",()=>{if(!$("#play").hidden)sizeCard()});
+start();
+</script>
+
+</body></html>

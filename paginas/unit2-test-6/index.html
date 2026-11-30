@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 2 Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, clear, exam-calm for 11-12 year olds
+   IDEA: an inventor's workshop notebook page (Leonardo, Quinquela)
+   PICTURE: the test itself, one sheet in a deep blue band
+   COLOUR and TYPE: ultramarine field, white paper, signal orange accent, teal for time words; Lexend
+   LAYOUT: start screen with three modes, single column of exercise cards, sticky submit bar */
+:root{color-scheme:light dark;--bg:light-dark(#1f3c88,#0f1a3a);--paper:light-dark(#ffffff,#18213d);--ink:light-dark(#141a2b,#eef1fb);--mut:light-dark(#5a6378,#a6afc6);--line:light-dark(#d7dceb,#2d3a63);--acc:#ff7a1a;--adv:light-dark(#0b7a8c,#4fd3e6);--ok:light-dark(#127a3c,#4fd48a);--bad:light-dark(#c4221f,#ff7b77);--key:light-dark(#d0021b,#ff6b6b);--soft:light-dark(#eef2fc,#212c50)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+body.big{font-size:20px}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(16px,4vw,40px) max(4vw,12px) 120px}
+header{color:#fff;margin-bottom:20px;display:flex;gap:12px;align-items:end;flex-wrap:wrap}
+header div{flex:1 1 300px}
+header h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+header p{margin:0;opacity:.85}
+#home{background:rgba(255,255,255,.15);color:#fff}
+.card{background:var(--paper);border-radius:18px;padding:clamp(18px,3vw,30px);margin-bottom:18px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+h2{font-size:1.2em;margin:0 0 12px;display:flex;gap:12px;align-items:center}
+h3{margin:22px 0 8px;font-size:1.05em}
+.n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:18px}
+.pts{margin-left:auto;font-size:14px;color:var(--mut);font-weight:400;white-space:nowrap}
+label.f{display:block;font-weight:500;margin-bottom:6px}
+input[type=text],select{font:inherit;font-size:max(16px,.95em);width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);min-height:44px}
+input:focus-visible,select:focus-visible,button:focus-visible,.opt:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1 1 200px}
+button{font:inherit;font-weight:500;min-height:44px;padding:10px 18px;border-radius:12px;border:0;cursor:pointer;background:var(--soft);color:var(--ink)}
+button.main{background:var(--acc);color:#fff}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.mode{text-align:left;padding:18px;border:3px solid transparent;display:flex;flex-direction:column;gap:4px}
+.mode b{font-size:1.15em}.mode span{font-weight:400;color:var(--mut);font-size:15px}
+.mode[aria-pressed=true]{border-color:var(--acc);background:var(--paper)}
+.ab{display:flex;gap:10px}.ab button{flex:1;font-size:20px;border:3px solid transparent}.ab button[aria-pressed=true]{border-color:var(--acc);background:var(--paper)}
+audio{width:100%;margin:4px 0 14px}
+.q{margin:14px 0;padding-top:12px;border-top:1px solid var(--line)}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:2px solid var(--line);border-radius:12px;margin:6px 0;cursor:pointer}
+.opt input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--acc)}
+.opt:has(input:checked){border-color:var(--acc);background:var(--soft)}
+.text{background:var(--soft);border-radius:12px;padding:14px 16px;margin-bottom:12px;font-size:.95em}
+.stmt{font-weight:500;margin-bottom:6px}
+.prompt{font-weight:500;margin-bottom:8px}.prompt i{color:var(--mut);font-style:normal}
+.adv{color:var(--adv);font-weight:700}
+.grp{margin:18px 0 0;color:var(--acc);font-weight:700}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.tile{padding:8px 14px;min-height:40px;border-radius:10px;background:var(--soft);border:2px solid var(--line)}
+.tile[disabled]{opacity:.25;cursor:default}
+.built{min-height:52px;border:2px dashed var(--line);border-radius:12px;padding:10px 14px;font-weight:500}
+.built:empty::before{content:"Tap the words in order…";color:var(--mut);font-weight:400}
+.fb{margin-top:8px;font-size:15px;border-radius:10px;padding:8px 12px;display:none}
+.done .fb{display:block}.fb.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}.fb.bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.done input,.done select,.done .tile,.done .q button{pointer-events:none}
+.k{color:var(--key);font-weight:700}
+.kl{margin:6px 0;padding-left:1.6em;text-indent:-1.6em}
+.sheet{position:relative;container-type:inline-size;background:#fff;border-radius:8px;overflow:hidden;margin-bottom:16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.sheet img{display:block;width:100%;height:auto}
+.ov{position:absolute;font:500 1.75cqw/1 Lexend,system-ui,sans-serif;color:#1f3c88;background:rgba(255,255,255,.55);border:0;border-radius:.4cqw;padding:0 .4cqw;margin:0;min-height:0;outline-offset:1px}
+.ov:focus{background:#fff8d6;outline:2px solid #ff7a1a}
+.bx{position:absolute;background:transparent;border:0;padding:0;min-height:0;cursor:pointer;color:#d0021b;font:700 2.6cqw/1 Lexend,sans-serif;display:grid;place-items:center}
+.bx:hover{background:rgba(255,122,26,.15)}
+.ov.ok,.bx.ok{background:rgba(18,122,60,.18);box-shadow:0 0 0 2px #127a3c}
+.ov.bad,.bx.bad{background:rgba(196,34,31,.15);box-shadow:0 0 0 2px #c4221f}
+.done .ov,.done .bx{pointer-events:none}
+.solved .ov,.solved .bx{display:none}
+.kimg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin-bottom:14px;background:#fff}
+.kx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.note{font-size:14px;color:var(--mut)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:12px max(4vw,12px)}
+.bar .in{max-width:860px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.score{font-size:clamp(40px,9vw,64px);font-weight:700;line-height:1;color:var(--acc)}
+.small{font-size:14px;color:var(--mut)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){.card{animation:up .35s ease both}@keyframes up{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><h1 id="h1">Unit 2 Test · Famous people</h1><p id="hp">Steps into English 6 · Test A, B and C</p></div>
+    <button id="home" hidden>Back to start</button>
+  </header>
+  <section class="card" id="start">
+    <h2>Choose a mode</h2>
+    <div class="modes">
+      <button class="mode" data-m="student" aria-pressed="false"><b>Student</b><span>Write your name and do the test on your own.</span></button>
+      <button class="mode" data-m="class" aria-pressed="false"><b>Class</b><span>For the board: the real test sheet, answered on screen.</span></button>
+      <button class="mode" data-m="key" aria-pressed="false"><b>Answer key</b><span>Tests A and B corrected on the sheet.</span></button>
+    </div>
+    <div id="setup" hidden style="margin-top:18px">
+      <div id="nameBox"><label class="f" for="name">My name is:</label><input type="text" id="name" autocomplete="off"></div>
+      <p class="prompt" style="margin-top:16px">Choose the test:</p>
+      <div class="ab"><button id="bA" aria-pressed="false">Test A</button><button id="bB" aria-pressed="false">Test B</button><button id="bC" aria-pressed="false">Test C · adapted</button></div>
+      <p class="small" id="startMsg"></p>
+    </div>
+  </section>
+  <section class="card" id="result" hidden>
+    <h2>Result</h2>
+    <div class="row" style="align-items:center">
+      <div><div class="score" id="sc"></div><div class="small" id="sc2"></div></div>
+      <div id="who" style="font-weight:500"></div>
+    </div>
+    <p class="small">Green / ✓ = right, red / ✗ = wrong.</p>
+    <div class="row"><button id="copy">Copy result for the teacher</button><button id="solv" hidden>Show the correct answers</button><button id="again">Back to start</button></div>
+    <p class="small" id="copied"></p>
+  </section>
+  <div id="test"></div>
+</div>
+<div class="bar" id="bar" hidden><div class="in"><span class="small" id="prog"></span><button class="main" id="send" style="margin-left:auto">Finish and check</button></div></div>
+<script>
+{
+const T={
+ A:{
+  e1:[["Joshua lives in a small town in Italy.","Joshua lives in a small town in Canada.",1],
+      ["He likes books about celebrities.","He likes books about talented people.",1],
+      ["Leonardo da Vinci was an artist.","Leonardo da Vinci wasn’t a scientist.",0],
+      ["He lived in Verrocchio’s workshop for 30 years.","He lived in Verrocchio’s workshop for 13 years.",1]],
+  e2:[["Quinquela Martin was born in Madrid.","Quinquela was born in La Boca (Argentina).",s=>/la boca|argentin|buenos aires/.test(s)&&!/madrid/.test(s)],
+      ["He painted pictures of animals.","He painted pictures of ships, sailors and ports.",s=>/ship/.test(s)&&/sailor/.test(s)&&/port/.test(s)&&!/animal/.test(s)],
+      ["His paintings are not in England.","His paintings are in England.",s=>/england/.test(s)&&!neg(s)],
+      ["He never donated money.","He donated money to build a school and a dental hospital.",s=>/donat|gave/.test(s)&&!neg(s)]],
+  e3:[["Mae Jemison / travel into space","Did Mae Jemison travel into space?","Yes, she did."],
+      ["she / become an astronaut","Did she become an astronaut?","Yes, she did."],
+      ["she / find solutions","Did she find solutions?","Yes, she did."]],
+  ans:["Yes, she did.","No, she didn’t."],
+  e4:{box:["hospital","garage","restaurant"],items:[
+      ["want / be / I / mechanic / and / a / to / in / work / a","I want to be a mechanic and work in a","garage"],
+      ["chef / a / in / a / want / to / be / I / and / work","I want to be a chef and work in a","restaurant"],
+      ["a / nurse / a / to / I / work / in / want / be / and","I want to be a nurse and work in a","hospital"]]},
+  sh:{e1:[[253,146,176],[539,146,164],[253,206,236],[539,205,235]],e2:[288,551,[469,489,509,529]],e3:[605,633,661],e4:[743,771,799]}
+ },
+ B:{
+  e1:[["Joshua lives in a small town in Canada.","Joshua lives in a small town in Italy.",0],
+      ["He likes books about talented people.","He likes books about celebrities.",0],
+      ["Leonardo da Vinci wasn’t a scientist.","Leonardo da Vinci was an artist.",1],
+      ["He lived in Verrocchio’s workshop for 13 years.","He lived in Verrocchio’s workshop for 30 years.",0]],
+  e2:[["Quinquela Martin was born in May.","Quinquela was born in March.",s=>/march/.test(s)&&!/\bmay\b/.test(s)],
+      ["He didn’t help his family.","He helped his family.",s=>/help/.test(s)&&!neg(s)],
+      ["He only had exhibitions in Argentina.","He had exhibitions in different countries.",s=>/countr/.test(s)&&!/only/.test(s)&&!neg(s)],
+      ["He never donated money.","He donated money to build a school and a dental hospital.",s=>/donat|gave/.test(s)&&!neg(s)]],
+  e3:[["Leonardo da Vinci / live with his parents","Did Leonardo da Vinci live with his parents?","No, he didn’t."],
+      ["he / invent different machines","Did he invent different machines?","Yes, he did."],
+      ["he / study the human body","Did he study the human body?","Yes, he did."]],
+  ans:["Yes, he did.","No, he didn’t."],
+  e4:{box:["lab","garage","workshop"],items:[
+      ["work / a / in / I / be / painter / want / to / and / a","I want to be a painter and work in a","workshop"],
+      ["scientist / want / work / to / a / a / in / I / be / and","I want to be a scientist and work in a","lab"],
+      ["mechanic / be / and / I / to / in / a / want / work / a","I want to be a mechanic and work in a","garage"]]},
+  sh:{e1:[[253,127,157],[539,127,160],[253,187,217],[539,186,216]],e2:[291,490,[456,476,496,516]],e3:[584,616,648],e4:[734,766,798]}
+ }};
+const X={"A": {"ex": [{"n": 5, "title": "Irregular verbs: one form only. Complete with the past simple.", "groups": true, "box2": "cut – cut   put – put   hit – hit   let – let   cost – cost   hurt – hurt   shut – shut   read – read /red/", "box": "I cut it [yesterday].  →  I didn't cut it [yesterday].  →  Did you cut it [yesterday]?", "items": ["[Yesterday] Leonardo {cut} (cut) some paper for his drawings.", "[Last week] I {put} (put) my books on the shelf.", "The ball {didn't hit|did not hit} (not hit) the window [last Saturday].", "That book {didn't cost|did not cost} (not cost) ten euros [last year].", "{Did} Joshua {read} (read) about inventors [last night]?", "{Did} you {hurt} (hurt) your leg [yesterday]?"], "pts": 6}, {"n": 6, "title": "Irregular verbs: different forms. Complete with the past simple.", "groups": true, "gap": 25, "box2": "go – went   see – saw   eat – ate   have – had   make – made   write – wrote   buy – bought   take – took", "box": "I went out [yesterday].  →  I didn't go out [yesterday].  →  Did you go out [yesterday]?", "box3": "Negatives and questions: didn't / Did + present form (go), not the past (went).", "items": ["Leonardo {made} (make) drawings of machines [when he was young].", "We {went} (go) to the museum [last Saturday].", "Joshua {didn't see|did not see} (not see) the documentary [last night].", "I {didn't eat|did not eat} (not eat) pizza [yesterday].", "{Did} Quinquela {have} (have) a big family [in 1900]?", "{Did} you {write} (write) an email [this morning]?"], "pts": 6}, {"n": 7, "title": "Jobs. Write the words in English.", "cols": 2, "items": ["artista → {artist}", "médico/a → {doctor}", "inventor/a → {inventor}", "músico/a → {musician}", "piloto → {pilot}", "marinero/a → {sailor}", "cocinero/a → {chef|cook}", "mecánico/a → {mechanic}"], "pts": 8}, {"n": 8, "title": "Where do they work? Complete with a place.", "box": "garage · hospital · lab · restaurant · workshop", "items": ["A chef works in a {restaurant}.", "A mechanic works in a {garage}.", "A nurse works in a {hospital}.", "A painter works in a {workshop}.", "A scientist works in a {lab|laboratory}."], "pts": 5}, {"n": 9, "title": "Leonardo da Vinci. Complete with the words from the box.", "box": "alone · apprentice · helicopter · human body · moving water · statues · talented", "items": ["When he was a boy, Leonardo was always {alone}.", "At 14, he was an {apprentice} in Verrocchio’s workshop.", "He liked drawing animals and {moving water}.", "He studied the {human body}.", "He made drawings of a flying machine like a {helicopter}.", "Leonardo was a very {talented} man."], "pts": 6}, {"n": 10, "title": "Regular verbs. Write the past simple.", "cols": 2, "box2": "help → helped (+ed)  ·  like → liked (+d)", "box": "Short verb ending in vowel + l → double the l + ed:  travel → travelled,  cancel → cancelled", "items": ["arrive → {arrived}", "cross → {crossed}", "discover → {discovered}", "help → {helped}", "invent → {invented}", "like → {liked}", "travel → {travelled|traveled}", "play → {played}"], "pts": 8}, {"n": 11, "title": "Regular verbs. Complete with the past simple.", "groups": true, "box": "I visited Italy [last summer].  →  I didn't visit Italy [last summer].  →  Did you visit Italy [last summer]?", "items": ["Leonardo {lived} (live) with his grandparents [when he was a boy].", "Columbus {crossed} (cross) the Atlantic Ocean [in 1492].", "Joshua {didn't visit|did not visit} (not visit) Italy [last summer].", "The Wright brothers {didn't invent|did not invent} (not invent) the car [in 1903].", "{Did} Mae Jemison {travel} (travel) into space [in 1992]?", "{Did} you {help} (help) your mum [yesterday]?"], "pts": 6}], "total": 62, "pos": [{"id": "x5-0-0", "p": 0, "x0": 204.7, "x1": 258.7, "y": 192.0}, {"id": "x5-1-0", "p": 0, "x0": 157.4, "x1": 211.4, "y": 219.0}, {"id": "x5-2-0", "p": 0, "x0": 136.0, "x1": 210.2, "y": 268.0}, {"id": "x5-3-0", "p": 0, "x0": 146.7, "x1": 230.9, "y": 295.0}, {"id": "x5-4-0", "p": 0, "x0": 90, "x1": 144, "y": 344.0}, {"id": "x5-4-1", "p": 0, "x0": 195.4, "x1": 249.4, "y": 344.0}, {"id": "x5-5-0", "p": 0, "x0": 90, "x1": 144, "y": 371.0}, {"id": "x5-5-1", "p": 0, "x0": 176.0, "x1": 230.0, "y": 371.0}, {"id": "x6-0-0", "p": 0, "x0": 144.0, "x1": 199.4, "y": 564.0}, {"id": "x6-1-0", "p": 0, "x0": 111.3, "x1": 165.3, "y": 589.0}, {"id": "x6-2-0", "p": 0, "x0": 132.0, "x1": 211.6, "y": 636.0}, {"id": "x6-3-0", "p": 0, "x0": 96.7, "x1": 173.5, "y": 661.0}, {"id": "x6-4-0", "p": 0, "x0": 90, "x1": 144, "y": 708.0}, {"id": "x6-4-1", "p": 0, "x0": 211.4, "x1": 265.4, "y": 708.0}, {"id": "x6-5-0", "p": 0, "x0": 90, "x1": 144, "y": 733.0}, {"id": "x6-5-1", "p": 0, "x0": 176.0, "x1": 230.0, "y": 733.0}, {"id": "x7-0-0", "p": 1, "x0": 141.2, "x1": 195.2, "y": 118.0}, {"id": "x7-1-0", "p": 1, "x0": 387.2, "x1": 448.5, "y": 118.0}, {"id": "x7-2-0", "p": 1, "x0": 161.2, "x1": 232.5, "y": 145.0}, {"id": "x7-3-0", "p": 1, "x0": 386.5, "x1": 462.5, "y": 145.0}, {"id": "x7-4-0", "p": 1, "x0": 137.2, "x1": 191.2, "y": 172.0}, {"id": "x7-5-0", "p": 1, "x0": 395.9, "x1": 451.9, "y": 172.0}, {"id": "x7-6-0", "p": 1, "x0": 163.9, "x1": 217.9, "y": 199.0}, {"id": "x7-7-0", "p": 1, "x0": 399.9, "x1": 479.2, "y": 199.0}, {"id": "x8-0-0", "p": 1, "x0": 184.7, "x1": 267.4, "y": 334.0}, {"id": "x8-1-0", "p": 1, "x0": 213.4, "x1": 276.7, "y": 361.0}, {"id": "x8-2-0", "p": 1, "x0": 192.0, "x1": 262.0, "y": 388.0}, {"id": "x8-3-0", "p": 1, "x0": 198.7, "x1": 279.4, "y": 415.0}, {"id": "x8-4-0", "p": 1, "x0": 205.4, "x1": 259.4, "y": 442.0}, {"id": "x9-0-0", "p": 1, "x0": 320.8, "x1": 376.1, "y": 577.0}, {"id": "x9-1-0", "p": 1, "x0": 182.7, "x1": 267.4, "y": 604.0}, {"id": "x9-2-0", "p": 1, "x0": 250.1, "x1": 351.4, "y": 631.0}, {"id": "x9-3-0", "p": 1, "x0": 170.7, "x1": 266.1, "y": 658.0}, {"id": "x9-4-0", "p": 1, "x0": 328.1, "x1": 409.4, "y": 685.0}, {"id": "x9-5-0", "p": 1, "x0": 204.7, "x1": 274.7, "y": 712.0}, {"id": "x10-0-0", "p": 2, "x0": 138.5, "x1": 202.5, "y": 162.0}, {"id": "x10-1-0", "p": 2, "x0": 367.2, "x1": 437.2, "y": 162.0}, {"id": "x10-2-0", "p": 2, "x0": 153.2, "x1": 240.6, "y": 189.0}, {"id": "x10-3-0", "p": 2, "x0": 361.2, "x1": 423.9, "y": 189.0}, {"id": "x10-4-0", "p": 2, "x0": 140.5, "x1": 213.9, "y": 216.0}, {"id": "x10-5-0", "p": 2, "x0": 356.5, "x1": 410.5, "y": 216.0}, {"id": "x10-6-0", "p": 2, "x0": 137.9, "x1": 211.2, "y": 243.0}, {"id": "x10-7-0", "p": 2, "x0": 360.5, "x1": 422.5, "y": 243.0}, {"id": "x11-0-0", "p": 2, "x0": 144.0, "x1": 198.0, "y": 408.0}, {"id": "x11-1-0", "p": 2, "x0": 147.3, "x1": 217.4, "y": 435.0}, {"id": "x11-2-0", "p": 2, "x0": 132.0, "x1": 215.6, "y": 484.0}, {"id": "x11-3-0", "p": 2, "x0": 199.4, "x1": 294.2, "y": 511.0}, {"id": "x11-4-0", "p": 2, "x0": 90, "x1": 144, "y": 560.0}, {"id": "x11-4-1", "p": 2, "x0": 228.0, "x1": 284.0, "y": 560.0}, {"id": "x11-5-0", "p": 2, "x0": 90, "x1": 144, "y": 587.0}, {"id": "x11-5-1", "p": 2, "x0": 176.0, "x1": 230.0, "y": 587.0}], "heights": [808, 789, 694]}, "B": {"ex": [{"n": 5, "title": "Irregular verbs: one form only. Complete with the past simple.", "groups": true, "box2": "cut – cut   put – put   hit – hit   let – let   cost – cost   hurt – hurt   shut – shut   read – read /red/", "box": "I cut it [yesterday].  →  I didn't cut it [yesterday].  →  Did you cut it [yesterday]?", "items": ["My mum {shut} (shut) the door [last night].", "Our teacher {let} (let) us play outside [last Friday].", "I {didn't hurt|did not hurt} (not hurt) my leg [yesterday].", "She {didn't put|did not put} (not put) the paintings in the museum [last month].", "{Did} Quinquela {read} (read) books about art [when he was young]?", "{Did} you {cut} (cut) the paper for the poster [this morning]?"], "pts": 6}, {"n": 6, "title": "Irregular verbs: different forms. Complete with the past simple.", "groups": true, "gap": 25, "box2": "become – became   find – found   know – knew   learn – learnt   wear – wore   take – took   go – went", "box": "I went out [yesterday].  →  I didn't go out [yesterday].  →  Did you go out [yesterday]?", "box3": "Negatives and questions: didn't / Did + present form (go), not the past (went).", "items": ["Leonardo {became} (become) a great artist [when he was 20].", "Mae Jemison {found} (find) solutions to problems [in 1992].", "Joshua {didn't take|did not take} (not take) photos [last weekend].", "She {didn't wear|did not wear} (not wear) her new shoes [yesterday].", "{Did} Leonardo {learn} (learn) a lot from his master [500 years ago]?", "{Did} you {go} (go) to the cinema [last Friday]?"], "pts": 6}, {"n": 7, "title": "Jobs. Write the words in English.", "cols": 2, "items": ["músico/a → {musician}", "piloto → {pilot}", "marinero/a → {sailor}", "pintor/a → {painter}", "enfermero/a → {nurse}", "científico/a → {scientist}", "médico/a → {doctor}", "inventor/a → {inventor}"], "pts": 8}, {"n": 8, "title": "Who works here? Complete with a job.", "box": "chef · mechanic · nurse · painter · scientist", "items": ["A {mechanic} works in a garage.", "A {scientist} works in a lab.", "A {chef} works in a restaurant.", "A {nurse} works in a hospital.", "A {painter} works in a workshop."], "pts": 5}, {"n": 9, "title": "Leonardo da Vinci. Complete with the words from the box.", "box": "alone · apprentice · around the world · in the air · models · statues · talented", "items": ["Leonardo made beautiful {statues} and paintings.", "He made {models} of his machines.", "His flying machine could go up {in the air}.", "Today people {around the world} know his paintings.", "He was a very {talented} inventor.", "As a boy, he often played {alone}."], "pts": 6}, {"n": 10, "title": "Regular verbs. Write the past simple.", "cols": 2, "box2": "work → worked (+ed)  ·  love → loved (+d)  ·  travel → travelled (ll)", "box": "Consonant + y → change y to i + ed:  cry → cried,  try → tried   (but play → played)", "items": ["visit → {visited}", "live → {lived}", "love → {loved}", "paint → {painted}", "work → {worked}", "move → {moved}", "study → {studied}", "travel → {travelled|traveled}"], "pts": 8}, {"n": 11, "title": "Regular verbs. Complete with the past simple.", "groups": true, "box": "I worked [yesterday].  →  I didn't work [yesterday].  →  Did you work [yesterday]?", "items": ["Quinquela {painted} (paint) ships and ports [in 1920].", "Leonardo {moved} (move) to Milan [when he was 30].", "Joshua {didn't live|did not live} (not live) in Italy [last year].", "My grandad {didn't work|did not work} (not work) in a garage [in 2010].", "{Did} Leonardo {study} (study) the human body [500 years ago]?", "{Did} you {visit} (visit) a museum [last weekend]?"], "pts": 6}], "total": 62, "pos": [{"id": "x5-0-0", "p": 0, "x0": 139.3, "x1": 193.3, "y": 192.0}, {"id": "x5-1-0", "p": 0, "x0": 156.7, "x1": 210.7, "y": 219.0}, {"id": "x5-2-0", "p": 0, "x0": 96.7, "x1": 179.5, "y": 268.0}, {"id": "x5-3-0", "p": 0, "x0": 114.7, "x1": 192.9, "y": 295.0}, {"id": "x5-4-0", "p": 0, "x0": 90, "x1": 144, "y": 344.0}, {"id": "x5-4-1", "p": 0, "x0": 211.4, "x1": 265.4, "y": 344.0}, {"id": "x5-5-0", "p": 0, "x0": 90, "x1": 144, "y": 371.0}, {"id": "x5-5-1", "p": 0, "x0": 176.0, "x1": 230.0, "y": 371.0}, {"id": "x6-0-0", "p": 0, "x0": 144.0, "x1": 212.7, "y": 564.0}, {"id": "x6-1-0", "p": 0, "x0": 164.7, "x1": 222.0, "y": 589.0}, {"id": "x6-2-0", "p": 0, "x0": 132.0, "x1": 215.6, "y": 636.0}, {"id": "x6-3-0", "p": 0, "x0": 114.7, "x1": 201.6, "y": 661.0}, {"id": "x6-4-0", "p": 0, "x0": 90, "x1": 144, "y": 708.0}, {"id": "x6-4-1", "p": 0, "x0": 207.4, "x1": 261.4, "y": 708.0}, {"id": "x6-5-0", "p": 0, "x0": 90, "x1": 144, "y": 733.0}, {"id": "x6-5-1", "p": 0, "x0": 176.0, "x1": 230.0, "y": 733.0}, {"id": "x7-0-0", "p": 1, "x0": 156.5, "x1": 232.5, "y": 118.0}, {"id": "x7-1-0", "p": 1, "x0": 367.2, "x1": 421.2, "y": 118.0}, {"id": "x7-2-0", "p": 1, "x0": 165.9, "x1": 221.9, "y": 145.0}, {"id": "x7-3-0", "p": 1, "x0": 378.5, "x1": 442.5, "y": 145.0}, {"id": "x7-4-0", "p": 1, "x0": 173.2, "x1": 229.9, "y": 172.0}, {"id": "x7-5-0", "p": 1, "x0": 395.9, "x1": 468.6, "y": 172.0}, {"id": "x7-6-0", "p": 1, "x0": 157.2, "x1": 218.5, "y": 199.0}, {"id": "x7-7-0", "p": 1, "x0": 391.2, "x1": 462.5, "y": 199.0}, {"id": "x8-0-0", "p": 1, "x0": 101.3, "x1": 180.7, "y": 334.0}, {"id": "x8-1-0", "p": 1, "x0": 101.3, "x1": 174.0, "y": 361.0}, {"id": "x8-2-0", "p": 1, "x0": 101.3, "x1": 155.3, "y": 388.0}, {"id": "x8-3-0", "p": 1, "x0": 101.3, "x1": 158.0, "y": 415.0}, {"id": "x8-4-0", "p": 1, "x0": 101.3, "x1": 165.3, "y": 442.0}, {"id": "x9-0-0", "p": 1, "x0": 226.1, "x1": 292.1, "y": 577.0}, {"id": "x9-1-0", "p": 1, "x0": 142.0, "x1": 208.0, "y": 604.0}, {"id": "x9-2-0", "p": 1, "x0": 256.1, "x1": 330.1, "y": 631.0}, {"id": "x9-3-0", "p": 1, "x0": 166.0, "x1": 287.4, "y": 658.0}, {"id": "x9-4-0", "p": 1, "x0": 169.4, "x1": 239.4, "y": 685.0}, {"id": "x9-5-0", "p": 1, "x0": 228.8, "x1": 284.1, "y": 712.0}, {"id": "x10-0-0", "p": 2, "x0": 129.2, "x1": 191.2, "y": 162.0}, {"id": "x10-1-0", "p": 2, "x0": 356.5, "x1": 410.5, "y": 162.0}, {"id": "x10-2-0", "p": 2, "x0": 130.5, "x1": 185.9, "y": 189.0}, {"id": "x10-3-0", "p": 2, "x0": 364.5, "x1": 431.2, "y": 189.0}, {"id": "x10-4-0", "p": 2, "x0": 133.8, "x1": 199.9, "y": 216.0}, {"id": "x10-5-0", "p": 2, "x0": 367.9, "x1": 430.5, "y": 216.0}, {"id": "x10-6-0", "p": 2, "x0": 137.2, "x1": 203.9, "y": 243.0}, {"id": "x10-7-0", "p": 2, "x0": 367.9, "x1": 441.2, "y": 243.0}, {"id": "x11-0-0", "p": 2, "x0": 148.0, "x1": 214.7, "y": 408.0}, {"id": "x11-1-0", "p": 2, "x0": 144.0, "x1": 206.7, "y": 435.0}, {"id": "x11-2-0", "p": 2, "x0": 132.0, "x1": 211.6, "y": 484.0}, {"id": "x11-3-0", "p": 2, "x0": 156.7, "x1": 244.2, "y": 511.0}, {"id": "x11-4-0", "p": 2, "x0": 90, "x1": 144, "y": 560.0}, {"id": "x11-4-1", "p": 2, "x0": 207.4, "x1": 263.4, "y": 560.0}, {"id": "x11-5-0", "p": 2, "x0": 90, "x1": 144, "y": 587.0}, {"id": "x11-5-1", "p": 2, "x0": 176.0, "x1": 230.0, "y": 587.0}], "heights": [808, 789, 694]}, "C": {"ex": [{"n": 1, "title": "Listen (Track 02). Complete with the words from the box.", "box": "animals · Canada · grandparents · Italy · thirteen", "items": ["Joshua lives in {Canada}.", "Leonardo was born in {Italy}.", "Leonardo lived with his {grandparents}.", "He started drawing {animals} and moving water.", "He lived in Verrocchio’s workshop for {thirteen|13} years."], "pts": 5}, {"n": 2, "title": "Jobs. Write the words in English.", "cols": 2, "box": "artist · chef · doctor · mechanic · nurse · pilot", "items": ["artista → {artist}", "médico/a → {doctor}", "piloto → {pilot}", "enfermero/a → {nurse}", "cocinero/a → {chef}", "mecánico/a → {mechanic}"], "pts": 6}, {"n": 3, "title": "Where do they work? Complete with a place.", "box": "garage · hospital · lab · restaurant · workshop", "items": ["A chef works in a {restaurant}.", "A mechanic works in a {garage}.", "A nurse works in a {hospital}.", "A painter works in a {workshop}.", "A scientist works in a {lab|laboratory}."], "pts": 5}, {"n": 4, "title": "Complete with want or wants.", "box": "I / you / we / they → want   ·   he / she / it → wants", "items": ["I {want} to be a pilot.", "She {wants} to be a nurse.", "He {wants} to be a chef.", "We {want} to be scientists.", "My brother {wants} to be a mechanic."], "pts": 5}, {"n": 5, "title": "Past simple. Complete with the words from the box.", "box": "ate · had · played · saw · visited · went", "tw": true, "items": ["[Yesterday] I {went} (go) to the museum.", "[Last week] we {saw} (see) a film about Leonardo.", "[Last night] Joshua {ate} (eat) pizza.", "[On Saturday] I {played} (play) football.", "[Last summer] we {visited} (visit) Italy.", "[In 1500] Leonardo {had} (have) a big workshop."], "pts": 6}, {"n": 6, "title": "Regular verbs. Write the past simple.", "cols": 2, "box": "help → helped (+ed)   ·   live → lived (+d)", "items": ["play → {played}", "work → {worked}", "paint → {painted}", "visit → {visited}", "like → {liked}", "love → {loved}"], "pts": 6}, {"n": 7, "title": "Complete with didn't or Did.", "box": "I didn't go [yesterday].   ·   Did you go [yesterday]?", "items": ["I {didn't|did not} go to school [on Sunday].", "{Did} you see the film [last night]?", "Leonardo {didn't|did not} live with his parents.", "{Did} Joshua read about Leonardo [last week]?"], "pts": 4}], "total": 37, "pos": [{"id": "x1-0-0", "p": 0, "x0": 172.0, "x1": 239.4, "y": 148.0}, {"id": "x1-1-0", "p": 0, "x0": 208.7, "x1": 262.7, "y": 175.0}, {"id": "x1-2-0", "p": 0, "x0": 215.4, "x1": 316.1, "y": 202.0}, {"id": "x1-3-0", "p": 0, "x0": 194.0, "x1": 262.7, "y": 229.0}, {"id": "x1-4-0", "p": 0, "x0": 290.7, "x1": 358.7, "y": 256.0}, {"id": "x2-0-0", "p": 0, "x0": 141.2, "x1": 195.2, "y": 391.0}, {"id": "x2-1-0", "p": 0, "x0": 387.2, "x1": 448.5, "y": 391.0}, {"id": "x2-2-0", "p": 0, "x0": 137.2, "x1": 191.2, "y": 418.0}, {"id": "x2-3-0", "p": 0, "x0": 403.2, "x1": 459.9, "y": 418.0}, {"id": "x2-4-0", "p": 0, "x0": 163.9, "x1": 217.9, "y": 445.0}, {"id": "x2-5-0", "p": 0, "x0": 399.9, "x1": 479.2, "y": 445.0}, {"id": "x3-0-0", "p": 0, "x0": 184.7, "x1": 267.4, "y": 580.0}, {"id": "x3-1-0", "p": 0, "x0": 213.4, "x1": 276.7, "y": 607.0}, {"id": "x3-2-0", "p": 0, "x0": 192.0, "x1": 262.0, "y": 634.0}, {"id": "x3-3-0", "p": 0, "x0": 198.7, "x1": 279.4, "y": 661.0}, {"id": "x3-4-0", "p": 0, "x0": 205.4, "x1": 259.4, "y": 688.0}, {"id": "x4-0-0", "p": 1, "x0": 96.7, "x1": 150.7, "y": 148.0}, {"id": "x4-1-0", "p": 1, "x0": 114.7, "x1": 172.7, "y": 175.0}, {"id": "x4-2-0", "p": 1, "x0": 108.7, "x1": 166.7, "y": 202.0}, {"id": "x4-3-0", "p": 1, "x0": 111.3, "x1": 165.3, "y": 229.0}, {"id": "x4-4-0", "p": 1, "x0": 150.7, "x1": 208.7, "y": 256.0}, {"id": "x5-0-0", "p": 1, "x0": 157.4, "x1": 211.4, "y": 399.0}, {"id": "x5-1-0", "p": 1, "x0": 169.4, "x1": 223.4, "y": 426.0}, {"id": "x5-2-0", "p": 1, "x0": 192.7, "x1": 246.7, "y": 453.0}, {"id": "x5-3-0", "p": 1, "x0": 171.4, "x1": 233.4, "y": 480.0}, {"id": "x5-4-0", "p": 1, "x0": 186.7, "x1": 248.7, "y": 507.0}, {"id": "x5-5-0", "p": 1, "x0": 188.1, "x1": 242.1, "y": 534.0}, {"id": "x6-0-0", "p": 1, "x0": 130.5, "x1": 192.5, "y": 669.0}, {"id": "x6-1-0", "p": 1, "x0": 363.8, "x1": 429.9, "y": 669.0}, {"id": "x6-2-0", "p": 1, "x0": 134.5, "x1": 201.2, "y": 696.0}, {"id": "x6-3-0", "p": 1, "x0": 359.2, "x1": 421.2, "y": 696.0}, {"id": "x6-4-0", "p": 1, "x0": 126.5, "x1": 180.5, "y": 723.0}, {"id": "x6-5-0", "p": 1, "x0": 360.5, "x1": 415.9, "y": 723.0}, {"id": "x7-0-0", "p": 2, "x0": 96.7, "x1": 152.9, "y": 148.0}, {"id": "x7-1-0", "p": 2, "x0": 90, "x1": 144, "y": 175.0}, {"id": "x7-2-0", "p": 2, "x0": 144.0, "x1": 200.2, "y": 202.0}, {"id": "x7-3-0", "p": 2, "x0": 90, "x1": 144, "y": 229.0}], "heights": [765, 800, 336]}};
+const TEXT="Benito Quinquela Martin was an Argentinian artist. He was born in La Boca in March in 1890. He painted pictures of ships, sailors and ports. Benito didn’t finish primary school because he had to work to help his family. When he was 17, he decided to study art. He learned to draw and paint at an art school. When he was 20, he participated in a small art exhibition. Later, he had exhibitions in different countries. Today we can see many of his paintings in some museums in England. When he was about 60, he donated money to build a school and a children’s dental hospital in Buenos Aires.";
+const SCRIPT="Hi, there! My name is Joshua. I’m twelve. I live in a small town in Canada. In my free time, I watch documentaries on TV or I read about talented people, especially inventors or mathematicians. I like reading about Leonardo da Vinci. He was an artist, a scientist and an inventor. Leonardo was born in a small town in Italy. He lived with his grandparents. When he was a little boy, he was always alone. It was at that time that he started drawing animals and moving water. When he was a teenager, he lived and worked in Verrocchio’s workshop with other students. He lived there for thirteen years. He learned a lot from his master and he became a great artist. Leonardo also studied the human body and invented machines. Everybody knew that he had great imagination.";
+const HD=['Affirmative','Negative','Questions'];
+const PW=595.276,H1=841.89;
+const neg=s=>/\bnot\b|n't|\bnever\b|\bno\b/.test(s);
+const norm=s=>(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+const fix=s=>s.replace(/\bdid not\b/g,"didn't").replace(/\bdidnt\b/g,"didn't");
+const adv=s=>s.replace(/\[(.*?)\]/g,'<span class="adv">$1</span>');
+const at=(x0,x1,top,h,H)=>`left:${x0/PW*100}%;width:${(x1-x0)/PW*100}%;top:${top/H*100}%;height:${h/H*100}%`;
+const $=id=>document.getElementById(id);
+let mode=null,ver=null,built=[],summary='';
+
+/* ---------- start ---------- */
+const pickMode=m=>{mode=m;document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+ if(m==='key'){showKey();return}
+ $('setup').hidden=false;$('nameBox').hidden=m!=='student';$('startMsg').textContent='';if(m==='student')$('name').focus()};
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>pickMode(b.dataset.m));
+const go=v=>{if(mode==='student'&&!$('name').value.trim()){$('startMsg').textContent='Write your name first.';$('name').focus();return}
+ ver=v;$('h1').textContent=v==='C'?'Unit 2 · Test C (adapted)':`Unit 2 · Test ${v}`;$('hp').textContent=`Steps into English 6 · ${X[v].total} points`;
+ $('start').hidden=true;$('home').hidden=false;$('bar').hidden=false;(mode==='class'?renderSheet:render)();window.scrollTo(0,0)};
+$('bA').onclick=()=>go('A');$('bB').onclick=()=>go('B');$('bC').onclick=()=>go('C');
+
+/* ---------- extra exercises (5-10) ---------- */
+const xLine=(n,i,t,inp)=>{let k=0;return adv(t).replace(/\{(.*?)\}/g,(m,a)=>inp?`<input type="text" id="x${n}-${i}-${k++}" autocomplete="off" spellcheck="false" style="width:${Math.max(6,a.split('|')[0].length*.75+2)}em;display:inline-block" aria-label="Exercise ${n} item ${i+1}">`:`<b>${a.split('|')[0]}</b>`)};
+const xIns=(n,i)=>[...document.querySelectorAll(`[id^="x${n}-${i}-"]`)];
+const xCards=()=>X[ver].ex.map(e=>`<section class="card"><h2><span class="n">${e.n}</span>${e.title}<span class="pts">/${e.pts}</span></h2>${e.box||e.box2?`<div class="text">${e.box2?`<b>${e.box2}</b><br>`:''}${e.box?adv(e.box):''}${e.box3?`<br><b style="color:var(--bad)">${e.box3}</b>`:''}${e.groups?'<br><span class="adv">Time words</span> are in this colour.':''}</div>`:''}
+  ${e.items.map((t,i)=>(e.groups&&i%2===0?`<p class="grp">${HD[i/2]}</p>`:'')+`<div class="q"><div class="prompt">${i+1} ${xLine(e.n,i,t,true)}</div><div class="fb" id="fb-x${e.n}-${i}"></div></div>`).join('')}</section>`).join('');
+function xCheck(parts){let s=0;
+ X[ver].ex.forEach(e=>{let p=0;e.items.forEach((t,i)=>{const ans=[...t.matchAll(/\{(.*?)\}/g)].map(m=>m[1].split('|').map(a=>fix(norm(a))));const els=xIns(e.n,i);
+  const ok=ans.every((alts,k)=>alts.includes(fix(norm(els[k].value))));if(ok)p++;
+  if(mode==='class')els.forEach(x=>mk(x,ok));else setFb(`x${e.n}-${i}`,ok,ok?'Correct':xLine(e.n,i,t,false).replace(/ \([^)]*\)/,''))});
+  s+=p;parts.push(`Ex.${e.n} ${p}/${e.pts}`)});
+ return s}
+const xCount=()=>{let c=0;X[ver].ex.forEach(e=>e.items.forEach((_,i)=>{if(xIns(e.n,i).every(x=>x.value.trim()))c++}));return c};
+
+/* ---------- student: cards ---------- */
+function renderBook(){
+ const t=T[ver];built=t.e4.items.map(()=>[]);
+ const fb=id=>`<div class="fb" id="fb-${id}"></div>`;
+ let h=`<section class="card"><h2><span class="n">1</span>Listen and tick the correct answers.<span class="pts">/4</span></h2><audio controls preload="auto" src="track02.mp3"></audio>`;
+ h+=t.e1.map((q,i)=>`<div class="q"><div class="stmt">${i+1}</div>${[0,1].map(k=>`<label class="opt"><input type="radio" name="e1-${i}" value="${k}"><span><b>${'ab'[k]}</b> ${q[k]}</span></label>`).join('')}${fb('1-'+i)}</div>`).join('');
+ h+=`</section><section class="card"><h2><span class="n">2</span>Read. Then correct the sentences.<span class="pts">/4</span></h2><div class="text">${TEXT}</div>`;
+ h+=t.e2.map((q,i)=>`<div class="q"><div class="stmt">${i+1} <s>${q[0]}</s></div><input type="text" id="e2-${i}" autocomplete="off" spellcheck="false" placeholder="Write the correct sentence">${fb('2-'+i)}</div>`).join('');
+ h+=`</section><section class="card"><h2><span class="n">3</span>Write questions. Then write the answers.<span class="pts">/6</span></h2>`;
+ h+=t.e3.map((q,i)=>`<div class="q"><div class="prompt">${i+1} <i>${q[0]}</i></div><input type="text" id="e3q-${i}" autocomplete="off" spellcheck="false" placeholder="Did … ?"><div style="margin-top:8px"><select id="e3a-${i}" aria-label="Answer ${i+1}"><option value="">Choose the answer…</option>${t.ans.map(a=>`<option>${a}</option>`).join('')}</select></div>${fb('3-'+i)}</div>`).join('');
+ h+=`</section><section class="card"><h2><span class="n">4</span>Write the sentences. Then complete them with the words from the box.<span class="pts">/3</span></h2><div class="text"><b>Box:</b> ${t.e4.box.join(' · ')}</div>`;
+ h+=t.e4.items.map((q,i)=>`<div class="q"><div class="prompt">${i+1}</div><div class="tiles" id="tl-${i}">${q[0].split(' / ').map((w,k)=>`<button class="tile" data-i="${i}" data-k="${k}">${w}</button>`).join('')}</div><div class="built" id="bl-${i}"></div><div class="row" style="margin-top:8px"><select id="e4p-${i}" aria-label="Place ${i+1}"><option value="">… in a ___</option>${t.e4.box.map(b=>`<option>${b}</option>`).join('')}</select><button data-undo="${i}">Undo</button><button data-clr="${i}">Clear</button></div>${fb('4-'+i)}</div>`).join('');
+ h+=`</section>`+xCards();
+ $('test').innerHTML=h;$('test').classList.remove('done','solved');
+ $('test').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.classList.contains('tile')){const i=+b.dataset.i;built[i].push(+b.dataset.k);b.disabled=true;draw4(i)}
+  else if(b.dataset.undo!=null){const i=+b.dataset.undo,k=built[i].pop();if(k!=null)$('tl-'+i).children[k].disabled=false;draw4(i)}
+  else if(b.dataset.clr!=null){const i=+b.dataset.clr;built[i]=[];[...$('tl-'+i).children].forEach(c=>c.disabled=false);draw4(i)}};
+ $('test').oninput=$('test').onchange=prog;prog();
+}
+function draw4(i){const w=T[ver].e4.items[i][0].split(' / ');$('bl-'+i).textContent=built[i].map(k=>w[k]).join(' ');prog()}
+function progBook(){const t=T[ver];let n=0;
+ if(mode==='class'){t.e1.forEach((_,i)=>{if($(`bx-${i}-0`).textContent||$(`bx-${i}-1`).textContent)n++});t.e4.items.forEach((_,i)=>{if($('e4-'+i).value.trim())n++});t.e3.forEach((_,i)=>{if($('e3a-'+i).value.trim())n++})}
+ else{t.e1.forEach((_,i)=>{if(document.querySelector(`[name=e1-${i}]:checked`))n++});t.e4.items.forEach((q,i)=>{if(built[i].length===q[0].split(' / ').length&&$('e4p-'+i).value)n++});t.e3.forEach((_,i)=>{if($('e3a-'+i).value)n++})}
+ t.e2.forEach((_,i)=>{if($('e2-'+i).value.trim())n++});
+ t.e3.forEach((_,i)=>{if($('e3q-'+i).value.trim())n++});
+ $('prog').textContent=`${n+xCount()} of ${X[ver].total} answered`}
+function setFb(id,ok,msg){const e=$('fb-'+id);e.className='fb '+(ok?'ok':'bad');e.innerHTML=(ok?'✓ ':'✗ ')+msg}
+const mk=(el,ok)=>el.classList.add(ok?'ok':'bad');
+
+/* ---------- class: on the real sheet ---------- */
+function renderSheetBook(){
+ const g=T[ver].sh;let o='';
+ g.e1.forEach(([x,a,b],i)=>[a,b].forEach((tp,k)=>{o+=`<button class="bx" id="bx-${i}-${k}" data-i="${i}" data-k="${k}" style="${at(x,x+13.5,tp,13.5,H1)}" aria-label="Item ${i+1} ${'ab'[k]}"></button>`}));
+ g.e2[2].forEach((ln,i)=>{o+=`<input class="ov" id="e2-${i}" autocomplete="off" spellcheck="false" style="${at(g.e2[0],g.e2[1],ln-14,14,H1)}" aria-label="Exercise 2 item ${i+1}">`});
+ g.e3.forEach((ln,i)=>{o+=`<input class="ov" id="e3q-${i}" autocomplete="off" spellcheck="false" style="${at(60,281,ln-11.5,11.5,H1)}" aria-label="Question ${i+1}"><input class="ov" id="e3a-${i}" autocomplete="off" spellcheck="false" style="${at(324,480,ln-11.5,11.5,H1)}" aria-label="Answer ${i+1}">`});
+ g.e4.forEach((ln,i)=>{o+=`<input class="ov" id="e4-${i}" autocomplete="off" spellcheck="false" style="${at(60,365,ln-11.5,11.5,H1)}" aria-label="Exercise 4 sentence ${i+1}">`});
+ const ex=['','',''],hs=X[ver].heights;
+ X[ver].pos.forEach(q=>{ex[q.p]+=`<input class="ov" id="${q.id}" autocomplete="off" spellcheck="false" style="${at(q.x0,q.x1,q.y-15,15,hs[q.p])};text-align:center" aria-label="${q.id}">`});
+ $('test').innerHTML=`<section class="card"><h2>Listening · Track 02</h2><audio controls preload="auto" src="track02.mp3"></audio><p class="small">Click in the boxes and on the lines to answer.</p></section>
+  <div class="sheet" id="sh1"><img src="s/${ver}1.png" alt="Unit 2 Test ${ver}, page 1">${o}</div>`+ex.map((h,p)=>`<div class="sheet" id="sh${p+2}"><img src="s/${ver}${p+2}.png" alt="Unit 2 Test ${ver}, page ${p+2}">${h}</div>`).join('');
+ $('test').classList.remove('done','solved');
+ $('test').onclick=e=>{const b=e.target.closest('.bx');if(!b)return;const i=b.dataset.i;[0,1].forEach(k=>{const x=$(`bx-${i}-${k}`);x.textContent=(k==b.dataset.k&&!x.textContent)?'✓':''});prog()};
+ $('test').oninput=prog;$('test').onchange=null;prog();
+}
+
+/* ---------- check ---------- */
+function checkBook(){
+ const t=T[ver],cls=mode==='class';let s=0,parts=[],p=0;
+ t.e1.forEach((q,i)=>{let sel,ok;
+  if(cls){sel=$(`bx-${i}-0`).textContent?0:$(`bx-${i}-1`).textContent?1:-1;ok=sel===q[2];if(sel<0)[0,1].forEach(k=>mk($(`bx-${i}-${k}`),false));else mk($(`bx-${i}-${sel}`),ok)}
+  else{const c=document.querySelector(`[name=e1-${i}]:checked`);ok=!!c&&+c.value===q[2];setFb('1-'+i,ok,ok?'Correct':`Correct answer: ${'ab'[q[2]]} – ${q[q[2]]}`)}
+  if(ok)p++});s+=p;parts.push(`Ex.1 ${p}/4`);
+ p=0;t.e2.forEach((q,i)=>{const v=norm($('e2-'+i).value);const ok=v.length>3&&q[2](v);if(ok)p++;cls?mk($('e2-'+i),ok):setFb('2-'+i,ok,ok?'Correct':`Example answer: ${q[1]}`)});s+=p;parts.push(`Ex.2 ${p}/4`);
+ p=0;t.e3.forEach((q,i)=>{const okQ=norm($('e3q-'+i).value)===norm(q[1]);const okA=norm($('e3a-'+i).value)===norm(q[2]);p+=okQ+okA;
+  if(cls){mk($('e3q-'+i),okQ);mk($('e3a-'+i),okA)}else setFb('3-'+i,okQ&&okA,(okQ&&okA)?'Correct':`${q[1]} ${q[2]}${okQ||okA?' (1 point)':''}`)});s+=p;parts.push(`Ex.3 ${p}/6`);
+ p=0;t.e4.items.forEach((q,i)=>{let ok;
+  if(cls){ok=norm($('e4-'+i).value)===norm(q[1]+' '+q[2]);mk($('e4-'+i),ok)}
+  else{const w=q[0].split(' / ');ok=built[i].map(k=>w[k]).join(' ')===q[1]&&$('e4p-'+i).value===q[2];setFb('4-'+i,ok,ok?'Correct':`${q[1]} ${q[2]}.`)}
+  if(ok)p++});s+=p;parts.push(`Ex.4 ${p}/3`);
+ s+=xCheck(parts);
+ $('test').classList.add('done');
+ const TT=X[ver].total,nm=mode==='student'?$('name').value.trim():'',mark=(s/TT*10).toFixed(1).replace('.',',');
+ $('sc').textContent=`${s} / ${TT}`;$('sc2').textContent=`Mark: ${mark} / 10`;$('who').textContent=`${nm?nm+' · ':''}Test ${ver} · ${parts.join(' · ')}`;
+ summary=`${nm} – Unit 2 Test ${ver}: ${s}/${TT} (${mark}) · ${parts.join(' · ')}`;
+ $('copy').hidden=mode!=='student';$('solv').hidden=!cls;$('solv').textContent='Show the correct answers';$('copied').textContent='';
+ $('result').hidden=false;$('bar').hidden=true;$('result').scrollIntoView({behavior:'smooth'});
+}
+
+const nPages=v=>X[v].heights.length+(v==='C'?0:1);
+function render(){if(ver!=='C')return renderBook();
+ $('test').innerHTML=`<section class="card"><h2>Listening · Track 02</h2><audio controls preload="auto" src="track02.mp3"></audio><p class="small">Listen and do exercise 1.</p></section>`+xCards();$('test').classList.remove('done','solved');$('test').oninput=prog;$('test').onclick=null;$('test').onchange=null;prog()}
+function renderSheet(){if(ver!=='C')return renderSheetBook();
+ const ex=X.C.heights.map(()=>''),hs=X.C.heights;
+ X.C.pos.forEach(q=>{ex[q.p]+=`<input class="ov" id="${q.id}" autocomplete="off" spellcheck="false" style="${at(q.x0,q.x1,q.y-15,15,hs[q.p])};text-align:center" aria-label="${q.id}">`});
+ $('test').innerHTML=`<section class="card"><h2>Listening · Track 02</h2><audio controls preload="auto" src="track02.mp3"></audio><p class="small">Listen and do exercise 1.</p></section>`+ex.map((h,p)=>`<div class="sheet" id="sh${p+1}"><img src="s/C${p+1}.png" alt="Unit 2 Test C, page ${p+1}">${h}</div>`).join('');
+ $('test').classList.remove('done','solved');$('test').onclick=null;$('test').oninput=prog;$('test').onchange=null;prog()}
+function prog(){if(ver!=='C')return progBook();$('prog').textContent=`${xCount()} of ${X.C.total} answered`}
+function check(){if(ver!=='C')return checkBook();
+ const parts=[],s=xCheck(parts),cls=mode==='class';$('test').classList.add('done');
+ const TT=X.C.total,nm=mode==='student'?$('name').value.trim():'',mark=(s/TT*10).toFixed(1).replace('.',',');
+ $('sc').textContent=`${s} / ${TT}`;$('sc2').textContent=`Mark: ${mark} / 10`;$('who').textContent=`${nm?nm+' · ':''}Test C (adapted) · ${parts.join(' · ')}`;
+ summary=`${nm} – Unit 2 Test C adapted (6.º): ${s}/${TT} (${mark}) · ${parts.join(' · ')}`;
+ $('copy').hidden=mode!=='student';$('solv').hidden=!cls;$('solv').textContent='Show the correct answers';$('copied').textContent='';
+ $('result').hidden=false;$('bar').hidden=true;$('result').scrollIntoView({behavior:'smooth'})}
+function toggleSolved(){const on=!$('test').classList.contains('solved');$('test').classList.toggle('solved',on);
+ [...document.querySelectorAll('.sheet')].forEach((sh,i)=>{sh.querySelector('img').src=`${on?'k':'s'}/${ver}${i+1}.png`});
+ $('solv').textContent=on?'Show our answers':'Show the correct answers'}
+
+/* ---------- answer key ---------- */
+function showKey(){
+ $('start').hidden=true;$('home').hidden=false;$('bar').hidden=true;$('h1').textContent='Unit 2 · Answer key';$('hp').textContent=`Steps into English 6 · ${X.A.total} points each test`;
+ $('test').innerHTML=`<section class="card"><div class="ab" style="margin-bottom:14px"><button id="kA" aria-pressed="true">Test A</button><button id="kB" aria-pressed="false">Test B</button><button id="kC" aria-pressed="false">Test C · adapted</button></div><div id="kimg"></div>
+  <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:500">Audioscript · Track 02</summary><audio controls preload="none" src="track02.mp3"></audio><p>${SCRIPT}</p></details></section>`;
+ const show=v=>{['A','B','C'].forEach(x=>$('k'+x).setAttribute('aria-pressed',v===x));
+  $('kimg').innerHTML=Array.from({length:nPages(v)},(_,i)=>i+1).map(p=>`<img class="kimg" src="k/${v}${p}.png" alt="Unit 2 Test ${v} corrected, page ${p}">`).join('')};
+ $('kA').onclick=()=>show('A');$('kB').onclick=()=>show('B');$('kC').onclick=()=>show('C');show('A');window.scrollTo(0,0);
+}
+
+$('send').onclick=check;$('solv').onclick=toggleSolved;
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(summary);$('copied').textContent='Copied.'}catch(e){$('copied').textContent=summary}};
+const reset=()=>{ver=null;mode=null;$('h1').textContent='Unit 2 Test · Famous people';$('hp').textContent=`Steps into English 6 · Test A and Test B · ${X.A.total} points`;
+ $('result').hidden=true;$('test').innerHTML='';$('start').hidden=false;$('setup').hidden=true;$('home').hidden=true;$('bar').hidden=true;$('name').value='';
+ document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-pressed',false));window.scrollTo(0,0)};
+$('again').onclick=reset;$('home').onclick=reset;
+}
+
+</script>
+</body>
+</html>

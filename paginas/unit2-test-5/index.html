@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 2 Test 5.º</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, clear, exam-calm for 11-12 year olds
+   IDEA: an inventor's workshop notebook page (Leonardo, Quinquela)
+   PICTURE: the test itself, one sheet in a deep blue band
+   COLOUR and TYPE: ultramarine field, white paper, signal orange accent, teal for time words; Lexend
+   LAYOUT: start screen with three modes, single column of exercise cards, sticky submit bar */
+:root{color-scheme:light dark;--bg:light-dark(#1f3c88,#0f1a3a);--paper:light-dark(#ffffff,#18213d);--ink:light-dark(#141a2b,#eef1fb);--mut:light-dark(#5a6378,#a6afc6);--line:light-dark(#d7dceb,#2d3a63);--acc:#ff7a1a;--adv:light-dark(#0b7a8c,#4fd3e6);--ok:light-dark(#127a3c,#4fd48a);--bad:light-dark(#c4221f,#ff7b77);--key:light-dark(#d0021b,#ff6b6b);--soft:light-dark(#eef2fc,#212c50)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+body.big{font-size:20px}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(16px,4vw,40px) max(4vw,12px) 120px}
+header{color:#fff;margin-bottom:20px;display:flex;gap:12px;align-items:end;flex-wrap:wrap}
+header div{flex:1 1 300px}
+header h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+header p{margin:0;opacity:.85}
+#home{background:rgba(255,255,255,.15);color:#fff}
+.card{background:var(--paper);border-radius:18px;padding:clamp(18px,3vw,30px);margin-bottom:18px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+h2{font-size:1.2em;margin:0 0 12px;display:flex;gap:12px;align-items:center}
+h3{margin:22px 0 8px;font-size:1.05em}
+.n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:18px}
+.pts{margin-left:auto;font-size:14px;color:var(--mut);font-weight:400;white-space:nowrap}
+label.f{display:block;font-weight:500;margin-bottom:6px}
+input[type=text],select{font:inherit;font-size:max(16px,.95em);width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);min-height:44px}
+input:focus-visible,select:focus-visible,button:focus-visible,.opt:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1 1 200px}
+button{font:inherit;font-weight:500;min-height:44px;padding:10px 18px;border-radius:12px;border:0;cursor:pointer;background:var(--soft);color:var(--ink)}
+button.main{background:var(--acc);color:#fff}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.mode{text-align:left;padding:18px;border:3px solid transparent;display:flex;flex-direction:column;gap:4px}
+.mode b{font-size:1.15em}.mode span{font-weight:400;color:var(--mut);font-size:15px}
+.mode[aria-pressed=true]{border-color:var(--acc);background:var(--paper)}
+.ab{display:flex;gap:10px}.ab button{flex:1;font-size:20px;border:3px solid transparent}.ab button[aria-pressed=true]{border-color:var(--acc);background:var(--paper)}
+audio{width:100%;margin:4px 0 14px}
+.q{margin:14px 0;padding-top:12px;border-top:1px solid var(--line)}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:2px solid var(--line);border-radius:12px;margin:6px 0;cursor:pointer}
+.opt input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--acc)}
+.opt:has(input:checked){border-color:var(--acc);background:var(--soft)}
+.text{background:var(--soft);border-radius:12px;padding:14px 16px;margin-bottom:12px;font-size:.95em}
+.stmt{font-weight:500;margin-bottom:6px}
+.prompt{font-weight:500;margin-bottom:8px}.prompt i{color:var(--mut);font-style:normal}
+.adv{color:var(--adv);font-weight:700}
+.grp{margin:18px 0 0;color:var(--acc);font-weight:700}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.tile{padding:8px 14px;min-height:40px;border-radius:10px;background:var(--soft);border:2px solid var(--line)}
+.tile[disabled]{opacity:.25;cursor:default}
+.built{min-height:52px;border:2px dashed var(--line);border-radius:12px;padding:10px 14px;font-weight:500}
+.built:empty::before{content:"Tap the words in order…";color:var(--mut);font-weight:400}
+.fb{margin-top:8px;font-size:15px;border-radius:10px;padding:8px 12px;display:none}
+.done .fb{display:block}.fb.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}.fb.bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.done input,.done select,.done .tile,.done .q button{pointer-events:none}
+.k{color:var(--key);font-weight:700}
+.kl{margin:6px 0;padding-left:1.6em;text-indent:-1.6em}
+.sheet{position:relative;container-type:inline-size;background:#fff;border-radius:8px;overflow:hidden;margin-bottom:16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.sheet img{display:block;width:100%;height:auto}
+.ov{position:absolute;font:500 1.75cqw/1 Lexend,system-ui,sans-serif;color:#1f3c88;background:rgba(255,255,255,.55);border:0;border-radius:.4cqw;padding:0 .4cqw;margin:0;min-height:0;outline-offset:1px}
+.ov:focus{background:#fff8d6;outline:2px solid #ff7a1a}
+.bx{position:absolute;background:transparent;border:0;padding:0;min-height:0;cursor:pointer;color:#d0021b;font:700 2.6cqw/1 Lexend,sans-serif;display:grid;place-items:center}
+.bx:hover{background:rgba(255,122,26,.15)}
+.ov.ok,.bx.ok{background:rgba(18,122,60,.18);box-shadow:0 0 0 2px #127a3c}
+.ov.bad,.bx.bad{background:rgba(196,34,31,.15);box-shadow:0 0 0 2px #c4221f}
+.done .ov,.done .bx{pointer-events:none}
+.solved .ov,.solved .bx{display:none}
+.kimg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin-bottom:14px;background:#fff}
+.kx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.note{font-size:14px;color:var(--mut)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:12px max(4vw,12px)}
+.bar .in{max-width:860px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.score{font-size:clamp(40px,9vw,64px);font-weight:700;line-height:1;color:var(--acc)}
+.small{font-size:14px;color:var(--mut)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){.card{animation:up .35s ease both}@keyframes up{from{opacity:0;transform:translateY(8px)}}}
+
+.op{position:absolute;background:transparent;border:2px solid transparent;border-radius:50%;padding:0;min-height:0;cursor:pointer}
+.op:hover{border-color:rgba(255,122,26,.5)}
+.op.on{border-color:#d0021b}
+.op.ok{border-color:#127a3c;background:rgba(18,122,60,.12)}.op.bad{border-color:#c4221f;background:rgba(196,34,31,.12)}
+.done .op{pointer-events:none}.solved .op,.solved .ta{display:none}
+textarea.ov{background:rgba(255,255,255,.35)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><h1 id="h1">Unit 2 Test · Animals everywhere</h1><p id="hp">Steps into English 5 · Test A, B and C</p></div>
+    <button id="home" hidden>Back to start</button>
+  </header>
+  <section class="card" id="start">
+    <h2>Choose a mode</h2>
+    <div class="modes">
+      <button class="mode" data-m="student" aria-pressed="false"><b>Student</b><span>Write your name and do the test on your own.</span></button>
+      <button class="mode" data-m="class" aria-pressed="false"><b>Class</b><span>For the board: the real test sheet, answered on screen.</span></button>
+      <button class="mode" data-m="key" aria-pressed="false"><b>Answer key</b><span>Tests A and B corrected on the sheet.</span></button>
+    </div>
+    <div id="setup" hidden style="margin-top:18px">
+      <div id="nameBox"><label class="f" for="name">My name is:</label><input type="text" id="name" autocomplete="off"></div>
+      <p class="prompt" style="margin-top:16px">Choose the test:</p>
+      <div class="ab"><button id="bA" aria-pressed="false">Test A</button><button id="bB" aria-pressed="false">Test B</button><button id="bC" aria-pressed="false">Test C · adapted</button></div>
+      <p class="small" id="startMsg"></p>
+    </div>
+  </section>
+  <section class="card" id="result" hidden>
+    <h2>Result</h2>
+    <div class="row" style="align-items:center">
+      <div><div class="score" id="sc"></div><div class="small" id="sc2"></div></div>
+      <div id="who" style="font-weight:500"></div>
+    </div>
+    <p class="small">Green / ✓ = right, red / ✗ = wrong.</p>
+    <div class="row"><button id="copy">Copy result for the teacher</button><button id="solv" hidden>Show the correct answers</button><button id="again">Back to start</button></div>
+    <p class="small" id="copied"></p>
+  </section>
+  <div id="test"></div>
+</div>
+<div class="bar" id="bar" hidden><div class="in"><span class="small" id="prog"></span><button class="main" id="send" style="margin-left:auto">Finish and check</button></div></div>
+<script>
+{
+const B={"A": {"page": 2, "e1": [{"top": 152, "opts": [{"t": "raccoon", "x0": 151, "x1": 197}, {"t": "kangaroo", "x0": 208, "x1": 260}], "c": 1}, {"top": 152, "opts": [{"t": "Europe", "x0": 369, "x1": 407}, {"t": "Australia", "x0": 418, "x1": 466}, {"t": "Africa", "x0": 477, "x1": 508}], "c": 1}, {"top": 167, "opts": [{"t": "desert and grasslands", "x0": 153, "x1": 277}, {"t": "mountains", "x0": 288, "x1": 346}, {"t": "cities", "x0": 357, "x1": 386}], "c": 0}, {"top": 182, "opts": [{"t": "red and yellow", "x0": 153, "x1": 234}, {"t": "red and grey", "x0": 245, "x1": 315}, {"t": "red and brown", "x0": 326, "x1": 407}], "c": 1}, {"top": 197, "opts": [{"t": "only grass", "x0": 153, "x1": 209}, {"t": "meat", "x0": 221, "x1": 250}, {"t": "grass and plants", "x0": 261, "x1": 354}], "c": 2}], "e1lab": ["Animal", "From", "Lives in", "Colour", "Eats"], "animal": "cheetah", "e2": [{"k": "q", "words": "the / Does / run / fast / cheetah", "a": "Does the cheetah run fast?", "x0": 101, "x1": 350, "y": 342, "pre": "Kate:"}, {"k": "a", "a": "does", "x0": 137, "x1": 197, "y": 357, "pre": "Zack: Yes, it", "post": ". It can run 112 km in 3 seconds!"}, {"k": "q", "words": "cheetah / hunt / Does / the / night / at", "a": "Does the cheetah hunt at night?", "x0": 103, "x1": 351, "y": 387, "pre": "Kate:"}, {"k": "a", "a": "doesn't|does not", "x0": 133, "x1": 200, "y": 402, "pre": "Zack: No, it", "post": ". It hunts during the day."}, {"k": "q", "words": "it / live / Does / in / forest / the", "a": "Does it live in the forest?", "x0": 103, "x1": 351, "y": 432, "pre": "Kate:"}], "e2intro": "Kate is talking with a park ranger about the cheetah. Zack: There are cheetahs in our eco-park.", "e2end": "Zack: Yes, it does. It lives in the forest and the savannah.", "e3": [{"a": "live", "x0": 89, "x1": 149, "y": 562, "s": "They {} in water."}, {"a": "eat", "x0": 91, "x1": 150, "y": 583, "s": "They {} small fish."}, {"a": "jump", "x0": 321, "x1": 380, "y": 562, "s": "They {} high out of the water."}, {"a": "swim", "x0": 321, "x1": 380, "y": 583, "s": "They {} with people. They’re sociable!"}], "e3c": {"top": 601, "opts": [{"t": "dolphins", "x0": 235, "x1": 291}, {"t": "raccoons", "x0": 303, "x1": 366}], "c": 0}, "e4": {"first": {"x0": 489, "x1": 548, "y": 691}, "lines": [709, 729, 749, 769], "x0": 281, "x1": 548}}, "B": {"page": 3, "e1": [{"top": 152, "opts": [{"t": "kangaroo", "x0": 150, "x1": 203}, {"t": "raccoon", "x0": 214, "x1": 260}], "c": 0}, {"top": 152, "opts": [{"t": "Africa", "x0": 368, "x1": 399}, {"t": "Europe", "x0": 410, "x1": 449}, {"t": "Australia", "x0": 460, "x1": 507}], "c": 2}, {"top": 167, "opts": [{"t": "mountains", "x0": 152, "x1": 210}, {"t": "desert and grasslands", "x0": 221, "x1": 345}, {"t": "cities", "x0": 357, "x1": 385}], "c": 1}, {"top": 182, "opts": [{"t": "red and brown", "x0": 152, "x1": 233}, {"t": "red and grey", "x0": 244, "x1": 314}, {"t": "red and yellow", "x0": 325, "x1": 406}], "c": 1}, {"top": 197, "opts": [{"t": "grass and plants", "x0": 152, "x1": 245}, {"t": "meat", "x0": 256, "x1": 285}, {"t": "only grass", "x0": 296, "x1": 353}], "c": 0}], "e1lab": ["Animal", "From", "Lives in", "Colour", "Eats"], "animal": "ostrich", "e2": [{"k": "q", "words": "plants / the / Does / eat / ostrich", "a": "Does the ostrich eat plants?", "x0": 104, "x1": 354, "y": 343, "pre": "Kate:"}, {"k": "a", "a": "does", "x0": 140, "x1": 200, "y": 358, "pre": "Zack: Yes, it", "post": ". It eats plants, lizards and snakes."}, {"k": "q", "words": "forest / it / in / Does / live / the", "a": "Does it live in the forest?", "x0": 106, "x1": 354, "y": 388, "pre": "Kate:"}, {"k": "a", "a": "doesn't|does not", "x0": 136, "x1": 203, "y": 403, "pre": "Zack: No, it", "post": ". It lives in the savanna."}, {"k": "q", "words": "run / Does / fast / it", "a": "Does it run fast?", "x0": 106, "x1": 354, "y": 433, "pre": "Kate:"}], "e2intro": "Kate is talking with a park ranger about the ostrich. Zack: There are ostriches in our eco-park.", "e2end": "Zack: Yes, it does. It can run 70 km per hour!", "e3": [{"a": "live", "x0": 92, "x1": 151, "y": 562, "s": "They {} in water."}, {"a": "eat", "x0": 93, "x1": 152, "y": 583, "s": "They {} small and large fish."}, {"a": "jump", "x0": 323, "x1": 382, "y": 562, "s": "They {} high out of the water."}, {"a": "swim", "x0": 391, "x1": 450, "y": 583, "s": "They don’t usually {} with people."}], "e3c": {"top": 601, "opts": [{"t": "dolphins", "x0": 256, "x1": 313}, {"t": "sharks", "x0": 325, "x1": 371}], "c": 1}, "e4": {"first": {"x0": 488, "x1": 548, "y": 690}, "lines": [708, 728, 748, 768], "x0": 280, "x1": 548}}};
+const X={"A": {"ex": [{"n": 5, "title": "Spelling: he / she / it. Write the verb with -s.", "cols": 2, "box2": "climb → climbs (+s)   ·   watch → watches (-ch, -sh, -s, -x, -o → +es)", "box": "Consonant + y → change y to i + es:  cry → cries,  try → tries   (but play → plays)", "items": ["climb → {climbs}", "eat → {eats}", "fly → {flies}", "hunt → {hunts}", "swim → {swims}", "sleep → {sleeps}", "catch → {catches}", "go → {goes}"], "pts": 8}, {"n": 6, "title": "Present simple. Complete the sentences.", "groups": true, "gap": 25, "box": "The bat flies [at night].  →  It doesn't fly [during the day].  →  Does it fly [at night]?", "box3": "Negatives and questions: doesn't / Does + verb without -s (fly), not flies.", "items": ["The raccoon {sleeps} (sleep) [during the day].", "The whale {swims} (swim) in the ocean [every day].", "The bat {doesn't sleep|does not sleep} (not sleep) [at night].", "The chipmunk {doesn't hunt|does not hunt} (not hunt) [at night].", "{Does} the otter {live} (live) in water [all year]?", "{Does} the bat {fly} (fly) [at night]?"], "pts": 6}, {"n": 7, "title": "Animals and habitats. Write the words in English.", "cols": 2, "items": ["murciélagos → {bats}", "mapaches → {raccoons}", "tigres → {tigers}", "ballenas → {whales}", "bosque → {forest}", "montañas → {mountains}", "océano → {ocean}", "selva tropical → {rainforest}"], "pts": 8}, {"n": 8, "title": "Actions. Complete with the verbs from the box.", "box": "climb · fly · hide · hunt · run · sleep · swim", "items": ["Bats {fly} at night.", "Whales {swim} in the ocean.", "Raccoons {climb} trees.", "Tigers {hunt} other animals.", "Chipmunks {hide} nuts.", "Raccoons {sleep} during the day."], "pts": 6}, {"n": 9, "title": "Habitats. Where do they live?", "box": "forest · mountains · ocean · rainforest · savannah", "items": ["Whales live in the {ocean}.", "Lions live on the {savannah|savanna}.", "Mountain goats live in the {mountains}.", "Monkeys live in the {rainforest}.", "Bears and raccoons live in the {forest}."], "pts": 5}], "total": 61, "pos": [{"id": "x5-0-0", "p": 0, "x0": 136.5, "x1": 198.5, "y": 162.0}, {"id": "x5-1-0", "p": 0, "x0": 355.2, "x1": 409.2, "y": 162.0}, {"id": "x5-2-0", "p": 0, "x0": 120.5, "x1": 174.5, "y": 189.0}, {"id": "x5-3-0", "p": 0, "x0": 361.9, "x1": 418.5, "y": 189.0}, {"id": "x5-4-0", "p": 0, "x0": 135.8, "x1": 196.5, "y": 216.0}, {"id": "x5-5-0", "p": 0, "x0": 367.2, "x1": 428.6, "y": 216.0}, {"id": "x5-6-0", "p": 0, "x0": 137.2, "x1": 205.9, "y": 243.0}, {"id": "x5-7-0", "p": 0, "x0": 351.9, "x1": 405.9, "y": 243.0}, {"id": "x6-0-0", "p": 0, "x0": 160.0, "x1": 221.4, "y": 422.0}, {"id": "x6-1-0", "p": 0, "x0": 148.7, "x1": 209.4, "y": 447.0}, {"id": "x6-2-0", "p": 0, "x0": 134.0, "x1": 234.2, "y": 494.0}, {"id": "x6-3-0", "p": 0, "x0": 168.7, "x1": 264.2, "y": 519.0}, {"id": "x6-4-0", "p": 0, "x0": 90, "x1": 144, "y": 566.0}, {"id": "x6-4-1", "p": 0, "x0": 200.7, "x1": 254.7, "y": 566.0}, {"id": "x6-5-0", "p": 0, "x0": 90, "x1": 144, "y": 591.0}, {"id": "x6-5-1", "p": 0, "x0": 193.4, "x1": 247.4, "y": 591.0}, {"id": "x7-0-0", "p": 1, "x0": 173.2, "x1": 227.2, "y": 118.0}, {"id": "x7-1-0", "p": 1, "x0": 393.9, "x1": 471.2, "y": 118.0}, {"id": "x7-2-0", "p": 1, "x0": 137.9, "x1": 194.5, "y": 145.0}, {"id": "x7-3-0", "p": 1, "x0": 383.2, "x1": 447.2, "y": 145.0}, {"id": "x7-4-0", "p": 1, "x0": 147.9, "x1": 205.2, "y": 172.0}, {"id": "x7-5-0", "p": 1, "x0": 391.2, "x1": 475.9, "y": 172.0}, {"id": "x7-6-0", "p": 1, "x0": 147.9, "x1": 206.6, "y": 199.0}, {"id": "x7-7-0", "p": 1, "x0": 408.5, "x1": 487.9, "y": 199.0}, {"id": "x8-0-0", "p": 1, "x0": 117.3, "x1": 171.3, "y": 334.0}, {"id": "x8-1-0", "p": 1, "x0": 133.3, "x1": 187.4, "y": 361.0}, {"id": "x8-2-0", "p": 1, "x0": 146.7, "x1": 202.0, "y": 388.0}, {"id": "x8-3-0", "p": 1, "x0": 126.7, "x1": 180.7, "y": 415.0}, {"id": "x8-4-0", "p": 1, "x0": 153.3, "x1": 207.3, "y": 442.0}, {"id": "x8-5-0", "p": 1, "x0": 146.7, "x1": 201.4, "y": 469.0}, {"id": "x9-0-0", "p": 1, "x0": 187.4, "x1": 246.0, "y": 604.0}, {"id": "x9-1-0", "p": 1, "x0": 180.0, "x1": 259.4, "y": 631.0}, {"id": "x9-2-0", "p": 1, "x0": 229.4, "x1": 314.1, "y": 658.0}, {"id": "x9-3-0", "p": 1, "x0": 195.4, "x1": 274.7, "y": 685.0}, {"id": "x9-4-0", "p": 1, "x0": 254.1, "x1": 311.4, "y": 712.0}], "heights": [666, 789]}, "B": {"ex": [{"n": 5, "title": "Spelling: he / she / it. Write the verb with -s.", "cols": 2, "box2": "run → runs (+s)   ·   wash → washes (-ch, -sh, -s, -x, -o → +es)", "box": "Consonant + y → change y to i + es:  cry → cries,  try → tries   (but say → says)", "items": ["run → {runs}", "hide → {hides}", "play → {plays}", "live → {lives}", "like → {likes}", "go → {goes}", "carry → {carries}", "catch → {catches}"], "pts": 8}, {"n": 6, "title": "Present simple. Complete the sentences.", "groups": true, "gap": 25, "box": "The bat flies [at night].  →  It doesn't fly [during the day].  →  Does it fly [at night]?", "box3": "Negatives and questions: doesn't / Does + verb without -s (fly), not flies.", "items": ["The bat {flies} (fly) [at night].", "The tiger {hunts} (hunt) [in the evening].", "The raccoon {doesn't sleep|does not sleep} (not sleep) [at night].", "The chipmunk {doesn't swim|does not swim} (not swim) [in winter].", "{Does} the tiger {play} (play) [during the day]?", "{Does} the chipmunk {eat} (eat) nuts [in autumn]?"], "pts": 6}, {"n": 7, "title": "Animals and habitats. Write the words in English.", "cols": 2, "items": ["hábitat → {habitat}", "sabana → {savannah|savanna}", "nutria → {otter}", "ardillas listadas → {chipmunks}", "peces payaso → {clownfish}", "ballenas → {whales}", "selva tropical → {rainforest}", "montañas → {mountains}"], "pts": 8}, {"n": 8, "title": "Actions. Complete with the verbs from the box.", "box": "climb · eat · fly · hide · live · run · sleep", "items": ["Clownfish {live} in the ocean.", "Tigers {run} and play.", "Whales {eat} small fish.", "Chipmunks {hide} nuts in the ground.", "Bats {sleep} during the day.", "Raccoons {climb} trees."], "pts": 6}, {"n": 9, "title": "Habitats. Where do they live?", "box": "forest · mountains · ocean · rainforest · savannah", "items": ["Clownfish live in the {ocean}.", "Zebras live on the {savannah|savanna}.", "Jaguars live in the {rainforest}.", "Chipmunks live in the {forest}.", "Yaks live in the {mountains}."], "pts": 5}], "total": 61, "pos": [{"id": "x5-0-0", "p": 0, "x0": 125.9, "x1": 179.9, "y": 162.0}, {"id": "x5-1-0", "p": 0, "x0": 361.2, "x1": 416.5, "y": 162.0}, {"id": "x5-2-0", "p": 0, "x0": 130.5, "x1": 185.2, "y": 189.0}, {"id": "x5-3-0", "p": 0, "x0": 356.5, "x1": 410.5, "y": 189.0}, {"id": "x5-4-0", "p": 0, "x0": 126.5, "x1": 180.5, "y": 216.0}, {"id": "x5-5-0", "p": 0, "x0": 351.9, "x1": 405.9, "y": 216.0}, {"id": "x5-6-0", "p": 0, "x0": 135.2, "x1": 198.5, "y": 243.0}, {"id": "x5-7-0", "p": 0, "x0": 367.2, "x1": 435.9, "y": 243.0}, {"id": "x6-0-0", "p": 0, "x0": 134.0, "x1": 188.0, "y": 422.0}, {"id": "x6-1-0", "p": 0, "x0": 140.7, "x1": 197.4, "y": 447.0}, {"id": "x6-2-0", "p": 0, "x0": 160.0, "x1": 260.2, "y": 494.0}, {"id": "x6-3-0", "p": 0, "x0": 168.7, "x1": 268.2, "y": 519.0}, {"id": "x6-4-0", "p": 0, "x0": 90, "x1": 144, "y": 566.0}, {"id": "x6-4-1", "p": 0, "x0": 200.0, "x1": 254.0, "y": 566.0}, {"id": "x6-5-0", "p": 0, "x0": 90, "x1": 144, "y": 591.0}, {"id": "x6-5-1", "p": 0, "x0": 228.0, "x1": 282.0, "y": 591.0}, {"id": "x7-0-0", "p": 1, "x0": 144.5, "x1": 207.9, "y": 118.0}, {"id": "x7-1-0", "p": 1, "x0": 377.9, "x1": 457.2, "y": 118.0}, {"id": "x7-2-0", "p": 1, "x0": 138.5, "x1": 192.5, "y": 145.0}, {"id": "x7-3-0", "p": 1, "x0": 420.5, "x1": 507.9, "y": 145.0}, {"id": "x7-4-0", "p": 1, "x0": 182.6, "x1": 261.9, "y": 172.0}, {"id": "x7-5-0", "p": 1, "x0": 383.2, "x1": 447.2, "y": 172.0}, {"id": "x7-6-0", "p": 1, "x0": 178.5, "x1": 257.9, "y": 199.0}, {"id": "x7-7-0", "p": 1, "x0": 391.2, "x1": 475.9, "y": 199.0}, {"id": "x8-0-0", "p": 1, "x0": 145.3, "x1": 199.3, "y": 334.0}, {"id": "x8-1-0", "p": 1, "x0": 126.7, "x1": 180.7, "y": 361.0}, {"id": "x8-2-0", "p": 1, "x0": 133.3, "x1": 187.3, "y": 388.0}, {"id": "x8-3-0", "p": 1, "x0": 153.3, "x1": 207.3, "y": 415.0}, {"id": "x8-4-0", "p": 1, "x0": 117.3, "x1": 172.0, "y": 442.0}, {"id": "x8-5-0", "p": 1, "x0": 146.7, "x1": 202.0, "y": 469.0}, {"id": "x9-0-0", "p": 1, "x0": 199.4, "x1": 258.0, "y": 604.0}, {"id": "x9-1-0", "p": 1, "x0": 188.7, "x1": 268.1, "y": 631.0}, {"id": "x9-2-0", "p": 1, "x0": 190.0, "x1": 269.4, "y": 658.0}, {"id": "x9-3-0", "p": 1, "x0": 207.4, "x1": 264.7, "y": 685.0}, {"id": "x9-4-0", "p": 1, "x0": 174.0, "x1": 258.7, "y": 712.0}], "heights": [666, 789]}, "C": {"ex": [{"n": 1, "title": "Listen (Track 02). Complete with the words from the box.", "box": "Australia · grass · grey · kangaroo · meat", "items": ["The animal is a {kangaroo}.", "It is from {Australia}.", "It is red and {grey}.", "It eats {grass} and plants. It doesn’t eat meat."], "pts": 4}, {"n": 2, "title": "Animals. Write the words in English.", "cols": 2, "box": "bat · kangaroo · penguin · raccoon · tiger · whale", "items": ["murciélago → {bat}", "tigre → {tiger}", "ballena → {whale}", "mapache → {raccoon}", "pingüino → {penguin}", "canguro → {kangaroo}"], "pts": 6}, {"n": 3, "title": "What can they do? Complete with the box.", "box": "climb · fly · jump · run · swim", "items": ["A bat can {fly}.", "A whale can {swim}.", "A tiger can {run} fast.", "A raccoon can {climb} trees.", "A kangaroo can {jump}."], "pts": 5}, {"n": 4, "title": "Write can or can’t.", "box": "can ✓   ·   can’t ✗", "items": ["A whale {can't|cannot} fly.", "A bird {can} fly.", "A penguin {can't|cannot} fly.", "A penguin {can} swim."], "pts": 4}, {"n": 5, "title": "Where do they live? Complete with the box.", "box": "forest · mountains · ocean · savannah", "items": ["Whales live in the {ocean}.", "Raccoons live in the {forest}.", "Lions live on the {savannah|savanna}.", "Goats live in the {mountains}."], "pts": 4}, {"n": 6, "title": "It + verb + s. Complete.", "box": "It swims.  ·  It eats.  ·  It sleeps.   (swim → swims)", "tw": true, "items": ["The whale {swims} (swim) in the ocean.", "The tiger {eats} (eat) meat.", "The raccoon {sleeps} (sleep) [during the day].", "The bat {lives} (live) in a cave."], "pts": 4}, {"n": 7, "title": "Answer: Yes, it does. / No, it doesn’t.", "box": "Yes, it does.   ·   No, it doesn’t.", "items": ["Does the whale live in water? {Yes, it does.}", "Does the penguin eat fruit? {No, it doesn't.|No, it does not.}", "Does the tiger eat meat? {Yes, it does.}", "Does the kangaroo live in the ocean? {No, it doesn't.|No, it does not.}"], "pts": 4}], "total": 31, "pos": [{"id": "x1-0-0", "p": 0, "x0": 174.7, "x1": 252.7, "y": 148.0}, {"id": "x1-1-0", "p": 0, "x0": 139.3, "x1": 214.7, "y": 175.0}, {"id": "x1-2-0", "p": 0, "x0": 156.0, "x1": 210.0, "y": 202.0}, {"id": "x1-3-0", "p": 0, "x0": 126.0, "x1": 182.0, "y": 229.0}, {"id": "x2-0-0", "p": 0, "x0": 167.2, "x1": 221.2, "y": 364.0}, {"id": "x2-1-0", "p": 0, "x0": 361.9, "x1": 415.9, "y": 364.0}, {"id": "x2-2-0", "p": 0, "x0": 147.2, "x1": 204.6, "y": 391.0}, {"id": "x2-3-0", "p": 0, "x0": 387.9, "x1": 458.6, "y": 391.0}, {"id": "x2-4-0", "p": 0, "x0": 153.9, "x1": 224.5, "y": 418.0}, {"id": "x2-5-0", "p": 0, "x0": 381.9, "x1": 459.9, "y": 418.0}, {"id": "x3-0-0", "p": 0, "x0": 144.0, "x1": 198.0, "y": 553.0}, {"id": "x3-1-0", "p": 0, "x0": 158.7, "x1": 212.7, "y": 580.0}, {"id": "x3-2-0", "p": 0, "x0": 150.7, "x1": 204.7, "y": 607.0}, {"id": "x3-3-0", "p": 0, "x0": 170.0, "x1": 225.4, "y": 634.0}, {"id": "x3-4-0", "p": 0, "x0": 177.4, "x1": 231.4, "y": 661.0}, {"id": "x4-0-0", "p": 1, "x0": 136.0, "x1": 190.0, "y": 148.0}, {"id": "x4-1-0", "p": 1, "x0": 124.7, "x1": 178.7, "y": 175.0}, {"id": "x4-2-0", "p": 1, "x0": 147.4, "x1": 201.4, "y": 202.0}, {"id": "x4-3-0", "p": 1, "x0": 147.4, "x1": 201.4, "y": 229.0}, {"id": "x5-0-0", "p": 1, "x0": 187.4, "x1": 246.0, "y": 364.0}, {"id": "x5-1-0", "p": 1, "x0": 200.7, "x1": 258.0, "y": 391.0}, {"id": "x5-2-0", "p": 1, "x0": 180.0, "x1": 259.4, "y": 418.0}, {"id": "x5-3-0", "p": 1, "x0": 179.4, "x1": 264.0, "y": 445.0}, {"id": "x6-0-0", "p": 1, "x0": 148.7, "x1": 209.4, "y": 588.0}, {"id": "x6-1-0", "p": 1, "x0": 140.7, "x1": 194.7, "y": 615.0}, {"id": "x6-2-0", "p": 1, "x0": 160.0, "x1": 221.4, "y": 642.0}, {"id": "x6-3-0", "p": 1, "x0": 134.0, "x1": 188.0, "y": 669.0}, {"id": "x7-0-0", "p": 2, "x0": 249.4, "x1": 343.4, "y": 148.0}, {"id": "x7-1-0", "p": 2, "x0": 237.4, "x1": 340.3, "y": 175.0}, {"id": "x7-2-0", "p": 2, "x0": 224.7, "x1": 318.8, "y": 202.0}, {"id": "x7-3-0", "p": 2, "x0": 291.4, "x1": 394.3, "y": 229.0}], "heights": [738, 746, 306]}};
+const SCRIPT="The kangaroo is an amazing animal. It can move fast. It isn’t from Europe, it’s from Australia. The kangaroo doesn’t live in the city or in the mountains. It lives in the desert and also on grasslands. What colour is the kangaroo? Well, there are different possibilities, but the most common colours are red and grey. The kangaroo is herbivorous. It eats grass and different types of plants. It doesn’t eat meat.";
+const FACTS=[["live in water","✗"],["live on land","✓"],["live in Antarctica","✓"],["eat fruit","✗"],["eat fish","✓"],["live up to","20 years"]];
+const E4=[[/\bon land\b/,'lives on land'],[/antarctica/,'lives in Antarctica'],[/(doesn't|does not) eat fruit/,"doesn't eat fruit"],[/\beats fish\b/,'eats fish'],[/(20|twenty) years/,'lives up to 20 years']];
+const HD=['Affirmative','Negative','Questions'];
+const PW=595.276,H1=841.89;
+const norm=s=>(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+const fix=s=>s.replace(/\bdoes not\b/g,"doesn't").replace(/\bdoesnt\b/g,"doesn't").replace(/\bdid not\b/g,"didn't");
+const adv=s=>s.replace(/\[(.*?)\]/g,'<span class="adv">$1</span>');
+const at=(x0,x1,top,h,H)=>`left:${x0/PW*100}%;width:${(x1-x0)/PW*100}%;top:${top/H*100}%;height:${h/H*100}%`;
+const $=id=>document.getElementById(id);
+const alts=a=>a.split('|').map(x=>fix(norm(x)));
+let mode=null,ver=null,summary='',pick={};
+
+/* ---------- start ---------- */
+const pickMode=m=>{mode=m;document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+ if(m==='key'){showKey();return}
+ $('setup').hidden=false;$('nameBox').hidden=m!=='student';$('startMsg').textContent='';if(m==='student')$('name').focus()};
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>pickMode(b.dataset.m));
+const go=v=>{if(mode==='student'&&!$('name').value.trim()){$('startMsg').textContent='Write your name first.';$('name').focus();return}
+ ver=v;pick={};$('h1').textContent=v==='C'?'Unit 2 · Test C (adapted)':`Unit 2 · Test ${v}`;$('hp').textContent=`Steps into English 5 · ${X[v].total} points`;
+ $('start').hidden=true;$('home').hidden=false;$('bar').hidden=false;(mode==='class'?renderSheet:render)();window.scrollTo(0,0)};
+$('bA').onclick=()=>go('A');$('bB').onclick=()=>go('B');$('bC').onclick=()=>go('C');
+
+/* ---------- extra exercises (5-10) ---------- */
+const xLine=(n,i,t,inp)=>{let k=0;return adv(t).replace(/\{(.*?)\}/g,(m,a)=>inp?`<input type="text" id="x${n}-${i}-${k++}" autocomplete="off" spellcheck="false" style="width:${Math.max(6,a.split('|')[0].length*.75+2)}em;display:inline-block" aria-label="Exercise ${n} item ${i+1}">`:`<b>${a.split('|')[0]}</b>`)};
+const xIns=(n,i)=>[...document.querySelectorAll(`[id^="x${n}-${i}-"]`)];
+const xCards=()=>X[ver].ex.map(e=>`<section class="card"><h2><span class="n">${e.n}</span>${e.title}<span class="pts">/${e.pts}</span></h2>${e.box||e.box2?`<div class="text">${e.box2?`<b>${e.box2}</b><br>`:''}${e.box?adv(e.box):''}${e.groups?'<br><span class="adv">Time words</span> are in this colour.':''}</div>`:''}
+  ${e.items.map((t,i)=>(e.groups&&i%2===0?`<p class="grp">${HD[i/2]}</p>`:'')+`<div class="q"><div class="prompt">${i+1} ${xLine(e.n,i,t,true)}</div><div class="fb" id="fb-x${e.n}-${i}"></div></div>`).join('')}</section>`).join('');
+function xCheck(parts){let s=0;
+ X[ver].ex.forEach(e=>{let p=0;e.items.forEach((t,i)=>{const ans=[...t.matchAll(/\{(.*?)\}/g)].map(m=>m[1].split('|').map(a=>fix(norm(a))));const els=xIns(e.n,i);
+  const ok=ans.every((alts,k)=>alts.includes(fix(norm(els[k].value))));if(ok)p++;
+  if(mode==='class')els.forEach(x=>mk(x,ok));else setFb(`x${e.n}-${i}`,ok,ok?'Correct':xLine(e.n,i,t,false).replace(/ \([^)]*\)/,''))});
+  s+=p;parts.push(`Ex.${e.n} ${p}/${e.pts}`)});
+ return s}
+const xCount=()=>{let c=0;X[ver].ex.forEach(e=>e.items.forEach((_,i)=>{if(xIns(e.n,i).every(x=>x.value.trim()))c++}));return c};
+
+
+
+/* ---------- student: cards ---------- */
+function renderBook(){
+ const b=B[ver];const fb=id=>`<div class="fb" id="fb-${id}"></div>`;
+ let h=`<section class="card"><h2><span class="n">1</span>Listen and choose.<span class="pts">/5</span></h2><audio controls preload="auto" src="track02.mp3"></audio>`;
+ h+=b.e1.map((g,i)=>`<div class="q"><div class="stmt">${i+1} ${b.e1lab[i]}</div>${g.opts.map((o,k)=>`<label class="opt"><input type="radio" name="e1-${i}" value="${k}"><span>${o.t}</span></label>`).join('')}${fb('1-'+i)}</div>`).join('');
+ h+=`</section><section class="card"><h2><span class="n">2</span>Put the words in order to make questions and complete the answers.<span class="pts">/8</span></h2><div class="text">${b.e2intro}</div>`;
+ h+=b.e2.map((it,i)=>it.k==='q'?`<div class="q"><div class="prompt">Kate: <i>${it.words}</i></div><input type="text" id="e2-${i}" autocomplete="off" spellcheck="false" placeholder="Does … ?">${fb('2-'+i)}</div>`
+   :`<div class="q"><div class="prompt">${it.pre} <input type="text" id="e2-${i}" autocomplete="off" spellcheck="false" style="width:8em;display:inline-block" aria-label="Answer">${it.post}</div>${fb('2-'+i)}</div>`).join('');
+ h+=`<p class="note">${b.e2end}</p></section><section class="card"><h2><span class="n">3</span>Complete the riddle with the verbs from the box. Then choose the answer.<span class="pts">/5</span></h2><div class="text"><b>swim · jump · eat · live</b></div>`;
+ h+=b.e3.map((it,i)=>`<div class="q"><div class="prompt">${i+1} ${it.s.replace('{}',`<input type="text" id="e3-${i}" autocomplete="off" spellcheck="false" style="width:6em;display:inline-block" aria-label="Riddle ${i+1}">`)}</div>${fb('3-'+i)}</div>`).join('');
+ h+=`<div class="q"><div class="stmt">5 They are…</div>${b.e3c.opts.map((o,k)=>`<label class="opt"><input type="radio" name="e3c" value="${k}"><span>${o.t}</span></label>`).join('')}${fb('3c')}</div></section>`;
+ h+=`<section class="card"><h2><span class="n">4</span>Read the fact file and write about the emperor penguin.<span class="pts">/10</span></h2>
+  <div class="text"><b>Emperor penguin</b><br>${FACTS.map(f=>`${f[0]} <b>${f[1]}</b>`).join(' · ')}</div>
+  <p class="prompt">The emperor penguin is the largest penguin of all. It doesn’t live in water, it lives …</p>
+  <textarea id="e4" rows="5" style="width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)" aria-label="Write about the emperor penguin"></textarea>${fb('4')}</section>`;
+ $('test').innerHTML=h+xCards();$('test').classList.remove('done','solved');
+ $('test').oninput=$('test').onchange=prog;$('test').onclick=null;prog();
+}
+
+/* ---------- class: on the real sheet ---------- */
+function renderSheetBook(){
+ const b=B[ver];let o='';
+ const op=(g,id)=>g.opts.map((x,k)=>`<button class="op" id="${id}-${k}" data-g="${id}" data-k="${k}" style="${at(x.x0-3,x.x1+3,g.top-2,15,H1)}" aria-label="${x.t}"></button>`).join('');
+ b.e1.forEach((g,i)=>{o+=op(g,'e1-'+i)});o+=op(b.e3c,'e3c');
+ b.e2.forEach((it,i)=>{o+=`<input class="ov" id="e2-${i}" autocomplete="off" spellcheck="false" style="${at(it.x0,it.x1,it.y-13,13,H1)}" aria-label="Exercise 2 item ${i+1}">`});
+ b.e3.forEach((it,i)=>{o+=`<input class="ov" id="e3-${i}" autocomplete="off" spellcheck="false" style="${at(it.x0,it.x1,it.y-13,13,H1)};text-align:center" aria-label="Riddle ${i+1}">`});
+ const f=b.e4.first,L=b.e4.lines;
+ o+=`<input class="ov" id="e4a" autocomplete="off" spellcheck="false" style="${at(f.x0,f.x1,f.y-14,14,H1)}" aria-label="Penguin text, first line">`;
+ o+=`<textarea class="ov ta" id="e4" spellcheck="false" style="${at(b.e4.x0,b.e4.x1,L[0]-17,L[3]-L[0]+19,H1)};line-height:${20/PW*100}cqw;resize:none;padding-top:.3cqw" aria-label="Penguin text"></textarea>`;
+ const ex=['',''],hs=X[ver].heights;
+ X[ver].pos.forEach(q=>{ex[q.p]+=`<input class="ov" id="${q.id}" autocomplete="off" spellcheck="false" style="${at(q.x0,q.x1,q.y-15,15,hs[q.p])};text-align:center" aria-label="${q.id}">`});
+ $('test').innerHTML=`<section class="card"><h2>Listening · Track 02</h2><audio controls preload="auto" src="track02.mp3"></audio><p class="small">Click on the words to circle them, and write on the lines.</p></section>
+  <div class="sheet" id="sh1"><img src="s/${ver}1.png" alt="Unit 2 Test ${ver}, page 1">${o}</div>`+ex.map((h,p)=>`<div class="sheet" id="sh${p+2}"><img src="s/${ver}${p+2}.png" alt="Unit 2 Test ${ver}, page ${p+2}">${h}</div>`).join('');
+ $('test').classList.remove('done','solved');
+ $('test').onclick=e=>{const t=e.target.closest('.op');if(!t)return;const g=t.dataset.g;pick[g]=pick[g]==+t.dataset.k?undefined:+t.dataset.k;
+  document.querySelectorAll(`[data-g="${g}"]`).forEach(x=>x.classList.toggle('on',+x.dataset.k===pick[g]));prog()};
+ $('test').oninput=prog;$('test').onchange=null;prog();
+}
+
+/* ---------- check ---------- */
+const sel=g=>mode==='class'?(pick[g]??-1):(()=>{const c=document.querySelector(`[name="${g}"]:checked`);return c?+c.value:-1})();
+function progBook(){const b=B[ver];let n=0;
+ b.e1.forEach((_,i)=>{if(sel('e1-'+i)>=0)n++});if(sel('e3c')>=0)n++;
+ b.e2.forEach((it,i)=>{if($('e2-'+i).value.trim())n+=it.k==='q'?2:1});
+ b.e3.forEach((_,i)=>{if($('e3-'+i).value.trim())n++});
+ const t=norm(($('e4a')?.value||'')+' '+$('e4').value);n+=E4.filter(([r])=>r.test(fix(t))).length*2;
+ $('prog').textContent=`${n+xCount()} of ${X[ver].total} answered`}
+function setFb(id,ok,msg){const e=$('fb-'+id);e.className='fb '+(ok?'ok':'bad');e.innerHTML=(ok?'✓ ':'✗ ')+msg}
+const mk=(el,ok)=>el.classList.add(ok?'ok':'bad');
+function markOpt(g,grp,ok){if(mode!=='class')return;const s=sel(g);if(s<0)grp.opts.forEach((_,k)=>mk($(`${g}-${k}`),false));else mk($(`${g}-${s}`),ok)}
+function checkBook(){
+ const b=B[ver],cls=mode==='class';let s=0,parts=[],p=0;
+ b.e1.forEach((g,i)=>{const ok=sel('e1-'+i)===g.c;if(ok)p++;markOpt('e1-'+i,g,ok);if(!cls)setFb('1-'+i,ok,ok?'Correct':`Correct answer: ${g.opts[g.c].t}`)});s+=p;parts.push(`Ex.1 ${p}/5`);
+ p=0;b.e2.forEach((it,i)=>{const v=fix(norm($('e2-'+i).value));const ok=alts(it.a).includes(v);const pts=it.k==='q'?2:1;if(ok)p+=pts;cls?mk($('e2-'+i),ok):setFb('2-'+i,ok,ok?'Correct':it.a.split('|')[0])});s+=p;parts.push(`Ex.2 ${p}/8`);
+ p=0;b.e3.forEach((it,i)=>{const ok=norm($('e3-'+i).value)===it.a;if(ok)p++;cls?mk($('e3-'+i),ok):setFb('3-'+i,ok,ok?'Correct':it.s.replace('{}',`<b>${it.a}</b>`))});
+ {const ok=sel('e3c')===b.e3c.c;if(ok)p++;markOpt('e3c',b.e3c,ok);if(!cls)setFb('3c',ok,ok?'Correct':`They are ${b.e3c.opts[b.e3c.c].t}.`)}
+ s+=p;parts.push(`Ex.3 ${p}/5`);
+ {const t=fix(norm(($('e4a')?.value||'')+' '+$('e4').value));const got=E4.filter(([r])=>r.test(t));p=got.length*2;
+  const miss=E4.filter(([r])=>!r.test(t)).map(x=>x[1]);
+  if(cls){mk($('e4'),p===10);if($('e4a'))mk($('e4a'),p===10)}else setFb('4',p===10,p===10?'Correct':`${p}/10 · Missing: ${miss.join(', ')}. Model: It lives on land in Antarctica. It doesn’t eat fruit, it eats fish. It lives up to 20 years.`)}
+ s+=p;parts.push(`Ex.4 ${p}/10`);
+ s+=xCheck(parts);
+ $('test').classList.add('done');
+ const TT=X[ver].total,nm=mode==='student'?$('name').value.trim():'',mark=(s/TT*10).toFixed(1).replace('.',',');
+ $('sc').textContent=`${s} / ${TT}`;$('sc2').textContent=`Mark: ${mark} / 10`;$('who').textContent=`${nm?nm+' · ':''}Test ${ver} · ${parts.join(' · ')}`;
+ summary=`${nm} – Unit 2 Test ${ver} (5.º): ${s}/${TT} (${mark}) · ${parts.join(' · ')}`;
+ $('copy').hidden=mode!=='student';$('solv').hidden=!cls;$('solv').textContent='Show the correct answers';$('copied').textContent='';
+ $('result').hidden=false;$('bar').hidden=true;$('result').scrollIntoView({behavior:'smooth'});
+}
+
+const nPages=v=>X[v].heights.length+(v==='C'?0:1);
+function render(){if(ver!=='C')return renderBook();
+ $('test').innerHTML=`<section class="card"><h2>Listening · Track 02</h2><audio controls preload="auto" src="track02.mp3"></audio><p class="small">Listen and do exercise 1.</p></section>`+xCards();$('test').classList.remove('done','solved');$('test').oninput=prog;$('test').onclick=null;$('test').onchange=null;prog()}
+function renderSheet(){if(ver!=='C')return renderSheetBook();
+ const ex=X.C.heights.map(()=>''),hs=X.C.heights;
+ X.C.pos.forEach(q=>{ex[q.p]+=`<input class="ov" id="${q.id}" autocomplete="off" spellcheck="false" style="${at(q.x0,q.x1,q.y-15,15,hs[q.p])};text-align:center" aria-label="${q.id}">`});
+ $('test').innerHTML=`<section class="card"><h2>Listening · Track 02</h2><audio controls preload="auto" src="track02.mp3"></audio><p class="small">Listen and do exercise 1.</p></section>`+ex.map((h,p)=>`<div class="sheet" id="sh${p+1}"><img src="s/C${p+1}.png" alt="Unit 2 Test C, page ${p+1}">${h}</div>`).join('');
+ $('test').classList.remove('done','solved');$('test').onclick=null;$('test').oninput=prog;$('test').onchange=null;prog()}
+function prog(){if(ver!=='C')return progBook();$('prog').textContent=`${xCount()} of ${X.C.total} answered`}
+function check(){if(ver!=='C')return checkBook();
+ const parts=[],s=xCheck(parts),cls=mode==='class';$('test').classList.add('done');
+ const TT=X.C.total,nm=mode==='student'?$('name').value.trim():'',mark=(s/TT*10).toFixed(1).replace('.',',');
+ $('sc').textContent=`${s} / ${TT}`;$('sc2').textContent=`Mark: ${mark} / 10`;$('who').textContent=`${nm?nm+' · ':''}Test C (adapted) · ${parts.join(' · ')}`;
+ summary=`${nm} – Unit 2 Test C adapted (5.º): ${s}/${TT} (${mark}) · ${parts.join(' · ')}`;
+ $('copy').hidden=mode!=='student';$('solv').hidden=!cls;$('solv').textContent='Show the correct answers';$('copied').textContent='';
+ $('result').hidden=false;$('bar').hidden=true;$('result').scrollIntoView({behavior:'smooth'})}
+function toggleSolved(){const on=!$('test').classList.contains('solved');$('test').classList.toggle('solved',on);
+ [...document.querySelectorAll('.sheet')].forEach((sh,i)=>{sh.querySelector('img').src=`${on?'k':'s'}/${ver}${i+1}.png`});
+ $('solv').textContent=on?'Show our answers':'Show the correct answers'}
+
+/* ---------- answer key ---------- */
+function showKey(){
+ $('start').hidden=true;$('home').hidden=false;$('bar').hidden=true;$('h1').textContent='Unit 2 · Answer key';$('hp').textContent=`Steps into English 5 · ${X.A.total} points each test`;
+ $('test').innerHTML=`<section class="card"><div class="ab" style="margin-bottom:14px"><button id="kA" aria-pressed="true">Test A</button><button id="kB" aria-pressed="false">Test B</button><button id="kC" aria-pressed="false">Test C · adapted</button></div><div id="kimg"></div>
+  <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:500">Audioscript · Track 02</summary><audio controls preload="none" src="track02.mp3"></audio><p>${SCRIPT}</p></details></section>`;
+ const show=v=>{['A','B','C'].forEach(x=>$('k'+x).setAttribute('aria-pressed',v===x));
+  $('kimg').innerHTML=Array.from({length:nPages(v)},(_,i)=>i+1).map(p=>`<img class="kimg" src="k/${v}${p}.png" alt="Unit 2 Test ${v} corrected, page ${p}">`).join('')};
+ $('kA').onclick=()=>show('A');$('kB').onclick=()=>show('B');$('kC').onclick=()=>show('C');show('A');window.scrollTo(0,0);
+}
+
+$('send').onclick=check;$('solv').onclick=toggleSolved;
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(summary);$('copied').textContent='Copied.'}catch(e){$('copied').textContent=summary}};
+const reset=()=>{ver=null;mode=null;$('h1').textContent='Unit 2 Test · Animals everywhere';$('hp').textContent=`Steps into English 5 · Test A and Test B · ${X.A.total} points`;
+ $('result').hidden=true;$('test').innerHTML='';$('start').hidden=false;$('setup').hidden=true;$('home').hidden=true;$('bar').hidden=true;$('name').value='';
+ document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-pressed',false));window.scrollTo(0,0)};
+$('again').onclick=reset;$('home').onclick=reset;
+}
+
+</script>
+</body>
+</html>
