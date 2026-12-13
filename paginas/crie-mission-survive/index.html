@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ready for the CRIE</title>
+<meta name="claude:search" content="An interactive English website for primary pupils preparing for a week-long English immersion stay at a rural school camp with a survival academy theme. Each pupil creates a survivor passport with their name and avatar, learns illustrated vocabulary with Spanish translation, written pronunciation and audio, practises dialogues starring themselves, and earns badges in self-correcting quizzes. Adventure look with forest, mountains, campfire and compass.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800;900&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6efdf,#0e1f18);--paper:light-dark(#fffaf0,#16302a);--ink:light-dark(#1f2a22,#f3ecdc);--soft:light-dark(#5d6656,#b9c4b2);
+--forest:#1d4d3a;--forest2:light-dark(#e4ecd9,#1b3a30);--fire:#f26b38;--sun:#ffc23d;--teal:#1f8a8a;--line:light-dark(#e2d7bf,#2d4a3f);
+--ok:light-dark(#1d8a4e,#55d68f);--bad:light-dark(#c93a2a,#ff7b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0 0 .4em;letter-spacing:.3px}
+h1{font-size:clamp(40px,7vw,64px)}h2{font-size:clamp(30px,4.6vw,44px)}h3{font-size:24px}
+p{margin:0 0 1em}
+button,select,input{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px;font-weight:800;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.e{font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;font-weight:400;line-height:1}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.fire{background:var(--fire);color:#fff}.fire:hover{filter:brightness(1.07)}
+.sunb{background:var(--sun);color:#1f2a22}
+.soft{background:var(--forest2);color:var(--ink)}
+nav{position:sticky;top:0;z-index:20;background:var(--forest);color:#fff;box-shadow:0 2px 0 #0003}
+nav .wrap{display:flex;gap:4px;align-items:center;overflow-x:auto;padding:8px max(5vw,16px)}
+nav .brand{font-family:"Lilita One";font-size:22px;margin-right:auto;white-space:nowrap;padding-right:10px;color:var(--sun)}
+nav a{color:#fff;text-decoration:none;font-weight:800;padding:10px 12px;border-radius:12px;white-space:nowrap;flex:none}
+nav a[aria-current]{background:var(--sun);color:#1f2a22}
+#who{flex:none;display:flex;align-items:center;gap:8px;background:#ffffff1f;color:#fff;border-radius:999px;padding:4px 14px 4px 6px;margin-left:6px;min-height:44px}
+#who .e{font-size:26px}
+.view{display:none}.view.on{display:block}
+.hero{background:var(--forest);color:#fff;padding:0;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:center;padding:clamp(24px,4vw,48px) max(5vw,16px) 0}
+.stamp{display:inline-block;background:var(--fire);color:#fff;font-family:"Lilita One";font-size:clamp(18px,2.4vw,22px);padding:6px 14px;border-radius:10px;transform:rotate(-3deg);margin-bottom:14px}
+.hero h1{color:#fff}.hero h1 b{color:var(--sun);font-weight:400;display:block}
+.hero p{font-size:19px;max-width:32em;color:#e3efe4}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:780px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.go{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 28px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:14px;min-height:48px;padding:8px 20px;font-weight:900;text-decoration:none;font-size:18px}
+.els{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:8px 0}
+.el{background:var(--c);color:#fff;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:4px;position:relative;overflow:hidden}
+.el .e{font-size:40px;position:absolute;right:10px;top:10px;opacity:.9}
+.el span{font-family:"Lilita One";font-size:30px;line-height:1}
+.el small{font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.step{background:var(--paper);border:3px solid var(--line);border-radius:22px;padding:18px;text-decoration:none;color:inherit;display:flex;gap:14px;align-items:flex-start}
+.step:hover{border-color:var(--fire)}
+.step .e{font-size:42px}
+.step strong{font-family:"Lilita One";font-weight:400;font-size:24px;display:block}
+.prog{height:16px;border-radius:9px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--fire);width:0;transition:width .4s}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.chips button{background:var(--paper);border:2px solid var(--line);display:flex;gap:6px;align-items:center}
+.chips button[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fff}
+.chips .e{font-size:20px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.wc{background:var(--paper);border:3px solid var(--line);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:6px;position:relative}
+.wc.known{border-color:var(--ok)}
+.pic{height:120px;border-radius:18px;display:grid;place-items:center;background:var(--pc,#e8f1e1);font-size:64px;margin-bottom:6px}
+.pic svg{width:96px;height:96px}
+.wc .en{font-family:"Lilita One";font-size:28px;line-height:1.05}
+.ph{color:var(--teal);font-weight:900;font-size:16px}
+:root[data-theme=dark] .ph{color:#6fd6d6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ph{color:#6fd6d6}}
+.es{color:var(--fire);font-weight:900}
+body.hidees .es{filter:blur(6px);cursor:pointer}
+.ex{color:var(--soft);font-size:15px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.say{background:var(--sun);color:#1f2a22;min-height:40px;padding:6px 12px;border-radius:12px;font-size:15px}
+.slow{background:var(--forest2);min-height:40px;padding:6px 12px;border-radius:12px;font-size:15px}
+.know{margin-left:auto;background:var(--forest2);min-height:40px;padding:6px 12px;border-radius:12px;font-size:15px}
+.wc.known .know{background:var(--ok);color:#fff}
+.one{max-width:520px;margin:0 auto}
+.one .wc{padding:24px}.one .pic{height:220px;font-size:120px}.one .pic svg{width:170px;height:170px}.one .wc .en{font-size:44px}
+.nav1{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.hint{background:var(--forest2);border-radius:16px;padding:12px 16px;margin-bottom:16px;font-size:15px}
+.tbl{overflow-x:auto;border-radius:18px;border:3px solid var(--line);background:var(--paper)}
+table{border-collapse:collapse;width:100%}
+td,th{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{background:var(--forest2);font-weight:900}
+tr:last-child td{border-bottom:0}
+.dl{display:grid;gap:10px;max-width:780px}
+.line{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:3px solid var(--line);border-radius:18px;padding:10px 12px}
+.line.me{margin-left:clamp(0px,6vw,60px);background:#fff3d6;border-color:var(--sun);color:#1f2a22}
+.line span{flex:1}
+.line .who{font-weight:900;color:var(--teal);flex:none;min-width:5.5em}
+.line.me .who{color:#b8461c}
+.line.hid span{color:transparent;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 12px);border-radius:6px;user-select:none}
+.line.hid span:hover{color:inherit;background:none}
+.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:24px}
+.tcard{background:var(--paper);border:3px solid var(--line);border-radius:22px;padding:16px;text-align:left;font-weight:400;display:flex;gap:12px;align-items:flex-start}
+.tcard .e{font-size:38px}
+.tcard b{font-family:"Lilita One";font-weight:400;font-size:22px;display:block}
+.tcard .sc{color:var(--fire);font-weight:900}
+.tcard.won{border-color:var(--ok)}
+.tcard[aria-pressed=true]{border-color:var(--fire)}
+.quiz{background:var(--paper);border:3px solid var(--line);border-radius:26px;padding:clamp(16px,3vw,32px)}
+.q{font-family:"Lilita One";font-size:clamp(24px,3.6vw,34px);line-height:1.15;margin-bottom:16px}
+.qpic{height:170px;border-radius:20px;display:grid;place-items:center;font-size:96px;margin-bottom:16px;background:var(--pc,#e8f1e1);max-width:340px}
+.qpic svg{width:130px;height:130px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.opts button{background:var(--forest2);text-align:left;font-weight:800;padding:12px 16px}
+.opts button.ok{background:var(--ok);color:#fff}.opts button.no{background:var(--bad);color:#fff}
+.fb{min-height:1.6em;margin:14px 0 0;font-weight:900}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.meta{display:flex;justify-content:space-between;gap:12px;color:var(--soft);font-weight:800;margin-bottom:10px;flex-wrap:wrap}
+.gap select{border:2px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--bg);color:var(--ink);min-height:40px}
+.gap select.ok{border-color:var(--ok)}.gap select.no{border-color:var(--bad)}
+.gap p{margin:0 0 10px}
+.res{text-align:center;padding:12px 0}
+.res .n{font-family:"Lilita One";font-size:80px;color:var(--fire);line-height:1}
+.badge{display:inline-block;background:var(--sun);color:#1f2a22;border-radius:999px;padding:6px 16px;font-weight:900;margin:8px 0 16px}
+.review{text-align:left;margin:12px auto 0;max-width:620px;color:var(--soft)}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.match button{background:var(--forest2);font-weight:800}
+.match button.sel{background:var(--sun);color:#1f2a22}.match button.done{background:var(--ok);color:#fff;opacity:.75}.match button.wr{background:var(--bad);color:#fff}
+.pass{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:720px){.pass{grid-template-columns:minmax(0,1fr)}}
+.idc{background:var(--forest);color:#fff;border-radius:26px;padding:22px;position:relative;overflow:hidden}
+.idc .av{font-size:90px;background:#ffffff22;border-radius:50%;width:140px;height:140px;display:grid;place-items:center;margin:4px auto 12px}
+.idc h3{text-align:center;color:var(--sun);font-size:34px;margin:0}
+.idc p{text-align:center;margin:4px 0 0;color:#dcebdc}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.bdg{background:var(--paper);border:3px dashed var(--line);border-radius:20px;padding:14px;text-align:center}
+.bdg .e{font-size:44px;filter:grayscale(1);opacity:.35}
+.bdg.won{border-style:solid;border-color:var(--sun)}.bdg.won .e{filter:none;opacity:1}
+.bdg b{display:block;font-size:15px;margin-top:6px}
+.bdg small{color:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.stat{background:var(--paper);border:3px solid var(--line);border-radius:20px;padding:14px}
+.stat b{font-family:"Lilita One";font-weight:400;font-size:44px;color:var(--fire);display:block;line-height:1}
+.dlg{position:fixed;inset:0;z-index:50;background:#0b1a13cc;display:none;place-items:center;padding:16px;overflow:auto}
+.dlg.on{display:grid}
+.box{background:var(--paper);color:var(--ink);border-radius:28px;padding:clamp(18px,4vw,32px);width:min(560px,100%);border:4px solid var(--sun)}
+.box input{width:100%;border:3px solid var(--line);border-radius:14px;padding:12px;background:var(--bg);color:var(--ink);font-size:20px;font-weight:800}
+.avs{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin:10px 0 18px}
+.avs button{font-size:36px;background:var(--forest2);min-height:64px;border:3px solid transparent}
+.avs button[aria-pressed=true]{border-color:var(--fire);background:#ffe2d4}
+.saved{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}
+.saved button{background:var(--forest2);display:flex;align-items:center;gap:6px}
+footer{background:var(--forest);color:#dcebdc;font-size:15px}
+.muted{color:var(--soft)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap" id="nav">
+<span class="brand">Mission: Survive!</span>
+<a href="#home">Home</a><a href="#vocabulary">Vocabulary</a><a href="#phrases">Phrases</a><a href="#dialogues">Dialogues</a><a href="#tests">Missions</a><a href="#passport">My passport</a>
+<button id="who" aria-label="Change survivor"><span class="e" id="whoAv">🦊</span><span id="whoName">Who are you?</span></button>
+</div></nav>
+
+<section class="view" id="v-home">
+<div class="band hero"><div class="wrap">
+<div>
+<span class="stamp">CRIE de Almazán 2026/27</span>
+<h1>Mission: Survive! <b id="heroName">Welcome to the Survival Academy</b></h1>
+<p>From Monday afternoon to Friday morning, the CRIE becomes a Survival Academy and everything happens in English. Learn the words, practise the conversations and complete the missions. Remember the rule: don't leave anyone behind!</p>
+<div class="go"><a class="btn fire" href="#vocabulary">Start learning</a><a class="btn sunb" href="#tests">Play the missions</a></div>
+</div>
+<svg viewBox="0 0 620 420" role="img" aria-label="Two survivors with a backpack and a compass by a campfire, with mountains, forest and a river">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb36b"/><stop offset=".6" stop-color="#ffd9a0"/><stop offset="1" stop-color="#fff0cf"/></linearGradient>
+<linearGradient id="riv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a86b8"/><stop offset="1" stop-color="#5cc0e6"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffd36b" stop-opacity=".9"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient></defs>
+<rect width="620" height="420" rx="30" fill="url(#sky)"/>
+<circle cx="470" cy="110" r="46" fill="#fff4c9"/>
+<path d="M0 230 L90 120 L160 200 L250 90 L350 210 L430 140 L520 220 L620 150 V420 H0Z" fill="#9fb3a6"/>
+<path d="M250 90 L285 132 L268 128 L250 145 L236 125 L220 128Z" fill="#fff"/>
+<path d="M0 270 Q150 200 300 250 T620 235 V420 H0Z" fill="#4f8a5b"/>
+<g fill="#1d4d3a"><path d="M30 270 l22 -70 l22 70z"/><path d="M60 280 l26 -84 l26 84z"/><path d="M520 262 l24 -78 l24 78z"/><path d="M555 270 l20 -62 l20 62z"/><path d="M490 268 l18 -56 l18 56z"/></g>
+<path d="M0 300 Q160 270 320 296 T620 288 V420 H0Z" fill="#6fae5c"/>
+<path d="M0 350 Q180 320 330 345 T620 335 V420 H0Z" fill="url(#riv)"/>
+<path d="M50 372 h60 M200 360 h44 M400 368 h70 M520 352 h46" stroke="#d6f0ff" stroke-width="4" stroke-linecap="round"/>
+<circle cx="310" cy="300" r="70" fill="url(#glow)"/>
+<g><path d="M280 318 l60 -10 M282 308 l58 12" stroke="#6b3d1f" stroke-width="9" stroke-linecap="round"/>
+<path d="M310 310 C292 296 296 276 304 262 C306 276 314 278 314 266 C326 280 330 298 310 310Z" fill="#f26b38"/>
+<path d="M310 310 C302 302 304 292 309 284 C312 294 318 296 316 288 C322 298 320 306 310 310Z" fill="#ffc23d"/></g>
+<g><ellipse cx="200" cy="332" rx="30" ry="6" fill="#0003"/><rect x="186" y="270" width="30" height="46" rx="12" fill="#1f8a8a"/><circle cx="201" cy="252" r="16" fill="#e8b48a"/><path d="M185 248 q16 -22 32 0 q-16 -8 -32 0z" fill="#5a3214"/>
+<rect x="166" y="274" width="24" height="34" rx="8" fill="#f26b38"/><rect x="170" y="282" width="16" height="10" rx="3" fill="#c4521f"/>
+<rect x="190" y="314" width="9" height="18" fill="#2c3b33"/><rect x="204" y="314" width="9" height="18" fill="#2c3b33"/></g>
+<g><ellipse cx="420" cy="334" rx="30" ry="6" fill="#0003"/><rect x="406" y="272" width="30" height="46" rx="12" fill="#ffc23d"/><circle cx="421" cy="254" r="16" fill="#b9805a"/><path d="M404 252 q2 -24 34 -8 q-6 -14 -34 8z" fill="#2a1a10"/><path d="M436 250 q8 14 2 28" stroke="#2a1a10" stroke-width="6" fill="none" stroke-linecap="round"/>
+<g transform="translate(386 292)"><circle r="16" fill="#fff" stroke="#1d4d3a" stroke-width="4"/><path d="M0 -12 L4 0 L0 12 L-4 0Z" fill="#f26b38"/></g>
+<rect x="410" y="316" width="9" height="18" fill="#2c3b33"/><rect x="424" y="316" width="9" height="18" fill="#2c3b33"/></g>
+<g transform="translate(80 86)"><circle r="42" fill="#fff" stroke="#1d4d3a" stroke-width="5"/><path d="M0 -34 L9 0 L0 34 L-9 0Z" fill="#f26b38"/><path d="M0 0 L9 0 L0 34 L-9 0Z" fill="#1d4d3a"/><circle r="5" fill="#1f2a22"/>
+<g font-family="Lilita One,sans-serif" font-size="14" fill="#1d4d3a" text-anchor="middle"><text y="-46">N</text><text y="58">S</text><text x="54" y="5">E</text><text x="-54" y="5">W</text></g></g>
+<g transform="translate(520 300) rotate(4)"><rect x="-4" y="-10" width="6" height="60" fill="#6b3d1f"/><rect x="-60" y="-34" width="120" height="32" rx="6" fill="#fffaf0" stroke="#6b3d1f" stroke-width="3"/><text x="0" y="-12" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="15" fill="#1d4d3a">ALMAZÁN 3 km</text></g>
+</svg>
+</div></div>
+<div class="band"><div class="wrap">
+<h2>Your week: five elements, five missions</h2>
+<div class="els">
+<div class="el" style="--c:#d9532a"><span class="e">🔥</span><b>Monday</b><span>Fire</span><small>Arrival and welcome</small></div>
+<div class="el" style="--c:#8a5a32"><span class="e">🌍</span><b>Tuesday</b><span>Earth</span><small>Orientation with the compass</small></div>
+<div class="el" style="--c:#2a78b0"><span class="e">💧</span><b>Wednesday</b><span>Water</span><small>First aid and survival</small></div>
+<div class="el" style="--c:#3f8f8f"><span class="e">💨</span><b>Thursday</b><span>Air</span><small>Challenges and the farewell night</small></div>
+<div class="el" style="--c:#6a4fb3"><span class="e">✨</span><b>Friday</b><span>Ether</span><small>Last mission and home</small></div>
+</div>
+<p class="muted" style="font-size:14px">Day topics are a guide, based on the icons in the CRIE timetable.</p>
+<h2 style="margin-top:32px">Your training path</h2>
+<div class="steps">
+<a class="step" href="#vocabulary"><span class="e">🎒</span><span><strong>1. Vocabulary</strong>About 130 words with a picture, the Spanish meaning, how to say it and audio.</span></a>
+<a class="step" href="#phrases"><span class="e">💬</span><span><strong>2. Phrases</strong>Survival phrases and the instructions the CRIE teachers use.</span></a>
+<a class="step" href="#dialogues"><span class="e">🎭</span><span><strong>3. Dialogues</strong>Eleven conversations, and you are in them!</span></a>
+<a class="step" href="#tests"><span class="e">🏅</span><span><strong>4. Missions</strong>Ten quizzes. Score 70% or more to win a badge.</span></a>
+</div>
+<h3 style="margin-top:28px" id="progTitle">My progress</h3>
+<div class="prog"><i id="homeBar"></i></div>
+<p class="muted" id="homeTxt" style="margin-top:8px"></p>
+</div></div>
+</section>
+
+<section class="view" id="v-vocabulary"><div class="band"><div class="wrap">
+<h2>Vocabulary</h2>
+<div class="hint"><b>How to read the pronunciation:</b> read it like Spanish. The syllable in CAPITALS is the strong one. Example: <span class="ph">SÚT-keis</span> = suitcase. Then press <b>Listen</b> to check!</div>
+<div class="chips" id="vtabs"></div>
+<div class="tools"><button class="soft" id="mode">One by one</button><button class="soft" id="hideEs">Hide Spanish</button><button class="soft" id="shuffle">Shuffle</button><span class="muted" id="vcount"></span></div>
+<div id="cards"></div>
+</div></div></section>
+
+<section class="view" id="v-phrases"><div class="band"><div class="wrap">
+<h2>Survival phrases</h2>
+<p>At the CRIE the teachers speak only English. These phrases help you every day.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>When you need to…</th><th>Say…</th><th>En español</th><th></th></tr></thead><tbody id="ph"></tbody></table></div>
+<h3 style="margin-top:32px">Instructions you will hear</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>They say…</th><th>It means…</th><th></th></tr></thead><tbody id="ins"></tbody></table></div>
+</div></div></section>
+
+<section class="view" id="v-dialogues"><div class="band"><div class="wrap">
+<h2>Dialogues</h2>
+<p id="dIntro">Your lines are in yellow. Listen, read with a partner, then hide a part and say it from memory.</p>
+<div class="chips" id="dtabs"></div>
+<div class="tools"><button class="fire" id="playAll">Listen to the dialogue</button><button class="soft" id="hideMe">Hide my lines</button><button class="soft" id="hideOther">Hide the other part</button></div>
+<h3 id="dTitle"></h3>
+<div class="dl" id="dl"></div>
+</div></div></section>
+
+<section class="view" id="v-tests"><div class="band"><div class="wrap">
+<h2>Missions</h2>
+<p>Choose a mission. Score 70% or more to win its badge for your passport.</p>
+<div class="tests" id="tlist"></div>
+<div class="quiz" id="quiz"></div>
+</div></div></section>
+
+<section class="view" id="v-passport"><div class="band"><div class="wrap">
+<h2>My survivor passport</h2>
+<div class="pass">
+<div class="idc"><div class="av e" id="pAv">🦊</div><h3 id="pName"></h3><p>CRIE Survival Academy · 2026/27</p><p id="pRank"></p><div class="row" style="justify-content:center;margin-top:14px"><button class="sunb" id="pEdit">Change name or avatar</button></div></div>
+<div>
+<div class="stats"><div class="stat"><b id="sWords">0</b>words I know</div><div class="stat"><b id="sBadges">0</b>badges</div><div class="stat"><b id="sScore">0%</b>average score</div></div>
+<h3>My badges</h3>
+<div class="badges" id="badges"></div>
+</div></div>
+<h3 style="margin-top:32px">Survivors on this computer</h3>
+<div class="tbl"><table><thead><tr><th>Survivor</th><th>Words</th><th>Badges</th><th>Average</th></tr></thead><tbody id="board"></tbody></table></div>
+</div></div></section>
+
+<footer class="band"><div class="wrap">Mission: Survive! · English practice for 5th and 6th grade before the immersion week at the CRIE de Almazán, 2026/2027. Names and scores are saved only on this computer.</div></footer>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="box">
+<h2 id="dlgT">Create your survivor passport</h2>
+<div id="savedWrap"><p class="muted" style="margin:0">Already a survivor? Choose your name:</p><div class="saved" id="saved"></div></div>
+<label for="nm"><b>What's your name?</b></label>
+<input id="nm" maxlength="20" autocomplete="off" placeholder="Write your name">
+<p style="margin:14px 0 0"><b>Choose your survival animal:</b></p>
+<div class="avs" id="avs"></div>
+<div class="row"><button class="fire" id="ok">I'm ready for the mission!</button><button class="soft" id="cancel">Close</button></div>
+<p class="fb no" id="nmErr"></p>
+</div></div>
+
+<script>
+{
+const SVG={
+whistle:'<svg viewBox="0 0 100 100"><path d="M18 46 h46 a18 18 0 1 1 -14 30 l-22 0 a10 10 0 0 1 -10 -10z" fill="#1f8a8a"/><circle cx="63" cy="62" r="9" fill="#145e5e"/><rect x="18" y="40" width="22" height="10" rx="3" fill="#145e5e"/><path d="M28 40 q-8 -22 12 -26" stroke="#f26b38" stroke-width="4" fill="none"/><path d="M84 30 l8 -8 M88 42 l10 -2 M78 22 l2 -10" stroke="#f26b38" stroke-width="4" stroke-linecap="round"/></svg>',
+towel:'<svg viewBox="0 0 100 100"><rect x="14" y="20" width="72" height="8" rx="4" fill="#8a5a32"/><path d="M22 26 h56 v54 q-28 8 -56 0z" fill="#2a86b8"/><path d="M22 66 h56 M22 72 h56" stroke="#fff" stroke-width="4"/><path d="M40 26 v58" stroke="#1d6c96" stroke-width="3"/></svg>',
+tray:'<svg viewBox="0 0 100 100"><path d="M8 58 h84 l-8 16 h-68z" fill="#f26b38"/><circle cx="34" cy="48" r="14" fill="#fff" stroke="#ccc" stroke-width="2"/><circle cx="34" cy="46" r="7" fill="#ffc23d"/><rect x="58" y="32" width="14" height="24" rx="3" fill="#bfe3f5" stroke="#8ab" stroke-width="2"/><rect x="78" y="40" width="4" height="18" fill="#999"/></svg>',
+bunk:'<svg viewBox="0 0 100 100"><rect x="12" y="10" width="6" height="84" fill="#8a5a32"/><rect x="82" y="10" width="6" height="84" fill="#8a5a32"/><rect x="18" y="36" width="64" height="8" fill="#8a5a32"/><rect x="18" y="78" width="64" height="8" fill="#8a5a32"/><rect x="18" y="26" width="64" height="10" rx="3" fill="#2a86b8"/><rect x="20" y="20" width="16" height="8" rx="3" fill="#fff"/><rect x="18" y="68" width="64" height="10" rx="3" fill="#f26b38"/><rect x="20" y="62" width="16" height="8" rx="3" fill="#fff"/><path d="M70 44 v34 M78 44 v34 M70 52 h8 M70 62 h8 M70 72 h8" stroke="#6b3d1f" stroke-width="2"/></svg>',
+bottle:'<svg viewBox="0 0 100 100"><rect x="40" y="10" width="20" height="12" rx="3" fill="#1d4d3a"/><path d="M36 24 h28 v8 q8 6 8 16 v38 a6 6 0 0 1 -6 6 h-32 a6 6 0 0 1 -6 -6 v-38 q0 -10 8 -16z" fill="#1f8a8a"/><rect x="28" y="50" width="44" height="22" fill="#ffc23d"/><path d="M40 60 q10 -8 20 0" stroke="#fff" stroke-width="3" fill="none"/></svg>',
+matches:'<svg viewBox="0 0 100 100"><rect x="14" y="54" width="72" height="34" rx="4" fill="#f26b38"/><rect x="20" y="60" width="60" height="22" rx="3" fill="#ffc23d"/><path d="M34 54 L56 18 M46 54 L66 22" stroke="#e8c79b" stroke-width="5" stroke-linecap="round"/><circle cx="57" cy="16" r="6" fill="#c9302c"/><circle cx="67" cy="20" r="6" fill="#c9302c"/></svg>',
+blanket:'<svg viewBox="0 0 100 100"><path d="M14 30 q36 -10 72 0 v50 q-36 10 -72 0z" fill="#c9302c"/><path d="M14 46 q36 -10 72 0 M14 62 q36 -10 72 0 M38 24 v62 M62 24 v62" stroke="#ffc23d" stroke-width="4" fill="none"/></svg>',
+ether:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="#6a4fb3"/><path d="M50 22 l6 20 l20 8 l-20 8 l-6 20 l-6 -20 l-20 -8 l20 -8z" fill="#fff4c9"/><circle cx="78" cy="22" r="4" fill="#ffc23d"/><circle cx="20" cy="78" r="3" fill="#ffc23d"/></svg>'};
+const DIR=d=>{const a={N:0,E:90,S:180,W:270}[d];return `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#fff" stroke="#1d4d3a" stroke-width="5"/><g transform="rotate(${a} 50 50)"><path d="M50 16 L60 50 L40 50Z" fill="#f26b38"/><path d="M50 84 L60 50 L40 50Z" fill="#c9d4c4"/></g><g font-family="Lilita One,sans-serif" font-size="13" text-anchor="middle" fill="#1d4d3a"><text x="50" y="9">N</text><text x="50" y="99">S</text><text x="96" y="54">E</text><text x="4" y="54">W</text></g></svg>`};
+const PREP=k=>{const box='<rect x="38" y="44" width="30" height="34" rx="4" fill="#8a5a32"/>';const b=(x,y)=>`<circle cx="${x}" cy="${y}" r="11" fill="#f26b38"/>`;
+const m={next:box+b(84,67),behind:b(62,46)+box,front:box+b(53,74),between:'<rect x="8" y="44" width="26" height="34" rx="4" fill="#8a5a32"/><rect x="66" y="44" width="26" height="34" rx="4" fill="#8a5a32"/>'+b(50,67),opposite:'<rect x="8" y="10" width="84" height="20" fill="#9fb3a6"/><rect x="8" y="70" width="84" height="20" fill="#9fb3a6"/><rect x="0" y="40" width="100" height="20" fill="#555"/><path d="M10 50 h12 M34 50 h12 M58 50 h12 M82 50 h12" stroke="#fff" stroke-width="3"/><rect x="20" y="4" width="20" height="26" fill="#f26b38"/><rect x="58" y="70" width="22" height="24" fill="#1f8a8a"/>'};
+return `<svg viewBox="0 0 100 100"><rect x="0" y="78" width="100" height="6" fill="#6fae5c"/>${m[k]}</svg>`};
+const COL=['#ffe1d3','#e1efd6','#d6ecf6','#fff0c4','#ece1f7','#dff2ee'];
+// [english, spanish, pronunciation, picture, example]
+const V={
+"Arriving|🧳":[["suitcase","maleta","SÚT-keis","🧳","My suitcase is blue."],["backpack","mochila","BÁK-pak","🎒","Put your backpack on the bus."],["sheets","sábanas","shiits","🛏️","Bring your own sheets and pillowcase."],["bedroom","habitación","BÉD-rum","🚪","Our bedroom is on the first floor."],["bunk bed","litera","BANK bed","svg:bunk","I want the top bunk!"],["roommate","compañero de habitación","RÚM-meit","👫","My roommates are Lucía and Ana."],["key","llave","kii","🔑","Here is your key."],["locker","taquilla","LÓ-ker","🗄️","Keep your things in the locker."],["bathroom","baño","BÁZ-rum","🚽","The bathroom is next to the bedroom."],["shower","ducha","SHÁU-er","🚿","Have a shower before dinner."],["towel","toalla","TÁU-el","svg:towel","Where is my towel?"],["toothbrush","cepillo de dientes","TÚZ-brash","🪥","I forgot my toothbrush."],["upstairs","arriba","ap-STÉERS","⬆️","Our bedroom is upstairs."],["downstairs","abajo","daun-STÉERS","⬇️","The dining room is downstairs."],["rules","normas","ruuls","📜","Listen to the house rules."]],
+"My day|⏰":[["wake up","despertarse","uéik AP","⏰","We wake up at 8 o'clock."],["get up","levantarse","guet AP","🙆","Get up, it's time for breakfast!"],["get dressed","vestirse","guet DREST","👕","Get dressed quickly."],["brush my teeth","lavarme los dientes","brash mai TIIZ","🪥","I brush my teeth after breakfast."],["make the bed","hacer la cama","meik de BED","🛏️","Please make your bed."],["tidy the room","ordenar la habitación","TÁI-di de RUM","🧹","Tidy your room before the inspection."],["timetable","horario","TÁIM-tei-bol","🗓️","Look at the timetable on the wall."],["workshop","taller","UÉRK-shop","🛠️","We have a robotics workshop at 10."],["free time","tiempo libre","frii TÁIM","🎲","In my free time I play cards."],["meeting point","punto de encuentro","MÍ-ting point","📍","The meeting point is the main door."],["lights out","hora de apagar las luces","laits ÁUT","🌙","Lights out at 11 o'clock!"],["go to bed","irse a la cama","gou tu BED","😴","I go to bed at eleven o'clock."],["late","tarde","leit","⌛","Don't be late!"],["on time","puntual","on TÁIM","⏱️","Be on time, please."]],
+"Dining room|🍽️":[["dining room","comedor","DÁI-ning rum","🍽️","Let's go to the dining room."],["breakfast","desayuno","BRÉK-fast","🥣","Breakfast is at 9 o'clock."],["lunch","comida","lanch","🍝","Lunch is at 1 o'clock."],["dinner","cena","DÍ-ner","🍲","Dinner is at half past eight."],["snack","merienda","snak","🍪","We have a snack at 5."],["tray","bandeja","trei","svg:tray","Take a tray, please."],["glass","vaso","glaas","🥛","Can I have a glass of water?"],["knife","cuchillo","naif","🔪","Use your knife and fork."],["fork","tenedor","fork","🍴","I need a fork."],["spoon","cuchara","spuun","🥄","I need a spoon for my soup."],["napkin","servilleta","NÁP-kin","🧻","Here's a napkin."],["dessert","postre","di-SÉRT","🍰","What's for dessert?"],["hungry","con hambre","JÁN-gri","😋","I'm really hungry!"],["allergic to","alérgico a","a-LÉR-yik tu","🥜","I'm allergic to nuts."],["table leader","responsable de mesa","TÉI-bol LÍI-der","🧑‍🍳","Today I'm the table leader."]],
+"Activities|🗺️":[["team","equipo","tiim","👥","We are in the green team."],["treasure hunt","búsqueda del tesoro","TRÉ-shur jant","💎","The treasure hunt starts at 4."],["map","mapa","map","🗺️","Look at the map."],["hike","excursión a pie","jaik","🥾","We go on a hike by the river."],["river","río","RÍ-ver","🏞️","Almazán has a big river: the Duero."],["bridge","puente","brich","🌉","Cross the bridge."],["forest","bosque","FÓ-rest","🌲","There are lots of trees in the forest."],["robotics","robótica","rou-BÓ-tiks","🤖","I built a robot in robotics."],["arts and crafts","manualidades","arts and KRAFTS","🎨","I love arts and crafts."],["film","película","film","🎬","We watch a film in English."],["play","obra de teatro","plei","🎭","We perform a play on Thursday."],["costume","disfraz","KÓS-tium","🦸","My costume is a superhero."],["party","fiesta","PÁR-ti","🎉","The farewell party is on Thursday."],["win","ganar","uin","🏆","Our team wins!"],["It's your turn","te toca","its ior TERN","👉","It's your turn now."]],
+"Mission|🎯":[["mission","misión","MÍ-shon","🎯","Our mission is to survive together."],["survival","supervivencia","ser-VÁI-val","🏕️","Welcome to the CRIE Survival Academy!"],["challenge","reto","CHÁ-lench","🧗","Today's challenge is very difficult."],["clue","pista","cluu","🔍","Find the next clue!"],["fire","fuego","FÁI-er","🔥","Monday is the day of fire."],["earth","tierra","erz","🌍","Tuesday is the day of earth."],["water","agua","UÓ-ter","💧","Wednesday is the day of water."],["air","aire","eer","💨","Thursday is the day of air."],["ether","éter","Í-zer","svg:ether","Ether is the fifth element."],["work as a team","trabajar en equipo","uerk as a TIIM","🤝","We work as a team."],["help each other","ayudarse","jelp iich Á-der","🫂","Let's help each other!"],["Don't leave anyone behind!","¡No dejes a nadie atrás!","dount liiv É-ni-uan bi-JÁIND","🧑‍🤝‍🧑","Wait for Ana. Don't leave anyone behind!"],["solve a problem","resolver un problema","solv a PRÓ-blem","🧩","We solved the problem together."],["make a decision","tomar una decisión","meik a di-SÍ-shon","🤔","Our team has to make a decision."]],
+"Survival kit|🔦":[["survival kit","kit de supervivencia","ser-VÁI-val kit","🧰","We put the torch in the survival kit."],["torch","linterna","torch","🔦","Switch on your torch, it's dark!"],["batteries","pilas","BÁ-te-ris","🔋","The torch needs new batteries."],["compass","brújula","KÁM-pas","🧭","The compass points north."],["whistle","silbato","UÍ-sel","svg:whistle","Blow the whistle if you need help."],["first aid kit","botiquín","ferst EID kit","⛑️","The first aid kit has plasters."],["water bottle","cantimplora","UÓ-ter BÓ-tel","svg:bottle","Fill your water bottle."],["radio","radio","RÉI-dio","📻","Listen to the news on the radio."],["candle","vela","KÁN-del","🕯️","Light the candle carefully."],["matches","cerillas","MÁ-chis","svg:matches","Only adults use matches."],["tinned food","comida en lata","tind FUUD","🥫","Tinned food lasts a long time."],["blanket","manta","BLÁN-ket","svg:blanket","A blanket keeps you warm."],["rope","cuerda","roup","🪢","Tie the rope to the tree."],["mug","taza","mag","☕","Have a mug of hot milk."],["gloves","guantes","glavs","🧤","Put on your gloves, it's cold."]],
+"Orientation|🧭":[["north","norte","norz","dir:N","The church is to the north."],["south","sur","sauz","dir:S","The market is to the south."],["east","este","iist","dir:E","The river is to the east."],["west","oeste","uest","dir:W","The park is to the west."],["turn left","gira a la izquierda","tern LEFT","⬅️","Turn left at the bridge."],["turn right","gira a la derecha","tern RAIT","➡️","Turn right at the church."],["go straight on","sigue recto","gou streit ON","⬆️","Go straight on for 50 metres."],["next to","al lado de","NEKST tu","prep:next","The ball is next to the box."],["behind","detrás de","bi-JÁIND","prep:behind","The ball is behind the box."],["in front of","delante de","in FRANT ov","prep:front","The ball is in front of the box."],["between","entre","bi-TUÍIN","prep:between","The ball is between the boxes."],["opposite","enfrente de","Ó-po-sit","prep:opposite","The shop is opposite the church."],["checkpoint","punto de control","CHÉK-point","🚩","Go to checkpoint number 3."],["get lost","perderse","guet LOST","😵‍💫","Stay together and don't get lost."]],
+"Natural risks|⚠️":[["risk","riesgo","risk","⚠️","Know the risks of your area."],["forest fire","incendio forestal","FÓ-rest FÁI-er","🔥🌲","In summer there can be forest fires."],["smoke","humo","smouk","🌫️","If you see smoke, tell an adult."],["flood","inundación","flad","🌊","The river can flood after heavy rain."],["storm","tormenta","storm","⛈️","There's a storm. Stay inside."],["strong wind","viento fuerte","strong UIND","🌬️","Strong winds can break branches."],["snow and ice","nieve y hielo","snou and AIS","❄️","Be careful with snow and ice on the road."],["heat wave","ola de calor","JIIT ueiv","☀️","Drink water during a heat wave."],["earthquake","terremoto","ÉRZ-kueik","🏚️","Drop, cover and hold on in an earthquake."],["landslide","desprendimiento de tierras","LÁND-slaid","⛰️","Stay away from landslide areas."],["emergency","emergencia","i-MÉR-yen-si","🚑","In an emergency, call 112."],["keep calm","mantener la calma","kiip KAALM","😌","Keep calm and tell an adult."],["safe","seguro","seif","🛡️","This place is safe."],["dangerous","peligroso","DÉIN-ye-ros","⛔","That place is dangerous."],["warning","aviso","UÓR-ning","📢","There's a weather warning today."]],
+"Feelings|😄":[["headache","dolor de cabeza","JÉ-deik","🤕","I've got a headache."],["stomach ache","dolor de tripa","STÁ-mak eik","😣","I've got a stomach ache."],["I feel sick","me encuentro mal","ai fiil SIK","🤢","I feel sick."],["cold","con frío","kould","🥶","I'm cold. Can I get my jumper?"],["tired","cansado","TÁI-erd","😫","I'm so tired after the hike."],["homesick","echar de menos tu casa","JÓUM-sik","🏠","I'm a bit homesick."],["happy","feliz","JÁ-pi","😄","I'm happy at the CRIE."],["excited","emocionado","ek-SÁI-tid","🤩","I'm excited about the party!"],["nervous","nervioso","NÉR-vos","😬","I'm nervous about the play."],["scared","asustado","skeerd","😱","I'm scared of the dark."],["bored","aburrido","bord","🥱","I'm not bored, it's fun!"],["plaster","tirita","PLÁS-ter","🩹","Can I have a plaster?"]]};
+const P=[["say you don't understand","Sorry, I don't understand.","Perdona, no entiendo."],["ask to repeat","Can you repeat that, please?","¿Puedes repetirlo, por favor?"],["ask to speak slowly","Can you speak more slowly, please?","¿Puedes hablar más despacio?"],["ask for a word","How do you say … in English?","¿Cómo se dice … en inglés?"],["ask what a word means","What does … mean?","¿Qué significa …?"],["ask for permission","Can I go to the toilet, please?","¿Puedo ir al baño?"],["ask for something","Can I have some water, please?","¿Me das agua, por favor?"],["ask for help","Can you help me, please?","¿Me ayudas, por favor?"],["say you lost something","I can't find my …","No encuentro mi …"],["ask where something is","Where is the …?","¿Dónde está …?"],["ask the time or the plan","What time is it? What's next?","¿Qué hora es? ¿Qué toca ahora?"],["say you are ready or finished","I'm ready! I've finished.","¡Estoy listo! He terminado."],["say sorry","I'm sorry. Excuse me.","Lo siento. Perdona."],["say thank you","Thank you very much!","¡Muchas gracias!"],["give your opinion","I think… I like… I don't like…","Creo que… Me gusta… No me gusta…"],["agree or disagree","Me too! Me neither. I don't agree.","¡Yo también! Yo tampoco. No estoy de acuerdo."]];
+const I=[["Line up, please!","Poneos en fila."],["Get into groups of four.","Haced grupos de cuatro."],["Hurry up!","¡Daos prisa!"],["Be quiet, please.","Silencio, por favor."],["Put on your coat.","Poneos el abrigo."],["Wash your hands.","Lavaos las manos."],["Pay attention.","Prestad atención."],["Stay together.","Permaneced juntos."],["Swap roles.","Cambiad los papeles."],["Well done! Good job!","¡Muy bien hecho!"]];
+// [title, when, me (character the pupil plays), lines]
+const D=[
+["Hello, CRIE!","Monday afternoon","Pablo",[["Teacher","Hello and welcome to the CRIE! My name is Sarah. What's your name?"],["Pablo","Hi! My name is Pablo."],["Teacher","Nice to meet you, Pablo. How old are you?"],["Pablo","I'm eleven years old."],["Teacher","Where are you from?"],["Pablo","I'm from Corullón, in León."],["Teacher","Great! That's far from here. How was the bus trip?"],["Pablo","It was very long, but fun."],["Teacher","What do you like doing in your free time?"],["Pablo","I like playing football and drawing."],["Teacher","Fantastic. Take your suitcase and follow me, please."]]],
+["Welcome to the Survival Academy!","Monday evening","Alba",[["Teacher","Welcome, survivors! This week the CRIE is a Survival Academy."],["Alba","Wow! What do we have to do?"],["Teacher","Every day you have a new mission. Monday is the day of fire."],["Alba","And tomorrow?"],["Teacher","Tomorrow is the day of earth. Then water, air and ether."],["Alba","Do we work alone?"],["Teacher","No! You work as a team. Remember our rule: don't leave anyone behind!"],["Alba","Cool! I'm ready for the mission."]]],
+["Our bedroom","Monday evening","Irene",[["Marta","Look! Our bedroom has got three bunk beds."],["Irene","Can I have the top bunk, please?"],["Marta","OK. I'll take the bottom one."],["Irene","Where can I put my clothes?"],["Marta","In the locker, next to the door."],["Irene","Oh no! I can't find my towel."],["Marta","Don't worry. I've got two. Here you are."],["Irene","Thank you! You're a great roommate."],["Marta","Come on, let's make the beds. The teacher checks the rooms at nine!"]]],
+["In the dining room","Lunch time","Hugo",[["Cook","Good afternoon! Here's your lunch."],["Hugo","Thank you. What's for lunch today?"],["Cook","Vegetable soup and chicken with chips."],["Hugo","Yummy! Can I have some bread, please?"],["Cook","Of course. Here you are."],["Hugo","Excuse me, does the soup have nuts? I'm allergic to nuts."],["Cook","No, it doesn't. It's safe for you."],["Hugo","Great. And what's for dessert?"],["Cook","Yoghurt or an apple."],["Hugo","An apple, please. Thank you!"]]],
+["I don't understand","In a workshop","Lucía",[["Teacher","OK, everybody. Now cut the paper and glue it on the card."],["Lucía","Sorry, I don't understand. Can you repeat that, please?"],["Teacher","Sure. First, cut the paper. Then, glue it on the card."],["Lucía","Ah, OK! How do you say tijeras in English?"],["Teacher","Scissors."],["Lucía","Can I have the scissors, please?"],["Teacher","Here you are. Good job, Lucía!"]]],
+["Packing the survival kit","Survival workshop","Inés",[["Teacher","You have a backpack. Choose five things for your survival kit."],["Marcos","We need a torch. It's dark at night."],["Inés","And a water bottle. Water is very important."],["Marcos","What about a whistle? We can blow it if we get lost."],["Inés","Good idea! Let's take the first aid kit too."],["Marcos","And the fifth thing? A compass or a blanket?"],["Inés","I think the compass. It helps us find the way."],["Marcos","OK, I agree. Our kit is ready!"]]],
+["Find the checkpoint","Orientation","Laura",[["Teacher","Here's your map and compass. Find checkpoint number 3."],["Hugo","Where's north?"],["Laura","Look at the compass. North is that way, near the church."],["Hugo","The map says: walk north for 50 metres."],["Laura","Then turn right at the bridge."],["Hugo","I can see a flag! It's behind the big tree."],["Laura","Checkpoint 3! Write down the clue."],["Hugo","Wait! Where's Pablo? Don't leave anyone behind!"],["Pablo","I'm here! Sorry, I was tying my shoes."]]],
+["I don't feel well","Any time","Daniel",[["Daniel","Excuse me, Jack. I don't feel very well."],["Teacher","Oh dear. What's the matter?"],["Daniel","I've got a stomach ache."],["Teacher","Since when?"],["Daniel","Since lunch."],["Teacher","OK. Sit down here and drink some water. I'm going to tell your teacher."],["Daniel","Thank you."],["Teacher","Are you better now?"],["Daniel","Yes, a little better, thanks."]]],
+["The treasure hunt","Afternoon challenge","Sara",[["Teacher","Ready, steady, go! Find the five clues!"],["Álex","Look at the map! The first clue is next to the big tree."],["Sara","Where is the big tree?"],["Álex","It's behind the house. Let's go!"],["Sara","I've got it! It says: Go to the bridge."],["Álex","Is it left or right?"],["Sara","Turn left and go straight on."],["Álex","Hurry up! The red team is behind us!"],["Sara","We've got all the clues. We win!"]]],
+["Our town and its risks","Presentation model","Student A",[["Student A","Hello! We are from Corullón, a village in El Bierzo, in León."],["Student B","Our village has mountains, forests and vineyards. It's beautiful!"],["Student A","But there are some risks. In summer, there can be forest fires."],["Student B","What can you do? Don't light fires. If you see smoke, call 1 1 2."],["Student A","In winter, there can be snow and ice on the roads, and storms."],["Student B","What can you do? Wear warm clothes and listen to the weather warnings."],["Student A","Rivers can also flood after heavy rain. Stay away from the river!"],["Student B","Know the risks, keep calm and help each other. Thank you for listening!"]]],
+["What was your favourite part?","Thursday night","Carla",[["Teacher","So, how was your week at the CRIE?"],["Carla","It was amazing!"],["Teacher","What was your favourite activity?"],["Carla","My favourite activity was the orientation challenge."],["Teacher","And what did you like the least?"],["Carla","Getting up early! I was always tired."],["Teacher","Ha ha! Did you speak a lot of English?"],["Carla","Yes, I did. At first I was nervous, but now I feel confident."],["Teacher","Well done. Are you excited about the party tonight?"],["Carla","Yes! I've got my costume ready."]]]];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const TOP=Object.keys(V).map(k=>({key:k,name:k.split('|')[0],icon:k.split('|')[1]}));
+const ALL=Object.values(V).flat();
+const picHTML=(p,i)=>{let inner;if(p.startsWith('svg:'))inner=SVG[p.slice(4)];else if(p.startsWith('dir:'))inner=DIR(p.slice(4));else if(p.startsWith('prep:'))inner=PREP(p.slice(5));else inner=`<span class="e">${p}</span>`;return `<div class="pic" style="--pc:${COL[i%COL.length]}" aria-hidden="true">${inner}</div>`};
+
+/* speech */
+let voice=null;
+const pickVoice=()=>{try{const vs=speechSynthesis.getVoices();voice=vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){}};
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+const speak=(t,rate=.9)=>new Promise(r=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/…/g,'something'));u.lang='en-GB';if(voice)u.voice=voice;u.rate=rate;u.onend=r;u.onerror=r;speechSynthesis.speak(u)}catch(e){r()}});
+const speakQ=(t)=>new Promise(r=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';if(voice)u.voice=voice;u.rate=.9;u.onend=r;u.onerror=r;speechSynthesis.speak(u)}catch(e){r()}});
+
+/* profiles */
+const AV=['🦊','🐺','🦉','🐻','🦅','🐗','🦌','🐿️','🦔','🐸','🦁','🐢'];
+const DB={load(){try{const d=JSON.parse(localStorage.getItem('crie-profiles')||'null');if(d&&d.list)return d}catch(e){}return{current:null,list:{}}},
+save(d){try{localStorage.setItem('crie-profiles',JSON.stringify(d))}catch(e){}}};
+let db=DB.load();
+const me=()=>db.current&&db.list[db.current]?db.list[db.current]:null;
+const myName=()=>me()?me().name:'';
+const guest={name:'',av:'🦊',scores:{},known:[]};
+const prof=()=>me()||guest;
+const legacy=(()=>{try{return JSON.parse(localStorage.getItem('crie-scores')||'null')}catch(e){return null}})();
+let pickAv=AV[0];
+const dlg=$('#dlg');
+const openDlg=()=>{const names=Object.values(db.list);$('#savedWrap').style.display=names.length?'':'none';
+$('#saved').innerHTML=names.map(p=>`<button data-n="${esc(p.name)}"><span class="e" style="font-size:22px">${p.av}</span>${esc(p.name)}</button>`).join('');
+const p=me();$('#nm').value=p?p.name:'';pickAv=p?p.av:AV[Math.floor(Math.random()*AV.length)];drawAvs();$('#nmErr').textContent='';dlg.classList.add('on');setTimeout(()=>$('#nm').focus(),50)};
+const drawAvs=()=>{$('#avs').innerHTML=AV.map(a=>`<button class="e" aria-pressed="${a===pickAv}" data-a="${a}">${a}</button>`).join('')};
+$('#avs').onclick=e=>{const b=e.target.closest('button');if(b){pickAv=b.dataset.a;drawAvs()}};
+$('#saved').onclick=e=>{const b=e.target.closest('button');if(!b)return;db.current=b.dataset.n.toLowerCase();DB.save(db);dlg.classList.remove('on');refresh()};
+const saveName=()=>{const n=$('#nm').value.trim().replace(/\s+/g,' ');if(!n){$('#nmErr').textContent='Please write your name.';return}
+const key=n.toLowerCase();const old=me();
+if(db.list[key]){db.list[key].av=pickAv;db.list[key].name=n}
+else if(old&&old.name.toLowerCase()!==key&&$('#dlgT').dataset.mode==='edit'){delete db.list[old.name.toLowerCase()];db.list[key]={...old,name:n,av:pickAv}}
+else{db.list[key]={name:n,av:pickAv,scores:(Object.keys(db.list).length===0&&legacy)?legacy:{},known:[]}}
+db.current=key;DB.save(db);dlg.classList.remove('on');refresh()};
+$('#ok').onclick=saveName;$('#nm').onkeydown=e=>{if(e.key==='Enter')saveName()};
+$('#cancel').onclick=()=>dlg.classList.remove('on');
+dlg.onkeydown=e=>{if(e.key==='Escape')dlg.classList.remove('on')};
+$('#who').onclick=()=>{$('#dlgT').textContent=me()?'Who is playing?':'Create your survivor passport';$('#dlgT').dataset.mode='switch';openDlg()};
+$('#pEdit').onclick=()=>{$('#dlgT').textContent='Edit my passport';$('#dlgT').dataset.mode='edit';openDlg()};
+const persist=()=>{if(me())DB.save(db)};
+
+/* router */
+const views=['home','vocabulary','phrases','dialogues','tests','passport'];
+let curView='home';
+const route=()=>{const h=location.hash.slice(1);curView=views.includes(h)?h:'home';
+for(const x of views)$('#v-'+x).classList.toggle('on',x===curView);
+document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+curView));
+refresh();window.scrollTo(0,0)};
+addEventListener('hashchange',route);
+
+/* vocabulary */
+let vTop=TOP[0],vList=V[vTop.key],oneMode=false,oneI=0;
+const isKnown=w=>prof().known.includes(w);
+const toggleKnown=w=>{const k=prof().known;const i=k.indexOf(w);if(i<0)k.push(w);else k.splice(i,1);persist()};
+const card=(w,i)=>`<div class="wc ${isKnown(w[0])?'known':''}" data-w="${esc(w[0])}">${picHTML(w[3],i)}<span class="en">${esc(w[0])}</span><span class="ph">/${esc(w[2])}/</span><span class="es" title="Tap to show">${esc(w[1])}</span><span class="ex">${esc(w[4])}</span><div class="row"><button class="say" data-say="${esc(w[0])}">Listen</button><button class="slow" data-slow="${esc(w[0])}">Slow</button><button class="know" data-k="${esc(w[0])}" aria-pressed="${isKnown(w[0])}">${isKnown(w[0])?'I know it ✓':'I know it'}</button></div><button class="slow" data-say="${esc(w[4])}" style="align-self:flex-start">Listen to the example</button></div>`;
+const drawTabs=()=>{$('#vtabs').innerHTML=TOP.map(t=>`<button aria-pressed="${t.key===vTop.key}" data-k="${esc(t.key)}"><span class="e">${t.icon}</span>${esc(t.name)}</button>`).join('')};
+const drawCards=()=>{const kn=vList.filter(w=>isKnown(w[0])).length;$('#vcount').textContent=`${kn} of ${vList.length} words known`;
+if(oneMode){oneI=Math.min(oneI,vList.length-1);$('#cards').innerHTML=`<div class="one">${card(vList[oneI],oneI)}<div class="nav1"><button class="soft" id="prev">Previous</button><b>${oneI+1} / ${vList.length}</b><button class="fire" id="next1">Next</button></div></div>`;
+$('#prev').onclick=()=>{oneI=(oneI-1+vList.length)%vList.length;drawCards()};$('#next1').onclick=()=>{oneI=(oneI+1)%vList.length;drawCards()}}
+else $('#cards').innerHTML=`<div class="cards">${vList.map(card).join('')}</div>`};
+$('#vtabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;vTop=TOP.find(t=>t.key===b.dataset.k);vList=V[vTop.key];oneI=0;drawTabs();drawCards()};
+$('#cards').onclick=e=>{const s=e.target.closest('[data-say]');if(s){speak(s.dataset.say);return}const sl=e.target.closest('[data-slow]');if(sl){speak(sl.dataset.slow,.55);return}
+const k=e.target.closest('[data-k]');if(k){toggleKnown(k.dataset.k);drawCards();return}const es=e.target.closest('.es');if(es&&document.body.classList.contains('hidees'))es.style.filter='none'};
+document.addEventListener('keydown',e=>{if(curView!=='vocabulary'||!oneMode||dlg.classList.contains('on'))return;if(e.key==='ArrowRight'){oneI=(oneI+1)%vList.length;drawCards()}if(e.key==='ArrowLeft'){oneI=(oneI-1+vList.length)%vList.length;drawCards()}});
+$('#mode').onclick=()=>{oneMode=!oneMode;$('#mode').textContent=oneMode?'All cards':'One by one';drawCards()};
+$('#hideEs').onclick=()=>{const on=document.body.classList.toggle('hidees');$('#hideEs').textContent=on?'Show Spanish':'Hide Spanish';drawCards()};
+$('#shuffle').onclick=()=>{vList=shuf(vList);oneI=0;drawCards()};
+
+/* phrases */
+const sayBtn=t=>`<button class="say" data-say="${esc(t)}">Listen</button>`;
+$('#ph').innerHTML=P.map(p=>`<tr><td>${esc(p[0])}</td><td><b>${esc(p[1])}</b></td><td>${esc(p[2])}</td><td>${sayBtn(p[1])}</td></tr>`).join('');
+$('#ins').innerHTML=I.map(p=>`<tr><td><b>${esc(p[0])}</b></td><td>${esc(p[1])}</td><td>${sayBtn(p[0])}</td></tr>`).join('');
+document.addEventListener('click',e=>{const s=e.target.closest('#v-phrases [data-say],#dl [data-say]');if(s)speak(s.dataset.say)});
+
+/* dialogues */
+let dI=0,hide=null,playing=false;
+const swap=(t,from)=>{const n=myName();return n?t.split(from).join(n):t};
+const lines=()=>{const d=D[dI];return d[3].map(l=>[l[0]===d[2]?(myName()||l[0]):l[0],swap(l[1],d[2]),l[0]===d[2]])};
+const drawD=()=>{const d=D[dI];
+$('#dtabs').innerHTML=D.map((x,i)=>`<button aria-pressed="${i===dI}" data-i="${i}">${i+1}. ${esc(x[0])}</button>`).join('');
+$('#dTitle').textContent=d[0]+' · '+d[1];
+$('#dIntro').textContent=myName()?`${myName()}, you are the star! Your lines are in yellow. Listen, read with a partner, then hide a part and say it from memory.`:'Write your name (button at the top) to star in the dialogues. The yellow lines are yours.';
+$('#hideMe').textContent=hide==='me'?'Show my lines':'Hide my lines';$('#hideOther').textContent=hide==='other'?'Show the other part':'Hide the other part';
+$('#dl').innerHTML=lines().map((l,i)=>`<div class="line ${l[2]?'me':''} ${(hide==='me'&&l[2])||(hide==='other'&&!l[2])?'hid':''}" id="ln${i}"><b class="who">${esc(l[0])}</b><span>${esc(l[1])}</span>${sayBtn(l[1])}</div>`).join('')};
+$('#dtabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;dI=+b.dataset.i;hide=null;drawD()};
+$('#hideMe').onclick=()=>{hide=hide==='me'?null:'me';drawD()};
+$('#hideOther').onclick=()=>{hide=hide==='other'?null:'other';drawD()};
+$('#playAll').onclick=async()=>{if(playing){try{speechSynthesis.cancel()}catch(e){}playing=false;$('#playAll').textContent='Listen to the dialogue';return}
+playing=true;$('#playAll').textContent='Stop';const L=lines();try{speechSynthesis.cancel()}catch(e){}
+for(let i=0;i<L.length&&playing;i++){const el=$('#ln'+i);if(el)el.style.outline='3px solid var(--fire)';await speakQ(L[i][1]);if(el)el.style.outline=''}
+playing=false;$('#playAll').textContent='Listen to the dialogue'};
+
+/* missions */
+const mc=(q,ok,wrong,x={})=>({q,ok,opts:shuf([ok,...wrong]),...x});
+const others=(w,k)=>shuf(ALL.filter(x=>x[k]!==w[k])).slice(0,3).map(x=>x[k]);
+const T=[
+{id:'pic',icon:'🖼️',name:'Picture quiz',desc:'Look at the picture. What is it?',make:()=>shuf(ALL).slice(0,10).map((w,i)=>mc('What is it?',w[0],others(w,0),{pic:w[3],pi:i}))},
+{id:'v1',icon:'🇬🇧',name:'English to Spanish',desc:'What does it mean?',make:()=>shuf(ALL).slice(0,10).map(w=>mc(`What does “${w[0]}” mean?`,w[1],others(w,1)))},
+{id:'v2',icon:'🇪🇸',name:'Spanish to English',desc:'How do you say it?',make:()=>shuf(ALL).slice(0,10).map(w=>mc(`How do you say “${w[1]}” in English?`,w[0],others(w,0)))},
+{id:'li',icon:'👂',name:'Listening',desc:'Listen and choose the word.',make:()=>shuf(ALL).slice(0,10).map(w=>mc('Listen and choose the word you hear.',w[0],others(w,0),{audio:w[0]}))},
+{id:'ph',icon:'💬',name:'What do you say?',desc:'Real situations at the CRIE.',make:()=>shuf([
+["You don't understand the teacher.","Sorry, I don't understand.",["I'm ready!","Me too!","Hurry up!"]],
+["You want to go to the toilet.","Can I go to the toilet, please?",["Where is the toilet, Sarah?","Wash your hands.","I've finished."]],
+["You don't know how to say “tijeras”.","How do you say “tijeras” in English?",["What does scissors mean?","Can I have some scissors?","I don't like scissors."]],
+["You can't find your toothbrush.","I can't find my toothbrush.",["I've got a toothbrush.","Brush your teeth!","My toothbrush is blue."]],
+["You are thirsty at lunch.","Can I have some water, please?",["I'm hungry.","What's for dessert?","Set the table."]],
+["Your head hurts.","I've got a headache.",["I've got a stomach ache.","I'm homesick.","I'm excited."]],
+["You can't eat eggs.","I'm allergic to eggs.",["I love eggs.","Can I have an egg?","Eggs are yummy."]],
+["A friend gives you a towel.","Thank you very much!",["I'm sorry.","Excuse me.","It's your turn."]],
+["The teacher speaks very fast.","Can you speak more slowly, please?",["Can you speak more loudly?","Be quiet, please.","Pay attention."]],
+["You miss your family.","I'm homesick.",["I'm hungry.","I'm bored.","I'm on time."]]]).slice(0,8).map(x=>mc(x[0],x[1],x[2]))},
+{id:'kit',icon:'🔦',name:'Survival kit',desc:'What do you need?',make:()=>shuf([
+["It's very dark and you can't see.","a torch",["a mug","a rope","a radio"]],
+["You are lost and you need help.","a whistle",["a candle","gloves","tinned food"]],
+["You don't know where north is.","a compass",["a blanket","a whistle","batteries"]],
+["Your friend has hurt his knee.","the first aid kit",["the radio","the compass","the matches"]],
+["You are very thirsty on the hike.","a water bottle",["a torch","a map","a rope"]],
+["It's a cold night and you are freezing.","a blanket",["a whistle","a compass","a mug"]],
+["Your torch doesn't work.","new batteries",["new gloves","a candle","a map"]],
+["You want to hear the weather warnings.","a radio",["a rope","a whistle","tinned food"]],
+["Your hands are very cold.","gloves",["matches","a compass","batteries"]]]).slice(0,8).map(x=>mc(x[0]+' What do you need?',x[1],x[2]))},
+{id:'cmp',icon:'🧭',name:'Use the compass',desc:'Find places on the map.',map:true,make:()=>shuf([
+["The church is … of the CRIE.","north",["south","east","west"]],
+["The river is … of the CRIE.","east",["west","north","south"]],
+["The market is … of the CRIE.","south",["north","east","west"]],
+["The park is … of the CRIE.","west",["east","north","south"]],
+["What is north-east of the CRIE?","the bridge",["the forest","the castle","the market"]],
+["What is south-west of the CRIE?","the sports centre",["the castle","the bridge","the church"]],
+["You are in the park. Walk east twice. Where are you?","at the river",["at the church","at the market","in the forest"]],
+["You are at the market. Walk north. Where are you?","at the CRIE",["at the castle","at the bridge","in the park"]]]).slice(0,6).map(x=>mc(x[0],x[1],x[2]))},
+{id:'risk',icon:'⚠️',name:'Natural risks',desc:'What can you do?',make:()=>shuf([
+["There is a forest fire.","Don't light fires. If you see smoke, call 112.",["Go into the forest to look.","Open all the windows.","Play near the trees."]],
+["The river is flooding.","Stay away from the river.",["Swim in the river.","Walk across the bridge to look.","Go fishing."]],
+["There is a big storm.","Stay inside, away from trees.",["Fly a kite.","Stand under a tree.","Go for a hike."]],
+["There is a heat wave.","Drink lots of water and stay in the shade.",["Run in the sun at midday.","Wear a big coat.","Don't drink water."]],
+["There is an earthquake.","Drop, cover and hold on.",["Stand next to the window.","Run down the stairs.","Take the lift."]],
+["There is snow and ice.","Wear warm clothes and walk carefully.",["Wear sandals.","Run on the ice.","Sleep outside."]],
+["What is the emergency number in Spain?","112",["911","999","100"]]]).slice(0,6).map(x=>mc(x[0],x[1],x[2]))},
+{id:'gap',icon:'✏️',name:'Fill the gaps',desc:'Complete a dialogue in the bedroom.',gap:true},
+{id:'ma',icon:'🔗',name:'Match the pairs',desc:'Match 8 words with Spanish.',match:true}];
+const MAP=`<div class="tbl" style="margin-bottom:16px;max-width:520px"><table><tr><th></th><th>West</th><th>Centre</th><th>East</th></tr><tr><th>North</th><td>forest</td><td>church</td><td>bridge</td></tr><tr><th>Centre</th><td>park</td><td><b>CRIE</b></td><td>river</td></tr><tr><th>South</th><td>sports centre</td><td>market</td><td>castle</td></tr></table></div>`;
+const GAP={bank:['roommates','bunk','bottom',"can't",'towel','locker','Here','make'],
+lines:[['Nico','Hi! Are we {0}?'],['Leo','Yes! Can I have the top {1}?'],['Nico',"Sure, I'll take the {2} one."],['Leo','Oh no, I {3} find my {4}.'],['Nico',"Look, it's in the {5}."],['Leo','{6} it is! Thanks.'],['Nico',"Let's {7} the beds now."]]};
+let cur=null,qs=[],qi=0,score=0,wrongs=[];
+const tlist=$('#tlist'),quiz=$('#quiz');
+const drawT=()=>{const s=prof().scores;tlist.innerHTML=T.map(t=>`<button class="tcard ${s[t.id]>=70?'won':''}" data-id="${t.id}" aria-pressed="${!!(cur&&cur.id===t.id)}"><span class="e">${t.icon}</span><span><b>${esc(t.name)}</b>${esc(t.desc)}<br><span class="sc">${s[t.id]!=null?'Best: '+s[t.id]+'%'+(s[t.id]>=70?' · Badge won!':''):'Not done yet'}</span></span></button>`).join('')};
+const save=(id,pct)=>{const s=prof().scores;if(s[id]==null||pct>s[id])s[id]=pct;persist();drawT()};
+const medal=p=>p>=90?'CRIE Champion!':p>=70?'Badge won! Great job!':p>=50?'Good try, keep practising!':'Practise a bit more and try again.';
+const result=()=>{const pct=Math.round(score/qs.length*100);save(cur.id,pct);const n=myName();
+quiz.innerHTML=`<div class="res"><div class="e" style="font-size:64px">${pct>=70?cur.icon:'💪'}</div><div class="n">${score}/${qs.length}</div><div class="badge">${n?esc(n)+': ':''}${medal(pct)}</div>${wrongs.length?`<div class="review"><b>Review these:</b><ul>${wrongs.map(w=>`<li>${esc(w[0])} → <b>${esc(w[1])}</b></li>`).join('')}</ul></div>`:''}${n?'':'<p class="muted">Write your name at the top to save your badges.</p>'}<div class="row" style="justify-content:center;margin-top:12px"><button class="fire" id="again">Try again</button><button class="soft" id="other">Choose another mission</button></div></div>`;
+$('#again').onclick=()=>start(cur.id);$('#other').onclick=()=>{cur=null;drawT();quiz.innerHTML='<p class="muted">Choose a mission above.</p>';tlist.scrollIntoView({block:'start'})}};
+const drawQ=()=>{const q=qs[qi];
+quiz.innerHTML=`<div class="meta"><span>${esc(cur.name)}</span><span>Question ${qi+1} of ${qs.length} · Score ${score}</span></div><div class="prog" style="margin-bottom:18px"><i style="width:${qi/qs.length*100}%"></i></div>${cur.map?MAP:''}${q.pic?picHTML(q.pic,q.pi).replace('class="pic"','class="qpic"'):''}<div class="q">${esc(q.q)}</div>${q.audio?'<div class="row" style="margin-bottom:14px"><button class="fire" id="hear">Play the word</button><button class="soft" id="hearS">Play slowly</button></div>':''}<div class="opts">${q.opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><p class="fb" id="fb"></p><div class="row"><button class="fire" id="next" hidden>${qi+1<qs.length?'Next question':'See my score'}</button></div>`;
+if(q.audio){$('#hear').onclick=()=>speak(q.audio,.85);$('#hearS').onclick=()=>speak(q.audio,.55)}
+const op=quiz.querySelector('.opts');
+op.onclick=e=>{const b=e.target.closest('button');if(!b||op.dataset.done)return;op.dataset.done=1;
+const good=b.dataset.o===q.ok;if(good)score++;else wrongs.push([q.audio||(q.pic?'Picture':q.q),q.ok]);
+op.querySelectorAll('button').forEach(x=>{if(x.dataset.o===q.ok)x.classList.add('ok');else if(x===b)x.classList.add('no')});
+const fb=$('#fb');const n=myName();fb.className='fb '+(good?'ok':'no');fb.textContent=good?(n?`Correct, ${n}! Well done.`:'Correct! Well done.'):'Not quite. The answer is: '+q.ok;
+const nx=$('#next');nx.hidden=false;nx.focus();nx.onclick=()=>{qi++;qi<qs.length?drawQ():result()}}};
+const drawGap=()=>{const opts=shuf(GAP.bank);
+quiz.innerHTML=`<div class="meta"><span>${esc(cur.name)}</span><span>8 gaps</span></div><p class="muted">Word bank: ${GAP.bank.map(esc).join(' · ')}</p><div class="gap">${GAP.lines.map(l=>`<p><b>${l[0]}:</b> ${esc(l[1]).replace(/\{(\d)\}/g,(m,n)=>`<select id="g${n}" aria-label="Gap ${+n+1}"><option value="">…</option>${opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`)}</p>`).join('')}</div><div class="row" style="margin-top:14px"><button class="fire" id="chk">Check my answers</button></div><p class="fb" id="fb"></p>`;
+$('#chk').onclick=()=>{score=0;wrongs=[];qs=GAP.bank;GAP.bank.forEach((w,i)=>{const s=$('#g'+i);const g=s.value===w;s.classList.toggle('ok',g);s.classList.toggle('no',!g);if(g)score++;else wrongs.push(['Gap '+(i+1),w])});
+if(score===8){result()}else{const fb=$('#fb');fb.className='fb no';fb.textContent=`${score} of 8 correct. Fix the red gaps and check again, or `;const b=document.createElement('button');b.className='soft';b.textContent='finish and see my score';b.onclick=result;fb.appendChild(b)}}};
+const drawMatch=()=>{const pairs=shuf(ALL).slice(0,8);qs=pairs;let sel=null,done=0;
+const L=shuf(pairs.map(p=>p[0])),R=shuf(pairs.map(p=>p[1]));
+quiz.innerHTML=`<div class="meta"><span>${esc(cur.name)}</span><span>Tap an English word, then its Spanish meaning.</span></div><div class="match"><div style="display:grid;gap:10px">${L.map(w=>`<button data-l="${esc(w)}">${esc(w)}</button>`).join('')}</div><div style="display:grid;gap:10px">${R.map(w=>`<button data-r="${esc(w)}">${esc(w)}</button>`).join('')}</div></div>`;
+wrongs=[];const missed=new Set();
+quiz.querySelector('.match').onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('done'))return;
+if(b.dataset.l!=null){quiz.querySelectorAll('[data-l]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;return}
+if(!sel)return;const p=pairs.find(x=>x[0]===sel.dataset.l);
+if(p[1]===b.dataset.r){sel.classList.replace('sel','done');b.classList.add('done');sel=null;done++;
+if(done===8){score=8-missed.size;wrongs=[...missed].map(w=>[w,pairs.find(x=>x[0]===w)[1]]);setTimeout(result,500)}}
+else{missed.add(p[0]);b.classList.add('wr');setTimeout(()=>b.classList.remove('wr'),600)}}};
+const start=id=>{cur=T.find(t=>t.id===id);qi=0;score=0;wrongs=[];drawT();
+if(cur.gap)drawGap();else if(cur.match)drawMatch();else{qs=cur.make();drawQ()}
+quiz.scrollIntoView({block:'start',behavior:'smooth'})};
+tlist.onclick=e=>{const b=e.target.closest('.tcard');if(b)start(b.dataset.id)};
+quiz.innerHTML='<p class="muted">Choose a mission above to start.</p>';
+
+/* passport + home */
+const avg=p=>Math.round(T.reduce((a,t)=>a+(p.scores[t.id]||0),0)/T.length);
+const badgesOf=p=>T.filter(t=>p.scores[t.id]>=70).length;
+const rank=p=>{const b=badgesOf(p);return b>=10?'Rank: Survival Master':b>=6?'Rank: Expert Survivor':b>=3?'Rank: Explorer':'Rank: Rookie'};
+const drawPass=()=>{const p=prof();$('#pAv').textContent=p.av;$('#pName').textContent=p.name||'No name yet';$('#pRank').textContent=rank(p);
+$('#sWords').textContent=p.known.length;$('#sBadges').textContent=badgesOf(p)+'/'+T.length;$('#sScore').textContent=avg(p)+'%';
+$('#badges').innerHTML=T.map(t=>`<div class="bdg ${p.scores[t.id]>=70?'won':''}"><span class="e">${t.icon}</span><b>${esc(t.name)}</b><small>${p.scores[t.id]!=null?'Best '+p.scores[t.id]+'%':'Locked'}</small></div>`).join('');
+const L=Object.values(db.list).sort((a,b)=>badgesOf(b)-badgesOf(a)||avg(b)-avg(a));
+$('#board').innerHTML=L.length?L.map(x=>`<tr><td><span class="e">${x.av}</span> ${esc(x.name)}</td><td>${x.known.length}</td><td>${badgesOf(x)}</td><td>${avg(x)}%</td></tr>`).join(''):'<tr><td colspan="4" class="muted">No survivors yet. Press the button at the top to create your passport.</td></tr>'};
+function refresh(){const p=prof();const n=myName();
+$('#whoAv').textContent=p.av;$('#whoName').textContent=n||'Who are you?';
+$('#heroName').textContent=n?`Welcome, survivor ${n}!`:'Welcome to the Survival Academy';
+const done=T.filter(t=>p.scores[t.id]!=null).length;const a=avg(p);
+$('#homeBar').style.width=a+'%';$('#progTitle').textContent=n?`${n}'s progress`:'My progress';
+$('#homeTxt').textContent=done?`You have played ${done} of ${T.length} missions, won ${badgesOf(p)} badges and you know ${p.known.length} words.`:`You know ${p.known.length} words. Play a mission to win your first badge!`;
+drawTabs();drawCards();drawD();drawT();drawPass()}
+route();
+if(!me()){$('#dlgT').textContent='Create your survivor passport';$('#dlgT').dataset.mode='switch';openDlg()}
+}
+</script>
+</body>
+</html>
