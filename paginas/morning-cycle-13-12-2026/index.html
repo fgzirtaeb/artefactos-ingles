@@ -1,0 +1,678 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Morning Cycle 13-12-2026</title>
+<meta name="claude:search" content="Rutina de inicio de clase de inglés para proyectar en la pizarra digital: saludo, fecha, tiempo y hora, y después el vocabulario y la gramática de la Unit 3 para repasar antes de una prueba, con verbos regulares en pasado en 4º, 5º y 6º por curso (2º a 6º de Primaria) con láminas de dibujos. Termina con un reto de cartas por equipos y un exit ticket. Parecido a un morning meeting o circle time interactivo.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* Layout: barra superior (pasos + temporizador) · escena grande para proyectar · navegación inferior */
+:root{
+  --bg:#eaf2f6; --surface:#ffffff; --ink:#15324a; --muted:#5b7488; --line:#cddbe5;
+  --accent:#f26b3a; --teal:#1f9688; --sun:#f5b521; --ok:#2e9e5b; --bad:#d9443b;
+  --c2:#f5b521; --c3:#1f9688; --c4:#f26b3a; --c5:#1f9688; --c6:#f26b3a;
+  --display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1c28; --surface:#16293a; --ink:#e6f0f6; --muted:#9db3c4; --line:#294257;
+  --accent:#ff8a5c; --teal:#3cc2b1; --sun:#ffcb4d; --ok:#4cc27c; --bad:#ff6b61;
+  --c2:#ffcb4d; --c3:#3cc2b1; --c4:#ff8a5c; --c5:#3cc2b1; --c6:#ff8a5c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1c28; --surface:#16293a; --ink:#e6f0f6; --muted:#9db3c4; --line:#294257;
+  --accent:#ff8a5c; --teal:#3cc2b1; --sun:#ffcb4d; --ok:#4cc27c; --bad:#ff6b61;
+  --c2:#ffcb4d; --c3:#3cc2b1; --c4:#ff8a5c; --c5:#3cc2b1; --c6:#ff8a5c; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;display:flex;flex-direction:column;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font-family:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:12px;border-bottom:2px solid var(--line)}
+.brand{font-family:var(--display);font-weight:700;font-size:1.15rem;margin-right:auto}
+.brand small{display:block;font-family:var(--body);font-weight:700;font-size:.72rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.dsd{display:flex;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:3px;gap:3px}
+.dsd button{border:none;background:transparent;border-radius:10px;padding:7px 12px;font-family:var(--display);font-weight:700;font-size:.92rem}
+.dsd button.on{background:var(--accent);color:#fff}
+.steps button{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-weight:800;font-size:.8rem}
+.steps button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.timer{display:flex;align-items:center;gap:8px;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:4px 6px 4px 12px}
+.timer b{font-family:var(--display);font-size:1.5rem;font-variant-numeric:tabular-nums;min-width:4.2ch}
+.timer.end b{color:var(--bad)}
+.timer button{border:none;background:var(--bg);border-radius:10px;padding:6px 10px;font-weight:800;font-size:.8rem}
+main{flex:1;overflow:auto;padding-block:20px;display:flex;flex-direction:column;align-items:center}
+.scene{width:100%;max-width:1150px;display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center}
+.q{font-family:var(--display);font-weight:700;font-size:clamp(2rem,5.5vw,3.6rem);line-height:1.05;margin:0;text-wrap:balance}
+.hint{color:var(--muted);font-weight:700;font-size:.9rem;margin:0}
+.answer{font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,4vw,2.6rem);background:var(--surface);border:3px solid var(--line);border-radius:22px;padding:14px 24px;min-height:1.5em;text-wrap:balance}
+.answer .neg{color:var(--bad)} .answer .pos{color:var(--ok)}
+.grid{display:grid;gap:12px;width:100%;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.tile{background:var(--surface);border:3px solid var(--line);border-radius:20px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:1.05rem;transition:transform .15s}
+.tile .em{font-size:2.6rem;line-height:1}
+.tile .count{font-family:var(--display);font-size:.85rem;background:var(--bg);border-radius:999px;padding:1px 10px;font-variant-numeric:tabular-nums}
+.tile.on{border-color:var(--accent);transform:translateY(-3px)}
+.tile.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--surface))}
+.tile.wrong{border-color:var(--bad);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.small .tile{padding:10px 6px;font-size:.95rem}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{border:none;background:var(--accent);color:#fff;border-radius:14px;padding:12px 20px;font-weight:800;font-size:1rem}
+.btn.ghost{background:var(--surface);color:var(--ink);border:2px solid var(--line)}
+.levels{display:grid;gap:12px;width:100%;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));text-align:left}
+.lv{background:var(--surface);border-radius:16px;padding:12px 16px;border-top:6px solid var(--lc)}
+.lv h4{margin:0 0 4px;font-family:var(--display);font-size:1rem;color:var(--lc)}
+.lv p{margin:0;font-weight:700;font-size:1.15rem}
+/* repaso */
+.ctabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.ctabs button{border:3px solid var(--lc,var(--line));background:var(--surface);border-radius:999px;padding:7px 18px;font-family:var(--display);font-weight:700;font-size:1.05rem}
+.ctabs button.on{background:var(--lc,var(--ink));color:var(--bg)}
+.rule{background:color-mix(in srgb,var(--lc) 16%,var(--surface));border:2px dashed var(--lc);border-radius:16px;padding:10px 18px;font-weight:800;font-size:1.2rem}
+.cards{display:grid;gap:12px;width:100%;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));text-align:left}
+.card{background:var(--surface);border:3px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card .tag{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--lc)}
+.card .p{font-family:var(--display);font-weight:600;font-size:1.55rem;line-height:1.2}
+.card .a{font-family:var(--display);font-weight:600;font-size:1.4rem;color:var(--ok);border-top:2px dashed var(--line);padding-top:8px}
+.card .a .mark{background:color-mix(in srgb,var(--sun) 45%,transparent);border-radius:6px;padding:0 3px;color:var(--ink)}
+.card button{align-self:flex-start;border:2px solid var(--lc);background:transparent;border-radius:10px;padding:5px 12px;font-weight:800;font-size:.85rem}
+.links{display:grid;gap:12px;width:100%;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.lk{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);background:var(--surface);border:3px solid var(--line);border-radius:18px;padding:12px 16px;text-align:left;font-weight:800;min-width:0}
+.lk:hover,.lk:focus-visible{border-color:var(--accent);outline:none}
+.lk .ic{font-size:2rem;line-height:1;flex:none}
+.lk small{display:block;color:var(--muted);font-weight:700;font-size:.78rem}
+.clock{font-family:var(--display);font-weight:700;font-size:clamp(2.4rem,7vw,4.4rem);font-variant-numeric:tabular-nums}
+.deck{width:100%;max-width:760px;display:flex;flex-direction:column;gap:14px;align-items:center}
+.bigcard{width:100%;background:var(--surface);border:4px solid var(--lc);border-radius:28px;padding:22px 20px;display:flex;flex-direction:column;gap:12px;align-items:center;min-height:300px;justify-content:center}
+.bigcard .tag{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--lc)}
+.bigcard .em{font-size:clamp(3.5rem,11vw,6.5rem);line-height:1.1}
+.bigcard .p{font-family:var(--display);font-weight:600;font-size:clamp(1.6rem,4.5vw,2.6rem);line-height:1.2;text-wrap:balance}
+.bigcard .a{font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,4vw,2.3rem);color:var(--ok);border-top:3px dashed var(--line);padding-top:12px;width:100%}
+.bigcard .a .mark{background:color-mix(in srgb,var(--sun) 45%,transparent);border-radius:6px;padding:0 4px;color:var(--ink)}
+.bigcard.back{border-style:dashed;color:var(--muted)}
+.prog{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.prog i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.prog i.done{background:var(--lc)}
+.teams{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.team{display:flex;align-items:center;gap:10px;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:6px 8px 6px 14px;font-weight:800}
+.team b{font-family:var(--display);font-size:1.6rem;font-variant-numeric:tabular-nums;min-width:2ch}
+.team button{border:none;background:var(--ok);color:#fff;border-radius:10px;padding:8px 12px;font-weight:800}
+.scale{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;border-radius:18px;overflow:hidden;border:3px solid var(--line)}
+.scale button{border:none;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;font-size:.95rem;background:color-mix(in srgb,var(--c) 22%,var(--surface))}
+.scale button b{font-family:var(--display);font-size:1.4rem;font-variant-numeric:tabular-nums}
+.scale button.on{background:var(--c);color:#fff}
+.scale button:nth-child(1){--c:#4f8fd6}.scale button:nth-child(2){--c:#3fa7c7}.scale button:nth-child(3){--c:var(--teal)}.scale button:nth-child(4){--c:var(--sun)}.scale button:nth-child(5){--c:var(--accent)}.scale button:nth-child(6){--c:var(--bad)}
+@media (max-width:520px){.scale{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.banner{width:100%;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;background:linear-gradient(90deg,color-mix(in srgb,var(--teal) 20%,var(--surface)),color-mix(in srgb,var(--sun) 24%,var(--surface)));border:3px solid var(--teal);border-radius:22px;padding:10px 16px}
+.bplace{font-family:var(--display);font-weight:700;font-size:1.3rem;text-align:left}
+.bplace small{display:block;font-family:var(--body);font-size:.72rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.btemp{display:flex;align-items:center;gap:8px}
+.btemp b{font-family:var(--display);font-size:clamp(2rem,6vw,3rem);font-variant-numeric:tabular-nums;min-width:4ch}
+.btemp button{border:2px solid var(--line);background:var(--surface);border-radius:12px;width:44px;height:44px;font-size:1.4rem;font-weight:800}
+.bsay{font-family:var(--display);font-weight:600;font-size:clamp(1.1rem,3vw,1.6rem);flex:1 1 260px;min-width:0;text-wrap:balance}
+.bsay .pos{color:var(--ok)}
+button.baemet{font-family:inherit;cursor:pointer}
+.baemet{font-weight:800;color:var(--ink);text-decoration:none;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 12px}
+.chat{width:100%;max-width:820px;display:flex;flex-direction:column;gap:10px;text-align:left}
+.bub{max-width:min(92%,640px);border-radius:22px;padding:10px 16px;border:3px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:6px;opacity:.6}
+.bub.now{opacity:1;animation:pop .25s ease-out}
+.bub.t{align-self:flex-start;border-color:var(--teal);border-bottom-left-radius:6px}
+.bub.s{align-self:flex-end;border-color:var(--accent);border-bottom-right-radius:6px;background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+.bub.empty{align-self:center;opacity:1;font-weight:700;color:var(--muted);text-align:center}
+.bub .who{font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.bub .say{font-family:var(--display);font-weight:600;font-size:clamp(1.4rem,3.8vw,2.2rem);line-height:1.2}
+.bub .opts{display:flex;flex-wrap:wrap;gap:8px}
+.bub .opts span{font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,3vw,1.7rem);border:2px dashed var(--accent);border-radius:14px;padding:4px 12px;background:var(--surface)}
+@keyframes pop{from{transform:translateY(8px);opacity:0}}
+.bub{position:relative;overflow:hidden}
+.bub .bar{position:absolute;left:0;bottom:0;height:5px;width:100%;background:currentColor;opacity:.25;transform-origin:left;animation:hbar var(--dur,4s) linear forwards}
+.bub.t .bar{color:var(--teal)} .bub.s .bar{color:var(--accent)}
+@keyframes hbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.speed{display:flex;background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.speed button{border:none;background:transparent;border-radius:9px;padding:7px 10px;font-weight:800;font-size:.85rem}
+.speed button.on{background:var(--ink);color:var(--bg)}
+.mgrid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));margin-top:4px}
+.mt{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;font-size:.9rem;color:var(--ink)}
+.mt span{font-size:2rem;line-height:1}
+.mt b{font-family:var(--display);font-size:.8rem;background:var(--bg);border-radius:999px;padding:0 8px;font-variant-numeric:tabular-nums}
+.mt.on{border-color:var(--accent)}
+.mans{font-family:var(--display);font-weight:600;font-size:clamp(1.2rem,3vw,1.7rem)}
+.mans .pos{color:var(--ok)} .mans .neg{color:var(--bad)}
+.mlv{display:flex;flex-wrap:wrap;gap:6px}
+.mlv span{border-left:5px solid var(--lc);background:var(--bg);border-radius:8px;padding:3px 8px;font-weight:700;font-size:.85rem;color:var(--ink)}
+.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%}
+@media (max-width:760px){.books{grid-template-columns:1fr}}
+.bcol{background:var(--surface);border:3px solid var(--line);border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:10px;text-align:left}
+.bcol h3{margin:0;font-family:var(--display);font-size:1.15rem}.bcol h3 small{color:var(--muted);font-size:.8rem}
+.bcol.pb{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}.bcol.ab{border-color:color-mix(in srgb,var(--teal) 45%,var(--line))}
+.bcol .apills{justify-content:flex-start;flex-direction:column}.bcol .apills button{width:100%}
+.ltabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.ltabs button{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:6px 14px;font-weight:800;font-size:.9rem}
+.ltabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.apills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%}
+.apills button{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:7px 12px;font-weight:700;font-size:.88rem;text-align:left;max-width:100%}
+.apills button b{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--lc);color:#fff;margin-right:4px;font-family:var(--display)}
+.apills button.on{border-color:var(--lc);background:color-mix(in srgb,var(--lc) 14%,var(--surface))}
+.pop{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--ink) 55%,transparent);display:flex;justify-content:center;align-items:flex-start;overflow:auto;padding:max(12px,env(safe-area-inset-top,0px)) 12px 12px}
+.pbox{width:100%;max-width:1100px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.wolfpop{position:fixed;inset:0;z-index:60;background:var(--bg)}
+.pbox .abox{max-width:none}
+.wolfpop iframe{width:100%;height:100%;border:0;display:block}
+.popx{background:var(--surface)}
+.abox{width:100%;max-width:1000px;display:flex;flex-direction:column;gap:14px;align-items:center;background:var(--surface);border:3px solid var(--lc);border-radius:26px;padding:16px}
+.atitle{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,3.6vw,2rem);display:flex;gap:10px;align-items:center;text-wrap:balance}
+.atitle span{flex:none;display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--lc);color:#fff}
+.wgrid{display:grid;gap:10px;width:100%;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.wt{position:relative;background:var(--bg);border:3px solid var(--line);border-radius:18px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:800;font-size:1.05rem;color:var(--ink)}
+.wt .em{font-size:2.6rem;line-height:1.1}
+.wt .em.snd{font-family:var(--display);font-size:1.4rem;color:var(--muted)}
+.wt .wn{position:absolute;top:6px;left:8px;font-style:normal;font-family:var(--display);font-size:.95rem;background:var(--lc);color:#fff;border-radius:999px;min-width:1.6em;padding:0 4px}
+.wt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--surface))}
+.wt.wrong{border-color:var(--bad);animation:shake .35s}
+.chant{display:flex;flex-direction:column;gap:6px;width:100%;max-width:640px}
+.cl{display:flex;gap:12px;align-items:center;font-family:var(--display);font-weight:600;font-size:clamp(1.1rem,3vw,1.6rem);padding:6px 12px;border-radius:14px;opacity:.55;text-align:left}
+.cl span{font-size:1.6em;min-width:1.6em;text-align:center}
+.cl.now{opacity:1;background:color-mix(in srgb,var(--sun) 30%,var(--surface))}
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.mcol{display:flex;flex-direction:column;gap:8px;min-width:0}
+.mi{border:3px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 12px;font-weight:800;font-size:1.05rem;text-align:left;color:var(--ink)}
+.mi.on{border-color:var(--accent)}
+.mi.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--surface))}
+.mi.wrong{border-color:var(--bad);animation:shake .35s}
+.tfb{font-size:1.2rem;padding:14px 26px}
+.tfb.okb{background:var(--ok)} .tfb.badb{background:var(--bad)}
+.kwl{display:grid;gap:10px;width:100%;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));text-align:left}
+.kcol{background:var(--bg);border-radius:16px;padding:10px 14px;min-width:0}
+.kcol h4{margin:0 0 6px;font-family:var(--display);font-size:1.15rem}
+.kcol p{margin:0 0 6px;font-weight:700;font-size:1.05rem}
+.media{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;width:100%}
+.media audio{width:min(100%,460px)}
+.pgimg{width:100%;max-width:760px;border-radius:14px;border:2px solid var(--line);background:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-block:10px;border-top:2px solid var(--line)}
+footer .info{color:var(--muted);font-weight:700;font-size:.8rem;text-align:center}
+@media (max-width:720px){body{font-size:16px}.steps{order:3;width:100%}.dsd{order:2}}
+/* cabecera y banner compactos */
+header{gap:8px;padding-block:6px}
+.brand{font-size:.95rem}
+.brand small{font-size:.62rem}
+.dsd{border-radius:11px;padding:2px;gap:2px}
+.dsd button{padding:4px 9px;font-size:.78rem;border-radius:8px}
+.steps{gap:4px}
+.steps button{padding:3px 9px;font-size:.72rem}
+.timer{padding:2px 4px 2px 9px;gap:5px;border-radius:11px}
+.timer b{font-size:1.05rem}
+.timer{flex:none}
+.timer button{padding:4px 8px;font-size:.72rem;white-space:nowrap}
+main{padding-block:12px}
+@media (min-width:1000px){header{flex-wrap:nowrap}.brand{min-width:0;flex:1 1 auto}.brand small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.steps{flex-wrap:nowrap}.steps button,.dsd button{white-space:nowrap}}
+.banner{gap:10px;padding:5px 12px;border-width:2px;border-radius:16px}
+.bplace{font-size:1rem}
+.bplace small{font-size:.62rem}
+.btemp{gap:6px}
+.btemp b{font-size:clamp(1.4rem,3.5vw,1.9rem)}
+.btemp button{width:34px;height:34px;font-size:1.1rem;border-radius:10px}
+.bsay{font-size:clamp(.95rem,2.2vw,1.2rem)}
+.baemet{padding:5px 9px;font-size:.85rem;border-radius:10px}
+/* pie mínimo */
+footer{padding-block:3px;border-top-width:1px;gap:6px}
+footer .btn{padding:3px 12px;font-size:.78rem;border-radius:9px;border-width:1px}
+footer .info{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header>
+  <div class="brand">Morning Cycle · 13-12-2026<small id="sub"></small></div>
+  <nav class="dsd" id="dsd"><button type="button" data-ds="0">Todos · 2º–6º</button><button type="button" data-ds="1">Desdoble 1 · 2º 3º 4º</button><button type="button" data-ds="2">Desdoble 2 · 5º 6º</button></nav>
+  <nav class="steps" id="steps"></nav>
+  <div class="timer" id="timer"><b id="tm">5:00</b><button id="tPlay" type="button">▶ Empezar</button><button id="tReset" type="button">↺</button></div>
+</header>
+<main><div class="scene" id="scene"></div></main>
+<footer>
+  <button class="btn ghost" id="prev" type="button">← Back</button>
+  <div class="info" id="info">Flechas ← → del teclado para avanzar</div>
+  <button class="btn" id="next" type="button">Next →</button>
+</footer>
+
+<script>
+const ALL = {"1": {"advanced": false, "helloLevels": [["2", "Good morning, teacher! I'm fine, thank you."], ["3", "Good morning, teacher! I'm fine, thanks. And you?"], ["4", "Good morning! I'm great, thanks. How are you?"]], "moodLevels": [["2", "I'm happy. 😀"], ["3", "I'm happy. I'm not tired."], ["4", "I'm happy today. I'm not tired."]], "weatherLevels": [["2", "It's cold."], ["3", "It's cold and cloudy. It isn't sunny."], ["4", "It's winter. It's cold and windy. It isn't snowing."]], "exitQ": "Tell me one thing from Unit 3!", "exitLevels": [["2", "My birthday is in May. Christmas is in December."], ["3", "I like chocolate cake. I don't like fruit. Can I have ice cream, please?"], ["4", "Pick is hiding behind the tree. Ronnie isn't swimming in the sea."]], "sub": "Unit 3 · Lessons 5–6 · Desdoble 1 · 2º · 3º · 4º · C.R.A. Jimena Muñiz", "courses": [{"id": "2", "name": "2º", "title": "When's your birthday?", "rule": "When's (Christmas)? → It's [[in]] (December). · How many months? → There [[are]] 12.", "items": [{"t": "Month", "e": "3️⃣", "q": "Month number 3?", "a": "[[March]]"}, {"t": "Month", "e": "9️⃣", "q": "Month number 9?", "a": "[[September]]"}, {"t": "What's next?", "e": "📅", "q": "June, July, …", "a": "[[August]]"}, {"t": "When's…?", "e": "📚", "q": "When's Book Day?", "a": "It's in [[April]]."}, {"t": "When's…?", "e": "🤝", "q": "When's Friends' Day?", "a": "It's in [[July]]."}, {"t": "When's…?", "e": "👩‍🏫", "q": "When's Teachers' Day?", "a": "It's in [[November]]."}, {"t": "How many?", "e": "🗓️", "q": "How many months are there in a year?", "a": "There are [[12]]!"}, {"t": "Weather", "e": "❄️", "q": "Is it hot in December?", "a": "No! It's [[cold]] in December."}, {"t": "About you", "e": "🎂", "q": "When's your birthday?", "a": "It's in [[…]]."}, {"t": "Odd one out", "e": "", "q": "Christmas · Book Day · July · Father's Day", "a": "[[July]] → es un mes"}]}, {"id": "3", "name": "3º", "title": "Lunchtime", "rule": "I [[like]] / [[don't like]] (fruit). · [[Do]] you like…? → Yes, I [[do]]. / No, I [[don't]]. · [[Can I have]] …, [[please]]?", "items": [{"t": "Quest", "e": "🍌", "q": "Does Ronnie like bananas?", "a": "Yes! «I [[like]] bananas!»"}, {"t": "Quest", "e": "🍎", "q": "Does Casey like fruit?", "a": "No! «I [[don't like]] fruit!»"}, {"t": "Quest", "e": "🍦", "q": "What does Casey want?", "a": "[[Vanilla ice cream]]."}, {"t": "Quest", "e": "💎", "q": "Can Ronnie make ice cream?", "a": "No, he [[can't]]."}, {"t": "Food", "e": "🍟", "q": "What are these?", "a": "[[chips]]"}, {"t": "Food", "e": "🍝", "q": "What's this?", "a": "[[pasta]]"}, {"t": "Ask!", "e": "🥗 ❓", "q": "… you like salad?", "a": "[[Do]] you like salad?"}, {"t": "Café", "e": "🍞", "q": "Ask for bread.", "a": "[[Can I have]] bread, [[please]]?"}, {"t": "About you", "e": "⭐", "q": "What's your favourite food?", "a": "My favourite food is [[…]]."}, {"t": "Odd one out", "e": "", "q": "cheese · cake · bread · fox", "a": "[[fox]] → no es comida"}]}, {"id": "4", "name": "4º", "title": "Having fun!", "rule": "What's he doing? → He's (climbing) a tree. · [[Is]] he (swimming)? → Yes, he [[is]]. / No, he [[isn't]].", "items": [{"t": "Quest", "e": "🪢", "q": "What's Ronnie doing?", "a": "He's [[throwing]] a rope."}, {"t": "Quest", "e": "🐊", "q": "What's swimming behind Ronnie?", "a": "Two [[crocodiles]]!"}, {"t": "Quest", "e": "🌳", "q": "Where's Pick?", "a": "He's [[hiding]] behind the trunk."}, {"t": "Quest", "e": "🍀", "q": "What's Pick looking for?", "a": "His [[friends]]."}, {"t": "Action", "e": "🏇", "q": "What's she doing?", "a": "She's [[riding]] a horse."}, {"t": "Action", "e": "📺", "q": "What are you doing?", "a": "I'm [[watching]] TV."}, {"t": "Yes or no?", "e": "🏊 🌊", "q": "Is Bobby swimming in a river?", "a": "No, he [[isn't]]. He's swimming in the [[sea]]."}, {"t": "Spell it", "e": "🏊 + ing", "q": "swim → …", "a": "[[swimming]] (doble m)"}, {"t": "Correct it", "e": "", "q": "Is Zandra ride a tiger?", "a": "Is Zandra [[riding]] a tiger?"}, {"t": "Odd one out", "e": "", "q": "Ronnie · Casey · Pick · crocodile", "a": "[[crocodile]] → no es un personaje"}]}]}, "2": {"advanced": true, "helloLevels": [["5", "Good morning, teacher! I'm fine, thanks. How are you?"], ["6", "Good morning! I'm great, thanks. What about you?"]], "moodLevels": [["5", "I'm happy. I'm not tired."], ["6", "I'm happy because it's Monday. I'm not tired."]], "weatherLevels": [["5", "It's cold and cloudy. It isn't raining."], ["6", "Yesterday it rained. Today it's cold and windy, about five degrees."]], "exitQ": "Tell me one thing from Unit 3!", "exitLevels": [["5", "The gorilla lives in Africa. Does the tiger eat meat? Yes, it does."], ["6", "Last weekend I saw my friends and ate pizza. I didn't go bowling."]], "sub": "Unit 3 · Lessons 5–6 · Desdoble 2 · 5º · 6º · C.R.A. Jimena Muñiz", "courses": [{"id": "5", "name": "5º", "title": "Around the world", "rule": "He / She [[lives]] · [[speaks]] · [[doesn't]] … · [[Do]] / [[Does]] …? · I [[want to]] …", "items": [{"t": "Trivia", "e": "🦍", "q": "Where does the gorilla live?", "a": "It lives in [[Africa]]."}, {"t": "Trivia", "e": "🐯", "q": "Does the tiger eat plants?", "a": "No, it [[doesn't]]. It eats [[meat]]."}, {"t": "Trivia", "e": "🇨🇴", "q": "What language do people speak in Colombia?", "a": "They speak [[Spanish]]."}, {"t": "Trivia", "e": "🇦🇺", "q": "What can tourists see in Australia?", "a": "[[Kangaroos]]!"}, {"t": "Trivia", "e": "🇲🇽", "q": "Where's Mexico?", "a": "It's in [[North America]]."}, {"t": "Verb", "e": "🎤", "q": "Rosalía (sing) pop and flamenco songs.", "a": "Rosalía [[sings]] pop and flamenco songs."}, {"t": "Verb", "e": "🏙️", "q": "Ed and Taylor (not live) in the same city.", "a": "They [[don't live]] in the same city."}, {"t": "Do or Does?", "e": "💃", "q": "… Adam Levine speak Spanish?", "a": "[[Does]] Adam Levine speak Spanish? No, he [[doesn't]]."}, {"t": "About you", "e": "✈️", "q": "What do you want to do this holiday?", "a": "I want to [[…]]."}, {"t": "Odd one out", "e": "", "q": "Brazil · Spain · Portuguese · China", "a": "[[Portuguese]] → es un idioma"}]}, {"id": "6", "name": "6º", "title": "Friends", "rule": "[[Did]] you …? → Yes, I [[did]]. / No, I [[didn't]]. · Why did you argue? → [[Because]] … · went · saw · ate · broke · wore", "items": [{"t": "Nathan", "e": "🍕", "q": "Did Nathan eat burgers?", "a": "No, he [[didn't]]. He ate [[pizza]]."}, {"t": "Nathan", "e": "📲", "q": "Why did Nathan argue with a friend?", "a": "[[Because]] his friend [[posted]] a photo of him."}, {"t": "Mr Green", "e": "🎾", "q": "Did Mr Green play tennis on Saturday?", "a": "Yes, he [[did]]."}, {"t": "Mr Green", "e": "👕", "q": "Did Mr Green buy any clothes?", "a": "No, he [[didn't]]."}, {"t": "Past", "e": "👀", "q": "see → …", "a": "[[saw]]"}, {"t": "Past", "e": "🛍️", "q": "buy → …", "a": "[[bought]]"}, {"t": "Past", "e": "👗", "q": "wear → …", "a": "[[wore]]"}, {"t": "Clare", "e": "🎁", "q": "What did Clare buy?", "a": "She [[bought]] Phil's present."}, {"t": "Correct it", "e": "", "q": "Did you saw your friends?", "a": "Did you [[see]] your friends?"}, {"t": "About you", "e": "⏪", "q": "What did you do last weekend?", "a": "I [[went]] … / I [[played]] … / I [[didn't]] …"}, {"t": "Odd one out", "e": "", "q": "went · took · posted · eat", "a": "[[eat]] → no está en pasado"}]}]}};
+ALL["0"]={advanced:false,helloLevels:ALL["1"].helloLevels.concat(ALL["2"].helloLevels),moodLevels:ALL["1"].moodLevels.concat(ALL["2"].moodLevels),weatherLevels:ALL["1"].weatherLevels.concat(ALL["2"].weatherLevels),exitQ:ALL["1"].exitQ,exitLevels:ALL["1"].exitLevels.concat(ALL["2"].exitLevels),sub:"Unit 3 · Lessons 5–6 · Todos juntos · 2º 3º 4º 5º 6º · C.R.A. Jimena Muñiz",courses:ALL["1"].courses.concat(ALL["2"].courses)};
+let dsd="0"; try{const v=localStorage.getItem("mc1412-dsd"); if(ALL[v]) dsd=v}catch(e){}
+let CFG=ALL[dsd];
+
+const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const NUMW=["","first","second","third","fourth","fifth","sixth","seventh","eighth","ninth","tenth","eleventh","twelfth","thirteenth","fourteenth","fifteenth","sixteenth","seventeenth","eighteenth","nineteenth","twentieth","twenty-first","twenty-second","twenty-third","twenty-fourth","twenty-fifth","twenty-sixth","twenty-seventh","twenty-eighth","twenty-ninth","thirtieth","thirty-first"];
+const ord=n=>n+((n%100>=11&&n%100<=13)?"th":({1:"st",2:"nd",3:"rd"}[n%10]||"th"));
+const season=m=>[11,0,1].includes(m)?"winter":[2,3,4].includes(m)?"spring":[5,6,7].includes(m)?"summer":"autumn";
+
+const MOODS=[["😀","happy"],["😢","sad"],["😴","tired"],["😠","angry"],["🤩","excited"],["😋","hungry"],["🤒","ill"],["😌","calm"]];
+const AEMET="https://www.aemet.es/en/eltiempo/prediccion/municipios/grafica/todas/corullon-id24059";
+const todayKey=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+let AUTO=null;
+function autoNow(){if(!AUTO||AUTO.date!==todayKey()||!AUTO.hours)return null;const ks=Object.keys(AUTO.hours).map(Number).sort((a,b)=>a-b);if(!ks.length)return null;const h=new Date().getHours();let k=ks[0];for(const x of ks){if(x<=h)k=x}return {t:Math.round(AUTO.hours[k]),h:k}}
+(async()=>{try{const db=await window.claude?.use?.("db");if(!db)return;db.doc("weather/corullon").onSnapshot(sn=>{AUTO=sn.exists?sn.data():null;if(STEPS[state.step].id==="weather")render()},()=>{})}catch(e){}})();
+let corT=null; try{const v=JSON.parse(localStorage.getItem("mc-corullon")||"null"); if(v&&v.d===todayKey()) corT=v.t}catch(e){}
+const saveT=()=>{try{localStorage.setItem("mc-corullon",JSON.stringify({d:todayKey(),t:corT}))}catch(e){}};
+const tWord=t=>t<=0?"freezing":t<=8?"cold":t<=15?"cool":t<=24?"warm":t<=32?"hot":"boiling";
+const NUMS=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+const TENS={20:"twenty",30:"thirty",40:"forty"};
+const nWord=n=>{const a=Math.abs(n);let w=a<20?NUMS[a]:TENS[a-a%10]+(a%10?"-"+NUMS[a%10]:"");return (n<0?"minus ":"")+w};
+function corBanner(){
+  const au=autoNow(); const cur=corT!==null?corT:(au?au.t:null); const has=cur!==null, w=has?tWord(cur):"";
+  const say=!has?"Ajusta la temperatura con − / +":true
+    ?`In Corullón it's ${nWord(cur)} degree${Math.abs(cur)===1?"":"s"}. It's <span class="pos">${w}</span>.`
+    :`In Corullón it's ${nWord(cur)} degree${Math.abs(cur)===1?"":"s"}.${["cold","freezing"].includes(w)?' It\'s <span class="pos">cold</span>.':["hot","boiling"].includes(w)?' It\'s <span class="pos">hot</span>.':""}`;
+  return `<div class="banner"><div class="bplace">📍 Corullón<small>${corT!==null?"ajustada a mano":au?`AEMET · ${au.h}:00`:"today"}</small></div>
+    <div class="btemp"><button type="button" id="tMinus" aria-label="Bajar un grado">−</button><b>${has?cur:"–"}°C</b><button type="button" id="tPlus" aria-label="Subir un grado">+</button></div>
+    <div class="bsay">${say}</div>
+    ${corT!==null&&au?`<button type="button" class="baemet" id="tAuto">↺ AEMET</button>`:""}<a class="baemet" href="${AEMET}" target="_blank" rel="noopener">AEMET ↗</a></div>`;
+}
+const JOINT={"moodLevels": [["2", "I'm happy. 😀"], ["3", "I'm happy. I'm not tired."], ["4", "I'm happy today. I'm not tired."], ["5", "I'm happy. I'm not tired."], ["6", "I'm happy because it's Monday. I'm not tired."]], "weatherLevels": [["2", "It's cold."], ["3", "It's cold and cloudy. It isn't sunny."], ["4", "It's winter. It's cold and windy. It isn't snowing."], ["5", "It's cold and cloudy. It isn't raining."], ["6", "Yesterday it rained. Today it's cold and windy, about five degrees."]]};
+const ALLC=[...ALL["1"].courses,...ALL["2"].courses];
+const DIALOGS={"all": [["T", "{G}, class! 👋"], ["S", "{G}, teacher!"], ["T", "How are you today?"], ["S", "I'm fine, thank you. / I'm great, thanks. And you? / I'm happy. I'm not tired."], ["T", "I'm very well, thanks. What day is it today?"], ["S", "It's {D}!"], ["T", "What's the weather like today?"], ["S", "It's cold. / It's cloudy. / It's cold and windy. It isn't snowing."], ["T", "What season is it?"], ["S", "It's winter."], ["T", "Great! Let's start!"], ["S", "Yes! 🎉"]], "2": [["T", "{G}, class! 👋"], ["S", "{G}, teacher!"], ["T", "How are you today?"], ["S", "I'm fine, thank you. / I'm happy!"], ["T", "How many months are there in a year?"], ["S", "There are twelve!"], ["T", "When's your birthday?"], ["S", "It's in May! / It's in October!"], ["T", "Thank you! Let's start!"], ["S", "Yes! 🎉"]], "3": [["T", "{G}, class! How are you today?"], ["S", "I'm fine, thank you. And you?"], ["T", "I'm hungry! Do you like bananas?"], ["S", "Yes, I do! / No, I don't."], ["T", "Can I have ice cream, please?"], ["S", "Yes. Here you are!"], ["T", "Great! Let's start!"]], "4": [["T", "{G}, class! How are you?"], ["S", "I'm fine, thanks. And you?"], ["T", "I'm great, thank you. What's Ronnie doing?"], ["S", "He's throwing a rope!"], ["T", "Is Pick swimming?"], ["S", "No, he isn't. He's hiding behind the tree!"], ["T", "OK! Let's start!"]], "5": [["T", "{G}, everyone! How are you today?"], ["S", "I'm great, thanks. How are you?"], ["T", "I'm fine, thank you. Trivia time! Where does the gorilla live?"], ["S", "It lives in Africa."], ["T", "What language do people speak in Brazil?"], ["S", "They speak Portuguese."], ["T", "Great! Let's start!"]], "6": [["T", "{G}, everyone! How's it going?"], ["S", "Not bad, thanks. What about you?"], ["T", "I'm great, thanks. What did you do last weekend?"], ["S", "I saw my friends and played games."], ["T", "Did you argue with anyone?"], ["S", "No, I didn't. / Yes, I did, because …"], ["T", "Interesting! Let's start!"]]};
+function moodBox(){const m=state.mood;
+  return `<div class="mgrid">${MOODS.map(([e,w])=>`<button type="button" class="mt ${m===w?"on":""}" data-m="${w}"><span>${e}</span>${w}<b>${state.moodCount[w]||0}</b></button>`).join("")}</div>
+  ${m?`<div class="mans">I'm <span class="pos">${m}</span>. <span class="neg">I'm not ${m==="tired"?"sad":"tired"}</span>.</div>`:""}
+  <div class="mlv">${JOINT.moodLevels.map(r=>{const c=ALLC.find(x=>x.id===r[0]);return `<span style="--lc:var(--c${c.id})"><b>${esc(c.name)}</b> ${esc(r[1])}</span>`}).join("")}</div>`}
+function helloScene(greet,now){
+  const cid="all"; state.hcourse=cid;
+  const lines=DIALOGS[cid], pos=state.hpos, sw=state.hswap;
+  const who=w=>(w==="T")!==sw?{n:"Teacher",ic:"👩‍🏫",cls:"t"}:{n:"Pupils",ic:"🧒",cls:"s"};
+  const txt=l=>l.replace(/\{G\}/g,greet).replace(/\{D\}/g,DAYS[now.getDay()]);
+  const bub=(l,i)=>{const w=who(l[0]);const parts=txt(l[1]).split(" / ");
+    return `<div class="bub ${w.cls} ${i===pos?"now":""}" ${i===pos&&hTimer?`style="--dur:${hDelay(l)}ms"`:""}><span class="who">${w.ic} ${w.n}</span>${parts.length>1?`<div class="opts">${parts.map(p=>`<span>${esc(p)}</span>`).join("")}</div>`:`<div class="say">${esc(parts[0])}</div>`}${i===moodIdx(lines)?moodBox():""}${i===pos&&hTimer?`<i class="bar"></i>`:""}</div>`};
+  const done=pos>=lines.length-1, nxt=done?null:who(lines[pos+1][0]);
+  return `<p class="hint">TODOS JUNTOS · 2º–6º · SALUDO · diálogo automático profesor ⇄ alumnos (barra espaciadora = pausa)</p>
+    <div class="chat" id="chat">${pos<0?`<div class="bub empty">👋 ${esc(greet)}!</div>`:lines.slice(0,pos+1).map(bub).join("")}</div>
+  <div class="row">
+    ${done?`<button class="btn" id="hAgain" type="button">↺ Otra vez</button>`:`<button class="btn" id="hPlay" type="button">${hTimer?"⏸ Pausa":pos===moodIdx(lines)?"▶ Seguir con el saludo":"▶ Seguir"}</button><button class="btn ghost" id="hNext" type="button">Siguiente ⏭</button>`}
+    <div class="speed" role="group" aria-label="Velocidad">${[["lento",1.5],["normal",1],["rápido",0.65]].map(([n,f])=>`<button type="button" class="${state.hspeed===f?"on":""}" data-sp="${f}">${n}</button>`).join("")}</div>
+    <button class="btn ghost" id="hSwap" type="button">⇄ Cambiar papeles</button>
+  </div>
+  ${pos===moodIdx(lines)&&!hTimer?`<p class="hint">😀 Cada alumno toca su cara (suma un voto). Después, Seguir.</p>`:""}
+  <p class="hint">${sw?"Ahora pregunta un alumno y responde el profe (o otro alumno).":"Las respuestas con varias opciones: cada alumno elige la suya."}</p>`;
+}
+const WEATHER_PLUS=[["🌤️","warm"],["🍃","cool"],["🧊","freezing"],["🔥","boiling"]];
+const TEMPS=["cold","hot","warm","cool","freezing","boiling"];
+const SCALE=[["-5°","freezing","🧊"],["5°","cold","🥶"],["12°","cool","🍃"],["20°","warm","🌤️"],["28°","hot","🥵"],["38°","boiling","🔥"]];
+const WEATHER=[["☀️","sunny"],["☁️","cloudy"],["🌧️","rainy"],["💨","windy"],["❄️","snowy"],["🌫️","foggy"],["🥶","cold"],["🥵","hot"]];
+
+const state={step:0,mood:null,moodCount:{},weather:[],day:null,month:null,dateShown:false,course:CFG.courses[0].id,shown:{},deck:{},score:{A:0,B:0},hpos:-1,hswap:false,hcourse:"all",hspeed:1,ac:null,al:0,aa:0,ax:{}};
+
+const SONGS=[["https://www.youtube.com/watch?v=26gvR2GYMJ4","Song 1"],["https://www.youtube.com/watch?v=6r3NdUC5g5g","Song 2"],["https://www.youtube.com/watch?v=8lrtTd-JfG8","Song 3"]];
+const GAMES=[["https://www.twinkl.co.uk/learn-and-go/portal/resource/tg-ga-178-whats-the-time-mr-wolf-game","🐺","What's the time, Mr Wolf?","o'clock · half past"],["https://www.twinkl.co.uk/learn-and-go/portal/resource/5-minute-intervals-time-telling-game-t-m-1732121292","🕔","5-minute intervals","past · to"]];
+const linkCard=(u,ic,t,sub)=>`<a class="lk" href="${u}" target="_blank" rel="noopener"><span class="ic">${ic}</span><span>${esc(t)}<small>${esc(sub)} ↗</small></span></a>`;
+const NUM=["twelve","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"];
+function timeWords(d){let h=d.getHours()%12,m=Math.round(d.getMinutes()/5)*5;if(m===60){m=0;h=(h+1)%12}
+  const H=NUM[h],N=NUM[(h+1)%12];
+  if(m===0)return `It's ${H} o'clock.`; if(m===15)return `It's quarter past ${H}.`; if(m===30)return `It's half past ${H}.`; if(m===45)return `It's quarter to ${N}.`;
+  const mw=x=>x===20?"twenty":x===25?"twenty-five":NUM[x];
+  return m<30?`It's ${mw(m)} past ${H}.`:`It's ${mw(60-m)} to ${N}.`;}
+const STEPS=[
+  {id:"hello",label:"Hello"},
+  {id:"date",label:"Date"},
+  {id:"weather",label:"Weather"},
+  {id:"time",label:"Time"},
+  {id:"acts",label:"Vocabulary · Grammar"},
+  {id:"review",label:"Challenge"},
+  {id:"bye",label:"Goodbye"}
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=s=>esc(s).replace(/\[\[(.+?)\]\]/g,'<span class="mark">$1</span>');
+
+function levels(rows){
+  return `<div class="levels">${rows.map(r=>{const c=ALLC.find(x=>x.id===r[0]);return `<div class="lv" style="--lc:var(--c${c.id})"><h4>${esc(c.name)}</h4><p>${esc(r[1])}</p></div>`}).join("")}</div>`;
+}
+
+function renderDsd(){
+  document.querySelectorAll("[data-ds]").forEach(b=>b.classList.toggle("on",b.dataset.ds===dsd));
+  $("#sub").textContent=CFG.sub;
+}
+document.querySelectorAll("[data-ds]").forEach(b=>b.onclick=()=>{
+  if(b.dataset.ds===dsd) return; dsd=b.dataset.ds; CFG=ALL[dsd];
+  try{localStorage.setItem("mc1412-dsd",dsd)}catch(e){}
+  state.course=CFG.courses[0].id; state.ac=null; go(STEPS.length);
+});
+function renderSteps(){
+  renderDsd();
+  $("#steps").innerHTML=STEPS.map((s,i)=>`<button type="button" class="${i===state.step?"on":""}" data-i="${i}">${i+1}. ${s.label}</button>`).join("");
+  $("#steps").querySelectorAll("button").forEach(b=>b.onclick=()=>go(+b.dataset.i));
+  $("#prev").disabled=state.step===0; $("#next").textContent=state.step===STEPS.length-1?"Start again ↺":"Next →";
+}
+
+const ACTS={"2": [{"n": "Vocabulary", "label": "📕 Vocabulario · láminas del PDF", "a": [{"num": 1, "t": "Months · Los meses · listen and say", "img": "2-vocab-1", "type": "words", "items": [["👑", "January"], ["🌧️", "February"], ["🌱", "March"], ["🌷", "April"], ["💐", "May"], ["🏫", "June"], ["🏖️", "July"], ["😎", "August"], ["🍂", "September"], ["🎃", "October"], ["🧣", "November"], ["🎄", "December"]], "prompt": "{w}"}, {"num": 1, "t": "Months · Los meses · What's missing?", "img": "2-vocab-1", "type": "words", "memory": true, "numbered": true, "items": [["👑", "January"], ["🌧️", "February"], ["🌱", "March"], ["🌷", "April"], ["💐", "May"], ["🏫", "June"], ["🏖️", "July"], ["😎", "August"], ["🍂", "September"], ["🎃", "October"], ["🧣", "November"], ["🎄", "December"]], "prompt": "{w}"}, {"num": 1, "t": "Months · Los meses · ¿Cómo se dice en inglés?", "img": "2-vocab-1", "type": "reveal", "items": [["👑", "enero", "January"], ["🌧️", "febrero", "February"], ["🌱", "marzo", "March"], ["🌷", "abril", "April"], ["💐", "mayo", "May"], ["🏫", "junio", "June"], ["🏖️", "julio", "July"], ["😎", "agosto", "August"], ["🍂", "septiembre", "September"], ["🎃", "octubre", "October"], ["🧣", "noviembre", "November"], ["🎄", "diciembre", "December"]]}, {"num": 2, "t": "Special days · Días especiales · listen and say", "img": "2-vocab-2", "type": "words", "items": [["🎄", "Christmas"], ["📚", "Book Day"], ["👨‍👧", "Father's Day"], ["🤝", "Friends' Day"], ["👑", "Three Kings' Day"], ["👩‍🏫", "Teachers' Day"], ["🎂", "birthday"], ["📅", "calendar"], ["🎉", "festivity"], ["🥵", "hot"], ["🥶", "cold"], ["👨‍👩‍👧", "family"]], "prompt": "{w}"}, {"num": 2, "t": "Special days · Días especiales · What's missing?", "img": "2-vocab-2", "type": "words", "memory": true, "numbered": true, "items": [["🎄", "Christmas"], ["📚", "Book Day"], ["👨‍👧", "Father's Day"], ["🤝", "Friends' Day"], ["👑", "Three Kings' Day"], ["👩‍🏫", "Teachers' Day"], ["🎂", "birthday"], ["📅", "calendar"], ["🎉", "festivity"], ["🥵", "hot"], ["🥶", "cold"], ["👨‍👩‍👧", "family"]], "prompt": "{w}"}, {"num": 2, "t": "Special days · Días especiales · ¿Cómo se dice en inglés?", "img": "2-vocab-2", "type": "reveal", "items": [["🎄", "Navidad", "Christmas"], ["📚", "Día del Libro", "Book Day"], ["👨‍👧", "Día del Padre", "Father's Day"], ["🤝", "Día de la Amistad", "Friends' Day"], ["👑", "Día de Reyes", "Three Kings' Day"], ["👩‍🏫", "Día del Docente", "Teachers' Day"], ["🎂", "cumpleaños", "birthday"], ["📅", "calendario", "calendar"], ["🎉", "fiesta", "festivity"], ["🥵", "calor", "hot"], ["🥶", "frío", "cold"], ["👨‍👩‍👧", "familia", "family"]]}]}, {"n": "Grammar", "label": "📕 Gramática", "a": [{"num": 1, "t": "When's…? → It's in (mes)", "type": "reveal", "items": [["🎂", "When's your birthday?", "It's in … (June)."], ["🎄", "When's Christmas?", "It's in December."], ["📚", "When's Book Day?", "It's in April."], ["👨‍👧", "When's Father's Day?", "It's in March."], ["👑", "When's Three Kings' Day?", "It's in January."], ["🤝", "When's Friends' Day?", "It's in July."], ["👩‍🏫", "When's Teachers' Day?", "It's in November."]]}, {"num": 2, "t": "How many…? → There are…", "type": "reveal", "items": [["🗓️", "How many months are there in a year?", "There are 12."], ["🎂", "How many birthdays are there in June?", "There are 6."]]}, {"num": 3, "t": "What festivity is this?", "type": "reveal", "items": [["🎄", "What festivity is this?", "It's Christmas!"], ["📚", "What festivity is this?", "It's Book Day!"], ["👑", "What festivity is this?", "It's Three Kings' Day!"]]}, {"num": 4, "t": "It's cold / It's hot", "type": "tf", "items": [["❄️🎄", "It's cold in December.", 1, "Yes!"], ["☀️🏖️", "It's cold in July.", 0, "No. It's hot in July."], ["🥶", "It's hot in January.", 0, "No. It's cold in January."], ["🥵", "It's hot in August.", 1, "Yes!"]]}, {"num": 5, "t": "Month number…?", "type": "pick", "showText": true, "items": [["This is month number 1.", ["👑 January", "🌧️ February"], 0], ["This is month number 3.", ["🌱 March", "🏫 June"], 0], ["This is month number 5.", ["🌷 April", "💐 May"], 1], ["This is month number 7.", ["🎄 December", "🏖️ July"], 1], ["This is month number 10.", ["🍂 September", "🎃 October"], 1], ["This is month number 12.", ["🏫 June", "🎄 December"], 1]]}]}], "3": [{"n": "Vocabulary", "label": "📕 Vocabulario · láminas del PDF", "a": [{"num": 1, "t": "Food · La comida · listen and say", "img": "3-vocab-1", "type": "words", "items": [["🍖", "meat"], ["🥕", "vegetables"], ["🍰", "cake"], ["🍎", "fruit"], ["🥗", "salad"], ["🍞", "bread"], ["🧀", "cheese"], ["🍌", "bananas"], ["🍕", "pizza"], ["🍔", "burgers"], ["🍟", "chips"], ["🍝", "pasta"], ["🍦", "vanilla ice cream"], ["🍫", "chocolate ice cream"], ["🍲", "soup"], ["😋", "delicious"]], "prompt": "{w}"}, {"num": 1, "t": "Food · La comida · What's missing?", "img": "3-vocab-1", "type": "words", "memory": true, "numbered": true, "items": [["🍖", "meat"], ["🥕", "vegetables"], ["🍰", "cake"], ["🍎", "fruit"], ["🥗", "salad"], ["🍞", "bread"], ["🧀", "cheese"], ["🍌", "bananas"], ["🍕", "pizza"], ["🍔", "burgers"], ["🍟", "chips"], ["🍝", "pasta"], ["🍦", "vanilla ice cream"], ["🍫", "chocolate ice cream"], ["🍲", "soup"], ["😋", "delicious"]], "prompt": "{w}"}, {"num": 1, "t": "Food · La comida · ¿Cómo se dice en inglés?", "img": "3-vocab-1", "type": "reveal", "items": [["🍖", "carne", "meat"], ["🥕", "verduras", "vegetables"], ["🍰", "tarta", "cake"], ["🍎", "fruta", "fruit"], ["🥗", "ensalada", "salad"], ["🍞", "pan", "bread"], ["🧀", "queso", "cheese"], ["🍌", "plátanos", "bananas"], ["🍕", "pizza", "pizza"], ["🍔", "hamburguesas", "burgers"], ["🍟", "patatas fritas", "chips"], ["🍝", "pasta", "pasta"], ["🍦", "helado de vainilla", "vanilla ice cream"], ["🍫", "helado de chocolate", "chocolate ice cream"], ["🍲", "sopa", "soup"], ["😋", "delicioso", "delicious"]]}, {"num": 2, "t": "The story · La historia · listen and say", "img": "3-vocab-2", "type": "words", "items": [["🦊", "fox"], ["🦩", "stork"], ["🌳", "forest"], ["🤝", "friends"], ["🥤", "drink"], ["😊", "kind"], ["😋", "hungry"], ["🕛", "lunchtime"]], "prompt": "{w}"}, {"num": 2, "t": "The story · La historia · What's missing?", "img": "3-vocab-2", "type": "words", "memory": true, "numbered": true, "items": [["🦊", "fox"], ["🦩", "stork"], ["🌳", "forest"], ["🤝", "friends"], ["🥤", "drink"], ["😊", "kind"], ["😋", "hungry"], ["🕛", "lunchtime"]], "prompt": "{w}"}, {"num": 2, "t": "The story · La historia · ¿Cómo se dice en inglés?", "img": "3-vocab-2", "type": "reveal", "items": [["🦊", "zorro", "fox"], ["🦩", "cigüeña", "stork"], ["🌳", "bosque", "forest"], ["🤝", "amigos", "friends"], ["🥤", "beber", "drink"], ["😊", "amable", "kind"], ["😋", "con hambre", "hungry"], ["🕛", "hora de comer", "lunchtime"]]}]}, {"n": "Grammar", "label": "📕 Gramática", "a": [{"num": 1, "t": "I like / I don't like", "type": "reveal", "items": [["😀 🧀", "I … cheese.", "I like cheese. (Me gusta el queso.)"], ["☹️ 🍖", "I … meat.", "I don't like meat. (No me gusta la carne.)"], ["❤️ 🍎", "I … fruit.", "I love fruit. (Me encanta la fruta.)"], ["⭐ 🍰", "My … food is cake.", "My favourite food is cake."]]}, {"num": 2, "t": "Do you like…? → Yes, I do. / No, I don't.", "type": "pick", "showText": true, "items": [["😀 Do you like bread?", ["🔹 Yes, I do.", "🔹 No, I don't."], 0], ["☹️ Do you like salad?", ["🔹 Yes, I do.", "🔹 No, I don't."], 1], ["😀 Do you like pizza?", ["🔹 Yes, I like.", "🔹 Yes, I do."], 1], ["☹️ Do you like vegetables?", ["🔹 No, I don't.", "🔹 No, I not."], 0]]}, {"num": 3, "t": "Can I have…, please?", "type": "reveal", "items": [["🍔", "Ask for a burger.", "Can I have a burger, please? → Yes. Here you are."], ["🍕", "Ask for a pizza.", "Can I have a pizza, please?"], ["🍦", "Ask for ice cream.", "Can I have vanilla ice cream, please?"], ["🥗", "Ask for salad.", "Can I have salad, please? → No, sorry!"]]}, {"num": 4, "t": "can / can't · The fox and the stork", "type": "tf", "items": [["🦊 🍲", "Mr Fox can drink his soup.", 1, "Yes, he can."], ["🦩 🍲", "Mrs Stork can drink Mr Fox's soup.", 0, "No, she can't."], ["🦊 🏺", "Mr Fox can drink Mrs Stork's soup.", 0, "No, he can't."]]}, {"num": 5, "t": "Order the sentence", "type": "reveal", "items": [["🧩", "I · pasta · fruit · and · like", "I like pasta and fruit."], ["🧩", "vegetables · I · don't · like", "I don't like vegetables."], ["🧩", "chocolate · My · food · favourite · is · ice cream", "My favourite food is chocolate ice cream."]]}]}], "4": [{"n": "Vocabulary", "label": "📕 Vocabulario · láminas del PDF", "a": [{"num": 1, "t": "Actions · Acciones · listen and say", "img": "4-vocab-1", "type": "words", "items": [["🏃", "run"], ["🏊", "swim"], ["🤸", "jump"], ["🚶", "walk"], ["🏇", "ride a horse"], ["🧗", "climb a tree"], ["🪢", "throw a rope"], ["⚽", "catch a ball"]], "prompt": "{w}"}, {"num": 1, "t": "Actions · Acciones · What's missing?", "img": "4-vocab-1", "type": "words", "memory": true, "numbered": true, "items": [["🏃", "run"], ["🏊", "swim"], ["🤸", "jump"], ["🚶", "walk"], ["🏇", "ride a horse"], ["🧗", "climb a tree"], ["🪢", "throw a rope"], ["⚽", "catch a ball"]], "prompt": "{w}"}, {"num": 1, "t": "Actions · Acciones · ¿Cómo se dice en inglés?", "img": "4-vocab-1", "type": "reveal", "items": [["🏃", "correr", "run"], ["🏊", "nadar", "swim"], ["🤸", "saltar", "jump"], ["🚶", "caminar", "walk"], ["🏇", "montar a caballo", "ride a horse"], ["🧗", "trepar a un árbol", "climb a tree"], ["🪢", "lanzar una cuerda", "throw a rope"], ["⚽", "coger una pelota", "catch a ball"]]}, {"num": 2, "t": "At home · En casa · listen and say", "img": "4-vocab-2", "type": "words", "items": [["📺", "watch TV"], ["🎮", "play computer games"], ["📖", "read a book"], ["📔", "write in my diary"], ["🛏️", "tidy my bedroom"]], "prompt": "{w}"}, {"num": 2, "t": "At home · En casa · What's missing?", "img": "4-vocab-2", "type": "words", "memory": true, "numbered": true, "items": [["📺", "watch TV"], ["🎮", "play computer games"], ["📖", "read a book"], ["📔", "write in my diary"], ["🛏️", "tidy my bedroom"]], "prompt": "{w}"}, {"num": 2, "t": "At home · En casa · ¿Cómo se dice en inglés?", "img": "4-vocab-2", "type": "reveal", "items": [["📺", "ver la tele", "watch TV"], ["🎮", "jugar a videojuegos", "play computer games"], ["📖", "leer un libro", "read a book"], ["📔", "escribir en mi diario", "write in my diary"], ["🛏️", "ordenar mi cuarto", "tidy my bedroom"]]}, {"num": 3, "t": "Stories and games · Historias y juegos · listen and say", "img": "4-vocab-3", "type": "words", "items": [["🏴‍☠️", "pirate"], ["🏝️", "island"], ["🗺️", "map"], ["💰", "treasure"], ["⛰️", "mountain"], ["🏞️", "river"], ["🐯", "tiger"], ["🐊", "crocodile"], ["🏀", "basketball"], ["☀️", "sunny"], ["💎", "diamond"], ["🪵", "trunk"]], "prompt": "{w}"}, {"num": 3, "t": "Stories and games · Historias y juegos · What's missing?", "img": "4-vocab-3", "type": "words", "memory": true, "numbered": true, "items": [["🏴‍☠️", "pirate"], ["🏝️", "island"], ["🗺️", "map"], ["💰", "treasure"], ["⛰️", "mountain"], ["🏞️", "river"], ["🐯", "tiger"], ["🐊", "crocodile"], ["🏀", "basketball"], ["☀️", "sunny"], ["💎", "diamond"], ["🪵", "trunk"]], "prompt": "{w}"}, {"num": 3, "t": "Stories and games · Historias y juegos · ¿Cómo se dice en inglés?", "img": "4-vocab-3", "type": "reveal", "items": [["🏴‍☠️", "pirata", "pirate"], ["🏝️", "isla", "island"], ["🗺️", "mapa", "map"], ["💰", "tesoro", "treasure"], ["⛰️", "montaña", "mountain"], ["🏞️", "río", "river"], ["🐯", "tigre", "tiger"], ["🐊", "cocodrilo", "crocodile"], ["🏀", "baloncesto", "basketball"], ["☀️", "soleado", "sunny"], ["💎", "diamante", "diamond"], ["🪵", "tronco", "trunk"]]}]}, {"n": "Grammar", "label": "📕 Gramática", "a": [{"num": 1, "t": "He's / She's + -ing", "type": "reveal", "items": [["🏇", "What's he doing?", "He's riding a horse."], ["⛰️", "What's she doing?", "She's climbing a mountain."], ["🪢", "What's he doing?", "He's throwing a rope."], ["⚽", "What's she doing?", "She's catching a ball."], ["📖", "What are you doing?", "I'm reading a book."], ["📺", "What are you doing?", "I'm watching TV."]]}, {"num": 2, "t": "isn't + -ing", "type": "reveal", "items": [["🌳 ✘", "He … a tree. (climb)", "He isn't climbing a tree."], ["🐟 ✘ 🐊 ✔", "She … with a fish. She … with a crocodile.", "She isn't swimming with a fish. She's swimming with a crocodile!"]]}, {"num": 3, "t": "Is he / she…? → Yes, he is. / No, he isn't.", "type": "tf", "items": [["🏃", "Is he running? (🏃)", 1, "Yes, he is."], ["🏊", "Is he walking? (🏊)", 0, "No, he isn't. He's swimming."], ["🐯", "Is Zandra riding a lion? (🐯)", 0, "No, she isn't. She's riding a tiger."], ["🦘", "Is she jumping? (🦘)", 1, "Yes, she is."]]}, {"num": 4, "t": "Spelling -ing", "type": "pick", "showText": true, "items": [["run →", ["🔹 runing", "🔹 running"], 1], ["swim →", ["🔹 swimming", "🔹 swiming"], 0], ["ride →", ["🔹 rideing", "🔹 riding"], 1], ["write →", ["🔹 writing", "🔹 writeing"], 0], ["tidy →", ["🔹 tidying", "🔹 tidiing"], 0], ["catch →", ["🔹 catching", "🔹 catchhing"], 0]]}, {"num": 5, "t": "Correct it", "type": "reveal", "items": [["✏️", "What you are doing?", "What are you doing?"], ["✏️", "He climbing a tree.", "He is climbing a tree."], ["✏️", "Is Zandra ride a tiger?", "Is Zandra riding a tiger?"]]}]}, {"n": "Regular verbs", "label": "📕 Verbos regulares · -ed", "a": [{"num": 1, "t": "The rule · ¿t, d o id?", "type": "reveal", "items": [["🟣 /ɪd/", "El verbo termina en sonido t o d", "Se añade una sílaba: visit → visit-id · want → want-id · need → need-id"], ["🔵 /t/", "El verbo termina en sonido sordo: p, k, s, sh, ch, f (mano en el cuello: no vibra)", "watch → watch-t · walk → walk-t · dance → dans-t · stop → stop-t"], ["🟢 /d/", "Todos los demás: vocales y sonidos sonoros b, g, l, m, n, r, v, z (vibra)", "play → play-d · live → liv-d · clean → clean-d · open → open-d"]]}, {"num": 2, "t": "Spelling · ¿cómo se escribe el pasado?", "type": "reveal", "items": [["✍️ +ed", "watch · play · visit", "watched · played · visited"], ["✍️ -e → +d", "live · like · dance", "lived · liked · danced"], ["✍️ consonante + y → -ied", "study · tidy", "studied · tidied"], ["✍️ doble consonante", "stop · travel", "stopped · travelled"]]}, {"num": 3, "t": "/t/, /d/ or /ɪd/? Listen and choose", "type": "pick", "showText": true, "items": [["studied  (study → studied)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["helped  (help → helped)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["visited  (visit → visited)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 2], ["jumped  (jump → jumped)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["opened  (open → opened)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["cleaned  (clean → cleaned)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["arrived  (arrive → arrived)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["cooked  (cook → cooked)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["played  (play → played)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["posted  (post → posted)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 2], ["argued  (argue → argued)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["decided  (decide → decided)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 2], ["wanted  (want → wanted)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 2], ["finished  (finish → finished)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["watched  (watch → watched)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["danced  (dance → danced)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["listened  (listen → listened)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["travelled  (travel → travelled)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["washed  (wash → washed)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["needed  (need → needed)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 2], ["liked  (like → liked)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["tidied  (tidy → tidied)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["talked  (talk → talked)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["walked  (walk → walked)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["stopped  (stop → stopped)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["loved  (love → loved)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["closed  (close → closed)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["climbed  (climb → climbed)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["lived  (live → lived)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["started  (start → started)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 2]]}, {"num": 4, "t": "30 regular verbs · listen and say", "type": "words", "items": [["🟣", "visit → visited"], ["🟣", "want → wanted"], ["🟣", "need → needed"], ["🟣", "start → started"], ["🟣", "decide → decided"], ["🟣", "post → posted"], ["🔵", "watch → watched"], ["🔵", "walk → walked"], ["🔵", "talk → talked"], ["🔵", "like → liked"], ["🔵", "help → helped"], ["🔵", "cook → cooked"], ["🔵", "dance → danced"], ["🔵", "jump → jumped"], ["🔵", "wash → washed"], ["🔵", "finish → finished"], ["🔵", "stop → stopped"], ["🟢", "play → played"], ["🟢", "listen → listened"], ["🟢", "live → lived"], ["🟢", "love → loved"], ["🟢", "clean → cleaned"], ["🟢", "climb → climbed"], ["🟢", "open → opened"], ["🟢", "close → closed"], ["🟢", "travel → travelled"], ["🟢", "study → studied"], ["🟢", "tidy → tidied"], ["🟢", "arrive → arrived"], ["🟢", "argue → argued"]], "prompt": "{w}"}, {"num": 5, "t": "Past form · ¿cuál es el pasado?", "type": "reveal", "items": [["🟢", "study (estudiar)", "studied"], ["🔵", "help (ayudar)", "helped"], ["🟣", "visit (visitar)", "visited"], ["🔵", "jump (saltar)", "jumped"], ["🟢", "open (abrir)", "opened"], ["🟢", "clean (limpiar)", "cleaned"], ["🟢", "arrive (llegar)", "arrived"], ["🔵", "cook (cocinar)", "cooked"], ["🟢", "play (jugar)", "played"], ["🟣", "post (publicar)", "posted"], ["🟢", "argue (discutir)", "argued"], ["🟣", "decide (decidir)", "decided"], ["🟣", "want (querer)", "wanted"], ["🔵", "finish (terminar)", "finished"], ["🔵", "watch (ver (la tele))", "watched"], ["🔵", "dance (bailar)", "danced"], ["🟢", "listen (escuchar)", "listened"], ["🟢", "travel (viajar)", "travelled"], ["🔵", "wash (lavar)", "washed"], ["🟣", "need (necesitar)", "needed"], ["🔵", "like (gustar)", "liked"], ["🟢", "tidy (ordenar)", "tidied"], ["🔵", "talk (hablar)", "talked"], ["🔵", "walk (caminar)", "walked"], ["🔵", "stop (parar)", "stopped"], ["🟢", "love (encantar)", "loved"], ["🟢", "close (cerrar)", "closed"], ["🟢", "climb (trepar)", "climbed"], ["🟢", "live (vivir)", "lived"], ["🟣", "start (empezar)", "started"]]}]}], "5": [{"n": "Vocabulary", "label": "📕 Vocabulario · láminas del PDF", "a": [{"num": 1, "t": "Continents · Continentes · listen and say", "img": "5-vocab-1", "type": "words", "items": [["🌍", "Africa"], ["🌏", "Asia"], ["🦘", "Australia"], ["🏰", "Europe"], ["🍁", "North America"], ["🌴", "South America"]], "prompt": "{w}"}, {"num": 1, "t": "Continents · Continentes · What's missing?", "img": "5-vocab-1", "type": "words", "memory": true, "numbered": true, "items": [["🌍", "Africa"], ["🌏", "Asia"], ["🦘", "Australia"], ["🏰", "Europe"], ["🍁", "North America"], ["🌴", "South America"]], "prompt": "{w}"}, {"num": 1, "t": "Continents · Continentes · ¿Cómo se dice en inglés?", "img": "5-vocab-1", "type": "reveal", "items": [["🌍", "África", "Africa"], ["🌏", "Asia", "Asia"], ["🦘", "Australia", "Australia"], ["🏰", "Europa", "Europe"], ["🍁", "América del Norte", "North America"], ["🌴", "América del Sur", "South America"]]}, {"num": 2, "t": "Countries and languages · Países e idiomas · listen and say", "img": "5-vocab-2", "type": "words", "items": [["🇪🇸", "Spain → Spanish"], ["🇨🇳", "China → Chinese"], ["🇨🇦", "Canada → English, French"], ["🇿🇦", "South Africa → English"], ["🇦🇺", "Australia → English"], ["🇧🇷", "Brazil → Portuguese"], ["🇺🇸", "the United States"], ["🏴󠁧󠁢󠁥󠁮󠁧󠁿", "England"], ["🇫🇷", "France → French"]], "prompt": "{w}"}, {"num": 2, "t": "Countries and languages · Países e idiomas · What's missing?", "img": "5-vocab-2", "type": "words", "memory": true, "numbered": true, "items": [["🇪🇸", "Spain → Spanish"], ["🇨🇳", "China → Chinese"], ["🇨🇦", "Canada → English, French"], ["🇿🇦", "South Africa → English"], ["🇦🇺", "Australia → English"], ["🇧🇷", "Brazil → Portuguese"], ["🇺🇸", "the United States"], ["🏴󠁧󠁢󠁥󠁮󠁧󠁿", "England"], ["🇫🇷", "France → French"]], "prompt": "{w}"}, {"num": 2, "t": "Countries and languages · Países e idiomas · ¿Cómo se dice en inglés?", "img": "5-vocab-2", "type": "reveal", "items": [["🇪🇸", "España → español", "Spain → Spanish"], ["🇨🇳", "China → chino", "China → Chinese"], ["🇨🇦", "Canadá → inglés, francés", "Canada → English, French"], ["🇿🇦", "Sudáfrica → inglés", "South Africa → English"], ["🇦🇺", "Australia → inglés", "Australia → English"], ["🇧🇷", "Brasil → portugués", "Brazil → Portuguese"], ["🇺🇸", "Estados Unidos", "the United States"], ["🏴󠁧󠁢󠁥󠁮󠁧󠁿", "Inglaterra", "England"], ["🇫🇷", "Francia → francés", "France → French"]]}, {"num": 3, "t": "Holidays · Vacaciones · listen and say", "img": "5-vocab-3", "type": "words", "items": [["🛍️", "go shopping"], ["🏙️", "visit cities"], ["🏖️", "go to the beach"], ["📸", "take photos"], ["🏨", "stay in a hotel"], ["🧲", "buy souvenirs"], ["🎢", "go to theme parks"], ["🦒", "see the animals"], ["⛺", "tent"], ["🎤", "singer"], ["✈️", "travel"], ["🗣️", "bilingual"]], "prompt": "{w}"}, {"num": 3, "t": "Holidays · Vacaciones · What's missing?", "img": "5-vocab-3", "type": "words", "memory": true, "numbered": true, "items": [["🛍️", "go shopping"], ["🏙️", "visit cities"], ["🏖️", "go to the beach"], ["📸", "take photos"], ["🏨", "stay in a hotel"], ["🧲", "buy souvenirs"], ["🎢", "go to theme parks"], ["🦒", "see the animals"], ["⛺", "tent"], ["🎤", "singer"], ["✈️", "travel"], ["🗣️", "bilingual"]], "prompt": "{w}"}, {"num": 3, "t": "Holidays · Vacaciones · ¿Cómo se dice en inglés?", "img": "5-vocab-3", "type": "reveal", "items": [["🛍️", "ir de compras", "go shopping"], ["🏙️", "visitar ciudades", "visit cities"], ["🏖️", "ir a la playa", "go to the beach"], ["📸", "hacer fotos", "take photos"], ["🏨", "alojarse en un hotel", "stay in a hotel"], ["🧲", "comprar recuerdos", "buy souvenirs"], ["🎢", "ir a parques temáticos", "go to theme parks"], ["🦒", "ver los animales", "see the animals"], ["⛺", "tienda de campaña", "tent"], ["🎤", "cantante", "singer"], ["✈️", "viajar", "travel"], ["🗣️", "bilingüe", "bilingual"]]}]}, {"n": "Grammar", "label": "📕 Gramática", "a": [{"num": 1, "t": "Present simple (+) · he / she + -s", "type": "pick", "showText": true, "items": [["I ___ English and Spanish.", ["🔹 speak", "🔹 speaks"], 0], ["She ___ English.", ["🔹 speak", "🔹 speaks"], 1], ["He ___ for FC Barcelona.", ["🔹 play", "🔹 plays"], 1], ["They ___ around the world.", ["🔹 travel", "🔹 travels"], 0], ["Selena Gomez ___ in the United States.", ["🔹 live", "🔹 lives"], 1], ["Rosalía ___ pop and flamenco songs.", ["🔹 sing", "🔹 sings"], 1]]}, {"num": 2, "t": "Present simple (−) · don't / doesn't", "type": "pick", "showText": true, "items": [["Koalas ___ live in Africa.", ["🔹 don't", "🔹 doesn't"], 0], ["Messi ___ live in Argentina.", ["🔹 don't", "🔹 doesn't"], 1], ["I ___ speak Chinese.", ["🔹 don't", "🔹 doesn't"], 0], ["She ___ speak French.", ["🔹 doesn't speaks", "🔹 doesn't speak"], 1]]}, {"num": 3, "t": "Do / Does…? + short answers", "type": "reveal", "items": [["🇪🇸", "… you live in Spain?", "Do you live in Spain? Yes, I do. / No, I don't."], ["🥐", "… she speak French?", "Does she speak French? Yes, she does."], ["🐨", "… koalas live in Africa?", "Do koalas live in Africa? No, they don't."], ["🐯", "… the tiger eat plants?", "Does the tiger eat plants? No, it doesn't. It eats meat."]]}, {"num": 4, "t": "Where is…? What language…?", "type": "reveal", "items": [["🇨🇦", "Where is Canada?", "It's in North America."], ["🇨🇦", "What languages do people speak in Canada?", "They speak English and French."], ["🇧🇷", "What language do people speak in Brazil?", "They speak Portuguese."], ["🇨🇳", "Where is China?", "It's in Asia."]]}, {"num": 5, "t": "want to / wants to", "type": "reveal", "items": [["🏖️ I", "I … go to the beach.", "I want to go to the beach."], ["🦒 She", "She … see the animals.", "She wants to see the animals."], ["🏨 ✘ He", "He … stay in a hotel.", "He doesn't want to stay in a hotel."], ["✈️ ❓", "What do you want to do this holiday?", "I want to …"]]}]}, {"n": "Regular verbs", "label": "📕 Verbos regulares · -ed", "a": [{"num": 1, "t": "The rule · ¿t, d o id?", "type": "reveal", "items": [["🟣 /ɪd/", "El verbo termina en sonido t o d", "Se añade una sílaba: visit → visit-id · want → want-id · need → need-id"], ["🔵 /t/", "El verbo termina en sonido sordo: p, k, s, sh, ch, f (mano en el cuello: no vibra)", "watch → watch-t · walk → walk-t · dance → dans-t · stop → stop-t"], ["🟢 /d/", "Todos los demás: vocales y sonidos sonoros b, g, l, m, n, r, v, z (vibra)", "play → play-d · live → liv-d · clean → clean-d · open → open-d"]]}, {"num": 2, "t": "Spelling · ¿cómo se escribe el pasado?", "type": "reveal", "items": [["✍️ +ed", "watch · play · visit", "watched · played · visited"], ["✍️ -e → +d", "live · like · dance", "lived · liked · danced"], ["✍️ consonante + y → -ied", "study · tidy", "studied · tidied"], ["✍️ doble consonante", "stop · travel", "stopped · travelled"]]}, {"num": 3, "t": "/t/, /d/ or /ɪd/? Listen and choose", "type": "pick", "showText": true, "items": [["tidied  (tidy → tidied)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["walked  (walk → walked)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["decided  (decide → decided)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 2], ["cooked  (cook → cooked)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["finished  (finish → finished)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["climbed  (climb → climbed)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["closed  (close → closed)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["cleaned  (clean → cleaned)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["argued  (argue → argued)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["played  (play → played)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["liked  (like → liked)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["wanted  (want → wanted)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 2], ["stopped  (stop → stopped)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["opened  (open → opened)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["jumped  (jump → jumped)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["travelled  (travel → travelled)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["washed  (wash → washed)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["listened  (listen → listened)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["danced  (dance → danced)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["watched  (watch → watched)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["talked  (talk → talked)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["studied  (study → studied)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["arrived  (arrive → arrived)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["helped  (help → helped)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["lived  (live → lived)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["started  (start → started)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 2], ["needed  (need → needed)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 2], ["loved  (love → loved)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["visited  (visit → visited)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 2], ["posted  (post → posted)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 2]]}, {"num": 4, "t": "30 regular verbs · listen and say", "type": "words", "items": [["🟣", "visit → visited"], ["🟣", "want → wanted"], ["🟣", "need → needed"], ["🟣", "start → started"], ["🟣", "decide → decided"], ["🟣", "post → posted"], ["🔵", "watch → watched"], ["🔵", "walk → walked"], ["🔵", "talk → talked"], ["🔵", "like → liked"], ["🔵", "help → helped"], ["🔵", "cook → cooked"], ["🔵", "dance → danced"], ["🔵", "jump → jumped"], ["🔵", "wash → washed"], ["🔵", "finish → finished"], ["🔵", "stop → stopped"], ["🟢", "play → played"], ["🟢", "listen → listened"], ["🟢", "live → lived"], ["🟢", "love → loved"], ["🟢", "clean → cleaned"], ["🟢", "climb → climbed"], ["🟢", "open → opened"], ["🟢", "close → closed"], ["🟢", "travel → travelled"], ["🟢", "study → studied"], ["🟢", "tidy → tidied"], ["🟢", "arrive → arrived"], ["🟢", "argue → argued"]], "prompt": "{w}"}, {"num": 5, "t": "Past form · ¿cuál es el pasado?", "type": "reveal", "items": [["🟢", "tidy (ordenar)", "tidied"], ["🔵", "walk (caminar)", "walked"], ["🟣", "decide (decidir)", "decided"], ["🔵", "cook (cocinar)", "cooked"], ["🔵", "finish (terminar)", "finished"], ["🟢", "climb (trepar)", "climbed"], ["🟢", "close (cerrar)", "closed"], ["🟢", "clean (limpiar)", "cleaned"], ["🟢", "argue (discutir)", "argued"], ["🟢", "play (jugar)", "played"], ["🔵", "like (gustar)", "liked"], ["🟣", "want (querer)", "wanted"], ["🔵", "stop (parar)", "stopped"], ["🟢", "open (abrir)", "opened"], ["🔵", "jump (saltar)", "jumped"], ["🟢", "travel (viajar)", "travelled"], ["🔵", "wash (lavar)", "washed"], ["🟢", "listen (escuchar)", "listened"], ["🔵", "dance (bailar)", "danced"], ["🔵", "watch (ver (la tele))", "watched"], ["🔵", "talk (hablar)", "talked"], ["🟢", "study (estudiar)", "studied"], ["🟢", "arrive (llegar)", "arrived"], ["🔵", "help (ayudar)", "helped"], ["🟢", "live (vivir)", "lived"], ["🟣", "start (empezar)", "started"], ["🟣", "need (necesitar)", "needed"], ["🟢", "love (encantar)", "loved"], ["🟣", "visit (visitar)", "visited"], ["🟣", "post (publicar)", "posted"]]}]}], "6": [{"n": "Vocabulary", "label": "📕 Vocabulario · láminas del PDF", "a": [{"num": 1, "t": "Weekend activities · El fin de semana · listen and say", "img": "6-vocab-1", "type": "words", "items": [["🎳", "go bowling"], ["📸", "take photos"], ["🚶", "go out with a friend"], ["🥨", "have a snack"], ["🏀", "go to the club"], ["👫", "see my friends"], ["🏠", "go to a friend's house"], ["🍕", "eat pizza"], ["🏬", "go to the shopping centre"], ["👕", "buy clothes"], ["🎲", "play games"]], "prompt": "{w}"}, {"num": 1, "t": "Weekend activities · El fin de semana · What's missing?", "img": "6-vocab-1", "type": "words", "memory": true, "numbered": true, "items": [["🎳", "go bowling"], ["📸", "take photos"], ["🚶", "go out with a friend"], ["🥨", "have a snack"], ["🏀", "go to the club"], ["👫", "see my friends"], ["🏠", "go to a friend's house"], ["🍕", "eat pizza"], ["🏬", "go to the shopping centre"], ["👕", "buy clothes"], ["🎲", "play games"]], "prompt": "{w}"}, {"num": 1, "t": "Weekend activities · El fin de semana · ¿Cómo se dice en inglés?", "img": "6-vocab-1", "type": "reveal", "items": [["🎳", "ir a la bolera", "go bowling"], ["📸", "hacer fotos", "take photos"], ["🚶", "salir con un amigo", "go out with a friend"], ["🥨", "merendar", "have a snack"], ["🏀", "ir al club", "go to the club"], ["👫", "ver a mis amigos", "see my friends"], ["🏠", "ir a casa de un amigo", "go to a friend's house"], ["🍕", "comer pizza", "eat pizza"], ["🏬", "ir al centro comercial", "go to the shopping centre"], ["👕", "comprar ropa", "buy clothes"], ["🎲", "jugar a juegos", "play games"]]}, {"num": 2, "t": "Past simple · Verbos en pasado · listen and say", "img": "6-vocab-2", "type": "words", "items": [["🚶", "go → went"], ["👀", "see → saw"], ["🛍️", "buy → bought"], ["🍔", "eat → ate"], ["🥨", "have → had"], ["📸", "take → took"], ["💥", "break → broke"], ["👗", "wear → wore"], ["✍️", "write → wrote"], ["🎲", "play → played"], ["📲", "post → posted"], ["📺", "watch → watched"]], "prompt": "{w}"}, {"num": 2, "t": "Past simple · Verbos en pasado · What's missing?", "img": "6-vocab-2", "type": "words", "memory": true, "numbered": true, "items": [["🚶", "go → went"], ["👀", "see → saw"], ["🛍️", "buy → bought"], ["🍔", "eat → ate"], ["🥨", "have → had"], ["📸", "take → took"], ["💥", "break → broke"], ["👗", "wear → wore"], ["✍️", "write → wrote"], ["🎲", "play → played"], ["📲", "post → posted"], ["📺", "watch → watched"]], "prompt": "{w}"}, {"num": 2, "t": "Past simple · Verbos en pasado · ¿Cómo se dice en inglés?", "img": "6-vocab-2", "type": "reveal", "items": [["🚶", "ir", "go → went"], ["👀", "ver", "see → saw"], ["🛍️", "comprar", "buy → bought"], ["🍔", "comer", "eat → ate"], ["🥨", "tener / tomar", "have → had"], ["📸", "coger / hacer (fotos)", "take → took"], ["💥", "romper", "break → broke"], ["👗", "ponerse (ropa)", "wear → wore"], ["✍️", "escribir", "write → wrote"], ["🎲", "jugar", "play → played"], ["📲", "publicar", "post → posted"], ["📺", "ver (la tele)", "watch → watched"]]}, {"num": 3, "t": "Problems · Problemas · listen and say", "img": "6-vocab-3", "type": "words", "items": [["😠", "argue"], ["💥", "break"], ["👗", "wear"], ["✍️", "write"], ["📲", "post a photo"], ["🥔", "snacks"], ["🎒", "school bag"], ["📔", "diary"]], "prompt": "{w}"}, {"num": 3, "t": "Problems · Problemas · What's missing?", "img": "6-vocab-3", "type": "words", "memory": true, "numbered": true, "items": [["😠", "argue"], ["💥", "break"], ["👗", "wear"], ["✍️", "write"], ["📲", "post a photo"], ["🥔", "snacks"], ["🎒", "school bag"], ["📔", "diary"]], "prompt": "{w}"}, {"num": 3, "t": "Problems · Problemas · ¿Cómo se dice en inglés?", "img": "6-vocab-3", "type": "reveal", "items": [["😠", "discutir", "argue"], ["💥", "romper", "break"], ["👗", "ponerse (ropa)", "wear"], ["✍️", "escribir", "write"], ["📲", "publicar una foto", "post a photo"], ["🥔", "aperitivos", "snacks"], ["🎒", "mochila", "school bag"], ["📔", "diario", "diary"]]}, {"num": 4, "t": "How often? When? · Frecuencia y tiempo · listen and say", "img": "6-vocab-4", "type": "words", "items": [["🟢", "always"], ["🟡", "usually"], ["🟠", "sometimes"], ["⏪", "last weekend"], ["📅", "last Saturday"], ["🌙", "yesterday"]], "prompt": "{w}"}, {"num": 4, "t": "How often? When? · Frecuencia y tiempo · What's missing?", "img": "6-vocab-4", "type": "words", "memory": true, "numbered": true, "items": [["🟢", "always"], ["🟡", "usually"], ["🟠", "sometimes"], ["⏪", "last weekend"], ["📅", "last Saturday"], ["🌙", "yesterday"]], "prompt": "{w}"}, {"num": 4, "t": "How often? When? · Frecuencia y tiempo · ¿Cómo se dice en inglés?", "img": "6-vocab-4", "type": "reveal", "items": [["🟢", "siempre", "always"], ["🟡", "normalmente", "usually"], ["🟠", "a veces", "sometimes"], ["⏪", "el fin de semana pasado", "last weekend"], ["📅", "el sábado pasado", "last Saturday"], ["🌙", "ayer", "yesterday"]]}]}, {"n": "Grammar", "label": "📕 Gramática", "a": [{"num": 1, "t": "always / usually / sometimes", "type": "reveal", "items": [["🟢", "always", "I always see my friends at the weekend. (siempre)"], ["🟡", "usually", "I usually go to the club. (normalmente)"], ["🟠", "sometimes", "I sometimes go to the shopping centre. (a veces)"]]}, {"num": 2, "t": "Past simple (+)", "type": "pick", "showText": true, "items": [["Last Saturday I ___ to the shopping centre.", ["🔹 go", "🔹 went"], 1], ["We ___ a snack in a café.", ["🔹 had", "🔹 haved"], 0], ["She ___ a T-shirt.", ["🔹 buyed", "🔹 bought"], 1], ["He ___ my phone.", ["🔹 broke", "🔹 breaked"], 0], ["Jane ___ my clothes.", ["🔹 wore", "🔹 weared"], 0], ["I ___ games at home.", ["🔹 played", "🔹 plaied"], 0]]}, {"num": 3, "t": "Past simple (−) · didn't + verbo", "type": "pick", "showText": true, "items": [["I ___ to the club.", ["🔹 didn't go", "🔹 didn't went"], 0], ["He ___ pizza.", ["🔹 didn't ate", "🔹 didn't eat"], 1], ["We ___ a snack.", ["🔹 didn't have", "🔹 didn't had"], 0]]}, {"num": 4, "t": "Did…? + short answers", "type": "reveal", "items": [["👫", "… you see your friends last weekend?", "Did you see your friends last weekend? Yes, I did. / No, I didn't."], ["🎳", "… they go bowling?", "Did they go bowling? No, they didn't."], ["✏️", "Did you saw your friends?", "Did you see your friends? (Did + verbo normal)"]]}, {"num": 5, "t": "Why did you…? → Because…", "type": "reveal", "items": [["📱", "Why did Anne argue with Billy?", "Because Billy broke her phone."], ["👗", "Why did Karen argue with Jane?", "Because Jane wore her clothes."], ["🥔", "Why did Zack argue with Jason?", "Because Jason ate his snacks."], ["📲", "Why did Sarah argue with Nick?", "Because Nick posted silly photos of her."]]}]}, {"n": "Regular verbs", "label": "📕 Verbos regulares · -ed", "a": [{"num": 1, "t": "The rule · ¿t, d o id?", "type": "reveal", "items": [["🟣 /ɪd/", "El verbo termina en sonido t o d", "Se añade una sílaba: visit → visit-id · want → want-id · need → need-id"], ["🔵 /t/", "El verbo termina en sonido sordo: p, k, s, sh, ch, f (mano en el cuello: no vibra)", "watch → watch-t · walk → walk-t · dance → dans-t · stop → stop-t"], ["🟢 /d/", "Todos los demás: vocales y sonidos sonoros b, g, l, m, n, r, v, z (vibra)", "play → play-d · live → liv-d · clean → clean-d · open → open-d"]]}, {"num": 2, "t": "Spelling · ¿cómo se escribe el pasado?", "type": "reveal", "items": [["✍️ +ed", "watch · play · visit", "watched · played · visited"], ["✍️ -e → +d", "live · like · dance", "lived · liked · danced"], ["✍️ consonante + y → -ied", "study · tidy", "studied · tidied"], ["✍️ doble consonante", "stop · travel", "stopped · travelled"]]}, {"num": 3, "t": "/t/, /d/ or /ɪd/? Listen and choose", "type": "pick", "showText": true, "items": [["closed  (close → closed)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["loved  (love → loved)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["decided  (decide → decided)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 2], ["walked  (walk → walked)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["washed  (wash → washed)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["tidied  (tidy → tidied)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["played  (play → played)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["jumped  (jump → jumped)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["danced  (dance → danced)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["studied  (study → studied)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["listened  (listen → listened)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["helped  (help → helped)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["wanted  (want → wanted)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 2], ["arrived  (arrive → arrived)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["cooked  (cook → cooked)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["posted  (post → posted)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 2], ["visited  (visit → visited)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 2], ["cleaned  (clean → cleaned)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["argued  (argue → argued)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["opened  (open → opened)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["needed  (need → needed)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 2], ["climbed  (climb → climbed)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["started  (start → started)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 2], ["talked  (talk → talked)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["stopped  (stop → stopped)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["liked  (like → liked)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["travelled  (travel → travelled)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1], ["finished  (finish → finished)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["watched  (watch → watched)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 0], ["lived  (live → lived)", ["🔵 /t/", "🟢 /d/", "🟣 /ɪd/"], 1]]}, {"num": 4, "t": "30 regular verbs · listen and say", "type": "words", "items": [["🟣", "visit → visited"], ["🟣", "want → wanted"], ["🟣", "need → needed"], ["🟣", "start → started"], ["🟣", "decide → decided"], ["🟣", "post → posted"], ["🔵", "watch → watched"], ["🔵", "walk → walked"], ["🔵", "talk → talked"], ["🔵", "like → liked"], ["🔵", "help → helped"], ["🔵", "cook → cooked"], ["🔵", "dance → danced"], ["🔵", "jump → jumped"], ["🔵", "wash → washed"], ["🔵", "finish → finished"], ["🔵", "stop → stopped"], ["🟢", "play → played"], ["🟢", "listen → listened"], ["🟢", "live → lived"], ["🟢", "love → loved"], ["🟢", "clean → cleaned"], ["🟢", "climb → climbed"], ["🟢", "open → opened"], ["🟢", "close → closed"], ["🟢", "travel → travelled"], ["🟢", "study → studied"], ["🟢", "tidy → tidied"], ["🟢", "arrive → arrived"], ["🟢", "argue → argued"]], "prompt": "{w}"}, {"num": 5, "t": "Past form · ¿cuál es el pasado?", "type": "reveal", "items": [["🟢", "close (cerrar)", "closed"], ["🟢", "love (encantar)", "loved"], ["🟣", "decide (decidir)", "decided"], ["🔵", "walk (caminar)", "walked"], ["🔵", "wash (lavar)", "washed"], ["🟢", "tidy (ordenar)", "tidied"], ["🟢", "play (jugar)", "played"], ["🔵", "jump (saltar)", "jumped"], ["🔵", "dance (bailar)", "danced"], ["🟢", "study (estudiar)", "studied"], ["🟢", "listen (escuchar)", "listened"], ["🔵", "help (ayudar)", "helped"], ["🟣", "want (querer)", "wanted"], ["🟢", "arrive (llegar)", "arrived"], ["🔵", "cook (cocinar)", "cooked"], ["🟣", "post (publicar)", "posted"], ["🟣", "visit (visitar)", "visited"], ["🟢", "clean (limpiar)", "cleaned"], ["🟢", "argue (discutir)", "argued"], ["🟢", "open (abrir)", "opened"], ["🟣", "need (necesitar)", "needed"], ["🟢", "climb (trepar)", "climbed"], ["🟣", "start (empezar)", "started"], ["🔵", "talk (hablar)", "talked"], ["🔵", "stop (parar)", "stopped"], ["🔵", "like (gustar)", "liked"], ["🟢", "travel (viajar)", "travelled"], ["🔵", "finish (terminar)", "finished"], ["🔵", "watch (ver (la tele))", "watched"], ["🟢", "live (vivir)", "lived"]]}]}]};
+const AB={"2": [{"n": "Vocabulary", "label": "📗 Activity Book", "a": []}, {"n": "Grammar", "label": "📗 Activity Book", "a": []}], "3": [{"n": "Vocabulary", "label": "📗 Activity Book", "a": []}, {"n": "Grammar", "label": "📗 Activity Book", "a": []}], "4": [{"n": "Vocabulary", "label": "📗 Activity Book", "a": []}, {"n": "Grammar", "label": "📗 Activity Book", "a": []}, {"n": "Regular verbs", "label": "📗 Activity Book", "a": []}], "5": [{"n": "Vocabulary", "label": "📗 Activity Book", "a": []}, {"n": "Grammar", "label": "📗 Activity Book", "a": []}, {"n": "Regular verbs", "label": "📗 Activity Book", "a": []}], "6": [{"n": "Vocabulary", "label": "📗 Activity Book", "a": []}, {"n": "Grammar", "label": "📗 Activity Book", "a": []}, {"n": "Regular verbs", "label": "📗 Activity Book", "a": []}]};
+const KEYS=[];
+const BOOK=()=>state.book==="ab"?AB:ACTS;
+const GEN={
+ doeslive:()=>{const a=pickR([["🦁","the lion","live on land",1],["🐋","the whale","live on land",0,"It lives in the ocean."],["🦜","the parrot","fly",1],["🐍","the snake","climb trees",1],["🐟","the fish","fly",0,"It swims."],["🐒","the monkey","eat fruit",1],["🦦","the otter","swim",1],["🐯","the tiger","eat plants",0,"It eats meat."]]);
+   return {e:a[0]+" ❓",q:`Does ${a[1]} ${a[2]}?`,a:a[3]?"Yes, it does.":`No, it doesn't. ${a[4]}`}},
+ did6b:()=>{const a=pickR([["🎨","Did Picasso paint pictures?","Yes, he did."],["🧪","Did Marie Curie discover radium?","Yes, she did."],["🎹","Did Mozart play the guitar?","No, he didn't. He played the piano."],["✈️","Did Amelia Earhart cross the Atlantic?","Yes, she did."],["☎️","Did Leonardo da Vinci invent the telephone?","No, he didn't. Bell invented it."],["🔬","Did Ramón y Cajal work in a hospital?","Yes, he did."]]);
+   return {e:a[0],q:a[1],a:a[2]}},
+ can:()=>{const a=pickR([["🦜","parrots","fly","swim"],["🐟","fish","swim","climb"],["🐸","frogs","jump","fly"],["🐒","monkeys","climb","fly"],["🐍","snakes","crawl","run"],["🐯","tigers","run","fly"],["🐘","elephants","swim","jump"]]);
+   return {e:a[0]+" ✔ "+a[2]+"  ✘ "+a[3],q:`What can ${a[1]} do?`,a:`${a[1][0].toUpperCase()+a[1].slice(1)} can ${a[2]}. They can't ${a[3]}.`}},
+ wguess:()=>{const w=pickR([["🌧️","raining"],["☀️","sunny"],["🌨️","snowing"],["💨","windy"],["☁️","cloudy"],["🥵","hot"],["🥶","cold"]]),o=pickR(["sunny","raining","windy","snowing","cloudy"].filter(x=>x!==w[1]));
+   return {e:"🎨 ❓",q:`Is it ${o}?  …  Is it ${w[1]}?`,a:`No, it isn't. … Yes, it is! ${w[0]} It's ${w[1]}.`}},
+ season:()=>{const s=pickR([["⛄","winter","make a snowman"],["🏖️","summer","go to the beach"],["🌸","spring","play football"],["🍂","autumn","go to the mountains"]]);
+   return {e:s[0],q:"What's your favourite season?",a:`My favourite season is ${s[1]}. In ${s[1]} I ${s[2]}.`}},
+ wopinion:()=>{const w=pickR([["☀️","sunny days","I can play outside"],["🌨️","snowy days","I can make a snowman"],["🌧️","rainy days","I can jump in puddles"],["💨","windy days","I can fly a kite"]]);
+   return {e:w[0],q:"What's your favourite weather?",a:`I like ${w[1]} because ${w[2]}.`}},
+ doeseat:()=>{const a=pickR([["🐯","the tiger","meat",["plants","nuts"]],["🐿️","the chipmunk","nuts",["meat","fish"]],["🐋","the whale","small fish",["nuts","fruits"]],["🦇","the bat","insects",["meat","nuts"]],["🦝","the raccoon","fruits",["nuts","meat"]]]);
+   const yes=Math.random()<.5,f=yes?a[2]:pickR(a[3]);
+   return {e:a[0]+" ❓",q:`Does ${a[1]} eat ${f}?`,a:yes?`Yes, it does.`:`No, it doesn't. It eats ${a[2]}.`}},
+ clues5:()=>{const a=pickR([["🦦","It lives in water. It swims. It eats fish.","An otter!"],["🐯","It lives on land. It runs and hunts. It eats meat.","A tiger!"],["🦇","It lives in trees. It sleeps all day. It flies at night.","A bat!"],["🐿️","It lives in the forest. It climbs trees. It eats nuts.","A chipmunk!"],["🐋","It lives in the ocean. It's very big. It swims.","A whale!"]]);
+   return {e:"❓",q:a[1],a:a[0]+" "+a[2]}},
+ did6:()=>{const p=pickR([["✈️","your grandfather","fly planes","He was a pilot."],["🏥","your grandmother","work in a hospital","She was a doctor."],["🎨","your grandfather","paint pictures","He was an artist."],["⛵","your grandmother","travel on ships","She was a sailor."],["🎻","your grandfather","play the violin","He was a musician."]]);
+   return {e:p[0],q:`Did ${p[1]} ${p[2]}?`,a:`Yes, ${p[3].startsWith("He")?"he":"she"} did. ${p[3]}`}},
+ job6:()=>{const j=pickR([["👩‍🍳","A chef","cooks food","in a restaurant"],["🧑‍🔧","A mechanic","repairs cars","in a garage"],["🧑‍⚕️","A nurse","helps sick people","in a hospital"],["🧑‍🎨","A painter","paints houses","in different places"],["🧑‍🔬","A scientist","does experiments","in a lab"]]);
+   return {e:j[0],q:`${j[1]}… (what? where?)`,a:`${j[1]} ${j[2]} ${j[3]}.`}},
+ want6:()=>{const j=pickR([["👩‍🍳","a chef","I like cooking"],["🧑‍🔬","a scientist","I like experiments"],["🧑‍⚕️","a nurse","I want to help people"],["✈️","a pilot","I want to travel"],["🧑‍🔧","a mechanic","I like cars"]]);
+   return {e:j[0],q:"What do you want to be?",a:`I want to be ${j[1]} because ${j[2]}.`}}
+};
+const clean=(t,A)=>A.say.startsWith("Number")?t.replace(/^(\d+).*/,"$1").replace(/^[a-e] · /,""):t.replace(/^\d+\s+\S+\s+/,"").replace(/^[a-e] · /,"");
+const pickR=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function speak(list){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();[].concat(list).forEach(t=>{const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.85;speechSynthesis.speak(u)})}catch(e){}}
+function ax(){const k=state.book+"-"+state.ac+"-"+state.al+"-"+state.aa;return state.ax[k]||(state.ax[k]={})}
+function keyPage(){const ab=state.book==="ab",c=state.ac,base=c==="2"?(ab?10:16):(ab?14:18);return (ab?"ab":"pb")+c+"-"+(base+state.al)}
+function curAct(){const L=BOOK()[state.ac];return L[state.al].a[state.aa]}
+function actsScene(){
+  if(!state.ac||!CFG.courses.some(x=>x.id===state.ac)){state.ac=CFG.courses[0].id;state.al=0;state.aa=0}
+  {const has=b=>{const L=(b==="ab"?AB:ACTS)[state.ac]||[];return L[state.al]&&L[state.al].a.length};if(!has(state.book))state.book=has("pb")?"pb":"ab";}
+  const L=BOOK()[state.ac]; if(state.al>=ACTS[state.ac].length){state.al=0;state.aa=0} if(state.aa>=L[state.al].a.length)state.aa=0;
+  const A=curAct(), x=ax(), cid=state.ac, isAB=state.book==="ab";
+  let h=`<p class="hint">MORNING CYCLE 13-12-2026 · UNIT 3 · repaso para la prueba del 16 · vocabulario, gramática y verbos regulares (4º–6º) · 📖 = lámina del PDF</p>
+  <div class="ctabs">${CFG.courses.map(c=>`<button type="button" style="--lc:var(--c${c.id})" class="${c.id===cid?"on":""}" data-ac="${c.id}">${esc(c.name)} · ${esc(c.title)}</button>`).join("")}</div>
+  <div class="ltabs">${ACTS[cid].map((l,i)=>`<button type="button" class="${i===state.al?"on":""}" data-al="${i}">${esc(l.n.replace(/\s*(·\s*)?PB p\.\d+/,""))}</button>`).join("")}</div>
+  <div class="books">${[["pb","📕 1 · Pupil's Book",ACTS],["ab","📗 2 · Activity Book",AB]].map(([bk,lab,B])=>{const LL=(B[cid]||[])[state.al];
+    return `<div class="bcol ${bk}"><h3>${esc(LL&&LL.label?LL.label:lab)}</h3>${LL&&LL.a.length?`<div class="apills">${LL.a.map((a,i)=>`<button type="button" style="--lc:var(--c${cid})" class="${state.book===bk&&i===state.aa?"on":""}" data-bk="${bk}" data-aa="${i}"><b>${a.num}</b> ${esc(a.t)}</button>`).join("")}</div>`:`<p class="hint">Nada de este libro en esta parte.</p>`}</div>`}).join("")}</div>
+  ${state.pop?"":`<p class="hint">👆 Toca una actividad para abrirla</p>`}`;
+  const h0=h; h=`<div class="pop" id="pop"><div class="pbox"><button type="button" class="btn ghost popx" id="popX" aria-label="Cerrar">✕ Cerrar</button>
+  <div class="abox" style="--lc:var(--c${cid})"><h2 class="atitle"><span>${A.num}</span>${esc(A.t)}</h2>
+  <div class="media">${A.audio?`<audio controls preload="none" src="audio/${A.audio}.mp3"></audio>`:""}${A.video?`<video controls preload="none" src="audio/${A.video}.mp4" style="width:100%;max-width:720px;border-radius:14px"></video>`:""}${A.img&&A.type!=="song"?`<button type="button" class="btn ghost" id="pgT">${x.pg?"📖 Ocultar página":"📖 Ver página del libro"}</button>`:""}${A.img&&KEYS.includes(A.img)?`<button type="button" class="btn ghost" id="pgK">${x.key?"✅ Ocultar corrección":"✅ Ver corregida"}</button>`:""}</div>
+  ${x.key&&A.img&&KEYS.includes(A.img)?`<img class="pgimg" src="img/${A.img}-k.jpg" alt="Página corregida">`:""}
+  ${A.note?`<p class="hint">⚠️ ${esc(A.note)}</p>`:""}
+  ${A.img&&(x.pg||A.type==="song")?`<img class="pgimg" src="img/${A.img}.jpg" alt="Página del ${isAB?"Activity Book":"Pupil's Book"}">`:""}`;
+  const T=A.type;
+  if(T==="words"){
+    const hid=A.memory&&x.hidden;
+    h+=`<div class="wgrid">${A.items.map(([e,w],i)=>{const st=x.target==null?"":x.tap===i?(i===x.target?"right":"wrong"):(x.show&&i===x.target?"right":"");
+      return `<button type="button" class="wt ${st}" data-wi="${i}">${A.numbered?`<i class="wn">${i+1}</i>`:""}${hid?`<span class="em">❔</span>`:`<span class="em ${A.sound?"snd":""}">${esc(e)}</span>${esc(w)}`}</button>`}).join("")}</div>`;
+    if(A.memory){
+      h+=`<div class="row"><button class="btn ${x.hidden?"ghost":""}" id="wHide" type="button">${x.hidden?"👀 Mostrar":"🙈 Ocultar dibujos"}</button>${x.hidden?`<button class="btn" id="wNum" type="button">🎲 Number…?</button>`:""}</div>
+      ${x.hidden&&x.target!=null?`<div class="answer">Number ${x.target+1}? ${x.show?`→ <span class="pos">It's ${esc(A.items[x.target][1])}.</span>`:""}</div><div class="row"><button class="btn ghost" id="wShow" type="button">Ver respuesta</button></div>`:""}`;
+    }else{
+      h+=`<div class="row"><button class="btn" id="wOne" type="button">🔊 ${A.find?"Find…":"Say one"}</button>${x.target!=null?`<button class="btn ghost" id="wAgain" type="button">🔁 Repetir</button><button class="btn ghost" id="wShow" type="button">Ver respuesta</button>`:""}<button class="btn ghost" id="wAll" type="button">🔊 Todas</button></div>
+      <p class="hint">${A.find?"Suena «Find the…!»: un alumno toca el objeto.":"Toca un dibujo para oírlo y repetir. «Say one»: suena una palabra y la señalan."}</p>`;
+    }
+  }
+  if(T==="order"){
+    const seq=x.seq;
+    h+=`<div class="wgrid">${A.items.map(([e,w],i)=>{const k=seq?seq.indexOf(i):-1;return `<div class="wt ${x.show&&k>=0?"right":""}"><i class="wn">${x.show&&k>=0?k+1:"?"}</i><span class="em">${esc(e)}</span>${esc(w)}</div>`}).join("")}</div>
+    <div class="row"><button class="btn" id="oNew" type="button">🎲 Nuevo orden y escuchar</button>${seq?`<button class="btn ghost" id="oPlay" type="button">🔁 Escuchar otra vez</button><button class="btn ghost" id="oShow" type="button">Ver números</button>`:""}</div>
+    <p class="hint">Escuchan y escriben el número de cada objeto en el orden en que suena. Después, cantad:</p>
+    <div class="chant">${A.chant.map(([t,e],i)=>`<div class="cl ${x.cl===i?"now":""}"><span>${esc(e)}</span>${esc(t)}</div>`).join("")}</div>
+    <div class="row"><button class="btn ghost" id="cPlay" type="button">🎵 Chant</button></div>`;
+  }
+  if(T==="number"){x.nums=x.nums||[];
+    h+=`<div class="wgrid">${A.items.map(([e,w],i)=>{const k=x.nums.indexOf(i);return `<button type="button" class="wt ${k>=0?"right":""}" data-nb="${i}"><i class="wn">${k>=0?k+1:"?"}</i><span class="em">${esc(e)}</span>${esc(w)}</button>`}).join("")}</div>
+    <div class="row"><button class="btn ghost" id="nbReset" type="button">↺ Borrar números</button></div><p class="hint">Pon el audio. Tocad los objetos en el orden en que suenan: se numeran solos. Después, cantad.</p>`;}
+  if(T==="song"){h+=`<p class="hint">${esc(A.tip||"")}</p>`;}
+  if(T==="chant"){
+    h+=`<div class="chant">${A.chant.map(([t,e],i)=>`<div class="cl ${x.cl===i?"now":""}"><span>${esc(e)}</span>${esc(t)}</div>`).join("")}</div>
+    <div class="row"><button class="btn" id="cPlay" type="button">🎵 Chant y gestos</button></div><p class="hint">Cada línea se ilumina y suena: la repiten haciendo el gesto.</p>`;
+  }
+  if(T==="match"){
+    if(!x.order)x.order=shuf(A.pairs.map((_,i)=>i));x.done=x.done||[];
+    h+=`<div class="mcols"><div class="mcol">${A.pairs.map((p,i)=>`<button type="button" class="mi ${x.done.includes(i)?"right":x.sel===i?"on":""}" data-ml="${i}">${esc(p[0])}</button>`).join("")}</div>
+    <div class="mcol">${x.order.map(i=>`<button type="button" class="mi ${x.done.includes(i)?"right":x.bad===i?"wrong":""}" data-mr="${i}">${esc(A.pairs[i][1])}</button>`).join("")}</div></div>
+    ${x.last!=null?`<div class="answer"><span class="pos">${esc(A.pairs[x.last][2]||A.say.replace("{l}",clean(A.pairs[x.last][0],A)).replace("{r}",clean(A.pairs[x.last][1],A)))}</span></div>`:""}
+    <div class="row"><button class="btn ghost" id="mReset" type="button">↺ Empezar otra vez</button></div><p class="hint">Toca uno de la izquierda y luego su pareja. ${x.done.length}/${A.pairs.length}</p>`;
+  }
+  if(T==="reveal"||T==="gen"){
+    if(T==="gen"&&!x.cur)x.cur=GEN[A.gen]();
+    const it=T==="gen"?x.cur:{e:A.items[x.i||0][0],q:A.items[x.i||0][1],a:A.items[x.i||0][2]};
+    h+=`<div class="bigcard"><div class="em">${esc(it.e)}</div><div class="p">${esc(it.q)}</div>${x.open?`<div class="a">${esc(it.a)}</div>`:""}</div>
+    <div class="row">${x.open?"":`<button class="btn" id="rOpen" type="button">Ver respuesta</button>`}<button class="btn ghost" id="rSay" type="button">🔊</button>
+    ${T==="gen"?`<button class="btn ${x.open?"":"ghost"}" id="rNew" type="button">🎲 Otra</button>`:`<button class="btn ghost" id="rPrev" type="button" ${!(x.i>0)?"disabled":""}>←</button><span class="hint">${(x.i||0)+1}/${A.items.length}</span><button class="btn ${x.open?"":"ghost"}" id="rNext" type="button" ${(x.i||0)>=A.items.length-1?"disabled":""}>→</button>`}</div>`;
+  }
+  if(T==="pick"){
+    const i=x.i||0,it=A.items[i];
+    h+=`${A.showText?`<div class="bigcard"><div class="p">${esc(it[0])}</div></div>`:`<div class="answer">${x.ans!=null||x.show?esc(it[0]):"🔊 Escucha…"}</div>`}
+    <div class="wgrid">${it[1].map((o,k)=>`<button type="button" class="wt ${x.ans===k?(k===it[2]?"right":"wrong"):""}" data-pk="${k}"><span class="em">${esc(o.split(" ")[0])}</span>${esc(o.split(" ").slice(1).join(" "))}</button>`).join("")}</div>
+    <div class="row"><button class="btn ghost" id="pSay" type="button">🔊 Escuchar</button><button class="btn ghost" id="pPrev" type="button" ${i?"":"disabled"}>←</button><span class="hint">${i+1}/${A.items.length}</span><button class="btn" id="pNext" type="button" ${i>=A.items.length-1?"disabled":""}>→</button></div>`;
+  }
+  if(T==="tf"){
+    const i=x.i||0,it=A.items[i],y=state.ac==="6"?["True","False"]:["Yes","No"];
+    h+=`<div class="bigcard"><div class="em">${esc(it[0])}</div><div class="p">${esc(it[1])}</div>${x.ans!=null?`<div class="a" style="color:${(x.ans===it[2])?"var(--ok)":"var(--bad)"}">${x.ans===it[2]?"✔ ":"✘ "}${esc(it[3])}</div>`:""}</div>
+    <div class="row"><button class="btn tfb ${x.ans===1?(it[2]?"okb":"badb"):""}" data-tf="1" type="button">👍 ${y[0]}</button><button class="btn tfb ${x.ans===0?(!it[2]?"okb":"badb"):""}" data-tf="0" type="button">👎 ${y[1]}</button></div>
+    <div class="row"><button class="btn ghost" id="tPrev2" type="button" ${i?"":"disabled"}>←</button><span class="hint">${i+1}/${A.items.length}</span><button class="btn ghost" id="tNext2" type="button" ${i>=A.items.length-1?"disabled":""}>→</button></div>`;
+  }
+  if(T==="kwl"){
+    const c=(t,ic,arr,show)=>`<div class="kcol"><h4>${ic} ${t}</h4>${arr.map(s=>`<p>${show?esc(s):"…"}</p>`).join("")}</div>`;
+    h+=`<div class="kwl">${c("I know","✅",A.k,true)}${c("I want to know","❓",A.w,x.st>=1)}${c("I've learnt","💡",A.l,x.st>=2)}</div>
+    <div class="row">${(x.st||0)<2?`<button class="btn" id="kNext" type="button">${(x.st||0)===0?"Mostrar preguntas":"Mostrar lo aprendido"}</button>`:`<button class="btn ghost" id="kReset" type="button">↺</button>`}</div>`;
+  }
+  if(!state.pop) return h0;
+  return h0+h+`</div></div></div>`;
+}
+function actsBind(sc){
+  const A=STEPS[state.step].id==="acts"?curAct():null; if(!A)return; const x=ax();
+  sc.querySelectorAll("[data-ac]").forEach(b=>b.onclick=()=>{state.pop=false;state.book="pb";state.ac=b.dataset.ac;state.al=0;state.aa=0;render()});
+  sc.querySelectorAll("[data-al]").forEach(b=>b.onclick=()=>{state.pop=false;state.book="pb";state.al=+b.dataset.al;state.aa=0;render()});
+  sc.querySelectorAll("[data-aa]").forEach(b=>b.onclick=()=>{state.book=b.dataset.bk||state.book;state.aa=+b.dataset.aa;state.pop=true;render()});
+  const on=(id,fn)=>{const e=$("#"+id);if(e)e.onclick=fn};
+  const P=w=>(A.prompt||"{w}").replace("{w}",w);
+  on("popX",()=>{state.pop=false;try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll("audio").forEach(a=>a.pause());render()});
+  const pp=document.getElementById("pop"); if(pp) pp.onclick=e=>{if(e.target===pp){state.pop=false;render()}};
+  on("pgT",()=>{x.pg=!x.pg;render()});
+  on("pgK",()=>{x.key=!x.key;render()});
+  sc.querySelectorAll("[data-nb]").forEach(b=>b.onclick=()=>{const i=+b.dataset.nb;const k=x.nums.indexOf(i);if(k>=0)x.nums.splice(k,1);else x.nums.push(i);render()});
+  on("nbReset",()=>{x.nums=[];render()});
+  sc.querySelectorAll("[data-wi]").forEach(b=>b.onclick=()=>{const i=+b.dataset.wi;if(A.memory&&x.hidden){return}if(x.target!=null&&!A.memory){x.tap=i;render();if(i===x.target)speak(P(A.items[i][1]))}else speak(A.items[i][1])});
+  on("wOne",()=>{x.target=Math.floor(Math.random()*A.items.length);x.tap=null;x.show=false;render();speak(P(A.items[x.target][1]))});
+  on("wAgain",()=>speak(P(A.items[x.target][1])));
+  on("wShow",()=>{x.show=true;render()});
+  on("wAll",()=>speak(A.items.map(i=>i[1])));
+  on("wHide",()=>{x.hidden=!x.hidden;x.target=null;x.show=false;render()});
+  on("wNum",()=>{x.target=Math.floor(Math.random()*A.items.length);x.show=false;render();speak("Number "+(x.target+1)+"?")});
+  const playSeq=()=>speak(x.seq.map((i,k)=>"Number "+(k+1)+". "+A.line.replace("{w}",A.items[i][1])));
+  on("oNew",()=>{x.seq=shuf(A.items.map((_,i)=>i));x.show=false;render();playSeq()});
+  on("oPlay",playSeq); on("oShow",()=>{x.show=true;render()});
+  on("cPlay",()=>{const C=A.chant;let i=0;clearInterval(x.ci);x.cl=0;render();speak(C.map(c=>c[0]));x.ci=setInterval(()=>{i++;if(i>=C.length){clearInterval(x.ci);x.cl=null}else x.cl=i;if(STEPS[state.step].id==="acts")render()},2600)});
+  sc.querySelectorAll("[data-ml]").forEach(b=>b.onclick=()=>{const i=+b.dataset.ml;if(x.done.includes(i))return;x.sel=i;x.bad=null;render()});
+  sc.querySelectorAll("[data-mr]").forEach(b=>b.onclick=()=>{const i=+b.dataset.mr;if(x.sel==null||x.done.includes(i))return;
+    if(i===x.sel){x.done.push(i);x.last=i;x.sel=null;x.bad=null;render();const t=$(".abox .answer");if(t)speak(t.textContent)}else{x.bad=i;render()}});
+  on("mReset",()=>{x.order=null;x.done=[];x.sel=null;x.last=null;x.bad=null;render()});
+  const cur=()=>A.type==="gen"?x.cur:{q:A.items[x.i||0][1],a:A.items[x.i||0][2]};
+  on("rOpen",()=>{x.open=true;render();speak(cur().a)});
+  on("rSay",()=>speak(x.open?[cur().q,cur().a]:cur().q));
+  on("rNew",()=>{x.cur=GEN[A.gen]();x.open=false;render()});
+  on("rNext",()=>{x.i=(x.i||0)+1;x.open=false;render()}); on("rPrev",()=>{x.i=(x.i||0)-1;x.open=false;render()});
+  on("pSay",()=>speak(A.items[x.i||0][0]));
+  sc.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>{x.ans=+b.dataset.pk;render();if(x.ans===A.items[x.i||0][2])speak(A.showText?b.textContent.trim():A.items[x.i||0][0])});
+  on("pNext",()=>{x.i=(x.i||0)+1;x.ans=null;render();if(!A.showText)speak(A.items[x.i][0])}); on("pPrev",()=>{x.i=(x.i||0)-1;x.ans=null;render()});
+  sc.querySelectorAll("[data-tf]").forEach(b=>b.onclick=()=>{x.ans=+b.dataset.tf;render();speak(A.items[x.i||0][3])});
+  on("tNext2",()=>{x.i=(x.i||0)+1;x.ans=null;render()}); on("tPrev2",()=>{x.i=(x.i||0)-1;x.ans=null;render()});
+  on("kNext",()=>{x.st=(x.st||0)+1;render();speak((x.st===1?A.w:A.l))}); on("kReset",()=>{x.st=0;render()});
+}
+
+function getDeck(c){
+  if(!state.deck[c.id]){const o=c.items.map((_,k)=>k);for(let k=o.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[o[k],o[r]]=[o[r],o[k]]}state.deck[c.id]={order:o,pos:-1,open:false}}
+  return state.deck[c.id];
+}
+function render(){
+  renderSteps();
+  const now=new Date(), h=now.getHours();
+  const greet=h<14?"Good morning":"Good afternoon";
+  const sc=$("#scene"); let html="";
+  const id=STEPS[state.step].id;
+
+  if(id==="hello"){ html=helloScene(greet,now); }
+
+  if(id==="mood"){
+    const m=state.mood;
+    let ans="I'm …";
+    if(m){ans=`I'm <span class="pos">${m}</span>.`;
+      const other=MOODS.find(x=>x[1]!==m&&x[1]!=="ill")[1];
+      ans+=` <span class="neg">I'm not ${m==="tired"?"sad":"tired"}</span>.`;}
+    html=`<p class="hint">ESTADO DE ÁNIMO · toca una cara (cada toque suma un voto)</p><h1 class="q">How are you today?</h1>
+    <div class="grid">${MOODS.map(([e,w])=>`<button type="button" class="tile ${state.mood===w?"on":""}" data-m="${w}"><span class="em">${e}</span>${w}<span class="count">${state.moodCount[w]||0}</span></button>`).join("")}</div>
+    <div class="answer">${ans}</div>
+    ${levels(JOINT.moodLevels)}
+    <div class="row"><button class="btn ghost" id="moodReset" type="button">Borrar votos</button></div>`;
+  }
+
+  if(id==="date"){
+    const d=now.getDay(), mo=now.getMonth(), n=now.getDate(), y=now.getFullYear();
+    const yd=new Date(now); yd.setDate(n-1); const tm=new Date(now); tm.setDate(n+1);
+    html=`<p class="hint">TODOS JUNTOS · FECHA · que adivinen; la buena se pone en verde</p><h1 class="q">What day is it today?</h1>
+    <div class="grid small">${[1,2,3,4,5,6,0].map(i=>`<button type="button" class="tile ${state.day===i?(i===d?"right":"wrong"):""}" data-d="${i}">${DAYS[i]}</button>`).join("")}</div>
+    <h1 class="q" style="font-size:clamp(1.6rem,4vw,2.6rem)">What month is it?</h1>
+    <div class="grid small">${MONTHS.map((x,i)=>`<button type="button" class="tile ${state.month===i?(i===mo?"right":"wrong"):""}" data-mo="${i}">${x}</button>`).join("")}</div>
+    <p class="hint">🎵 DAYS OF THE WEEK · canción (se abre en YouTube)</p>
+    <div class="links">${SONGS.map(([u,t])=>linkCard(u,"▶️","Days of the week",t)).join("")}</div>
+    <div class="row"><button class="btn" id="showDate" type="button">${state.dateShown?"Ocultar":"Mostrar"} la fecha completa</button></div>
+    ${state.dateShown?`<div class="answer">Today is <span class="pos">${DAYS[d]}</span>, the ${ord(n)} of ${MONTHS[mo]}, ${y}.</div>
+    <div class="levels">
+      <div class="lv" style="--lc:var(--c2)"><h4>Number · 2º 3º 4º</h4><p>It's the ${ord(n)} (${NUMW[n]}).</p></div>
+      <div class="lv" style="--lc:var(--teal)"><h4>Yesterday was… · 5º 6º</h4><p>${DAYS[yd.getDay()]}, the ${NUMW[yd.getDate()]} of ${MONTHS[yd.getMonth()]}.</p></div>
+      <div class="lv" style="--lc:var(--accent)"><h4>Tomorrow is…</h4><p>${DAYS[tm.getDay()]}, the ${NUMW[tm.getDate()]} of ${MONTHS[tm.getMonth()]}.</p></div>
+      <div class="lv" style="--lc:var(--sun)"><h4>Season</h4><p>It's ${season(mo)}.</p></div></div>`:""}`;
+  }
+
+  if(id==="weather"){
+    const ws=state.weather; let ans="It's …";
+    if(ws.length){
+      const pos=ws.length===1?ws[0]:ws.slice(0,-1).join(", ")+" and "+ws[ws.length-1];
+      const hasT=ws.some(w=>TEMPS.includes(w)); const notW=WEATHER.map(x=>x[1]).find(w=>!ws.includes(w)&&!(hasT&&TEMPS.includes(w)));
+      ans=`It's <span class="pos">${pos}</span>. <span class="neg">It isn't ${notW}</span>.`;
+    }
+    html=`${corBanner()}<p class="hint">TODOS JUNTOS · EL TIEMPO · se pueden marcar varias (sunny + cold…)</p><h1 class="q">What's the weather like today?</h1>
+    <div class="grid">${WEATHER.concat(WEATHER_PLUS).map(([e,w])=>`<button type="button" class="tile ${ws.includes(w)?"on":""}" data-w="${w}"><span class="em">${e}</span>${w}</button>`).join("")}</div>
+    ${true?`<p class="hint">🌡️ HOW HOT IS IT? · toca la temperatura</p><div class="scale">${SCALE.map(([d,w,e])=>`<button type="button" class="${ws.includes(w)?"on":""}" data-w="${w}"><span>${e}</span><b>${d}</b>${w}</button>`).join("")}</div>`:""}
+    <div class="answer">${ans}</div>${levels(JOINT.weatherLevels)}`;
+  }
+
+  if(id==="time"){
+    const hh=now.getHours(), mm=now.getMinutes();
+    html=`<p class="hint">TODOS JUNTOS · LA HORA · que la digan antes de mostrarla</p><h1 class="q">What time is it?</h1>
+    <button class="btn" id="wolfOpen" type="button" style="font-size:1.2rem;padding:14px 24px">🐺 Catch the Wolf!</button>
+    <button class="btn ghost" id="wolfTeams" type="button" style="font-size:1.1rem;padding:12px 22px">🐺 vs 👧🏻 Catch the Wolf! · Teams</button>
+    <div class="clock">${String(hh%12||12)}:${String(mm).padStart(2,"0")}</div>
+    <div class="row"><button class="btn" id="showTime" type="button">${state.timeShown?"Ocultar":"Mostrar"} en palabras</button></div>
+    ${state.timeShown?`<div class="answer">${timeWords(now)}</div>`:""}
+    <p class="hint">🎲 JUEGOS (se abren en Twinkl)</p>
+    <div class="links">${GAMES.map(g=>linkCard(...g)).join("")}</div>`;
+  }
+
+  if(id==="acts"){ if(!state.book)state.book="pb"; html=actsScene(); }
+
+  if(id==="review"){
+    const c=CFG.courses.find(x=>x.id===state.course);
+    const d=getDeck(c), it=d.pos>=0?c.items[d.order[d.pos]]:null;
+    html=`<p class="hint">UNIT 3 CHALLENGE · saca una carta, que la digan en voz alta y revela; punto al equipo</p>
+    <div class="ctabs">${CFG.courses.map(x=>`<button type="button" style="--lc:var(--c${x.id})" class="${x.id===state.course?"on":""}" data-c="${x.id}">${esc(x.name)} · ${esc(x.title)}</button>`).join("")}</div>
+    <div class="rule" style="--lc:var(--c${c.id})">${fmt(c.rule)}</div>
+    <div class="deck" style="--lc:var(--c${c.id})">
+      ${it?`<div class="bigcard"><span class="tag">${esc(it.t)}</span>${it.e?`<div class="em">${esc(it.e)}</div>`:""}${it.q!=="…"||!it.e?`<div class="p">${esc(it.q)}</div>`:""}
+        ${d.open?`<div class="a">${fmt(it.a)}</div>`:""}</div>`
+      :`<div class="bigcard back"><div class="em">🃏</div><div class="p">${c.items.length} cards · Unit 3 · repaso prueba</div></div>`}
+      <div class="prog">${c.items.map((_,k)=>`<i class="${k<=d.pos?"done":""}"></i>`).join("")}</div>
+      <div class="row">
+        ${it&&!d.open?`<button class="btn" id="reveal" type="button">Ver respuesta</button>`:""}${it?`<button class="btn ghost" id="rvSay" type="button">🔊</button>`:""}
+        ${d.pos<c.items.length-1?`<button class="btn ${it&&!d.open?"ghost":""}" id="draw" type="button">🎲 ${it?"Siguiente carta":"Sacar carta"}</button>`:`<button class="btn ghost" id="shuffle" type="button">↺ Barajar otra vez</button>`}
+      </div>
+    </div>
+    <div class="teams">${["A","B"].map(t=>`<div class="team">Team ${t} <b>${state.score[t]}</b><button type="button" data-pt="${t}">+1</button></div>`).join("")}<button class="btn ghost" id="sReset" type="button">0 · 0</button></div>`;
+  }
+
+  if(id==="bye"){
+    const tm=new Date(now); tm.setDate(now.getDate()+1);
+    html=`<p class="hint">CIERRE</p><h1 class="q">${esc(CFG.exitQ)}</h1>
+    ${levels(CFG.exitLevels)}
+    <div class="answer">Goodbye, class! See you soon! 👋</div>`;
+  }
+
+  const ps=(document.getElementById("pop")||{}).scrollTop||0;
+  sc.innerHTML=html; bind();
+  const np=document.getElementById("pop"); if(np) np.scrollTop=ps;
+}
+
+function bind(){
+  const sc=$("#scene");
+  sc.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const w=b.dataset.m;state.mood=w;state.moodCount[w]=(state.moodCount[w]||0)+1;render()});
+  const mr=$("#moodReset"); if(mr) mr.onclick=()=>{state.moodCount={};state.mood=null;render()};
+  sc.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{state.day=+b.dataset.d;render()});
+  sc.querySelectorAll("[data-mo]").forEach(b=>b.onclick=()=>{state.month=+b.dataset.mo;render()});
+  const st=$("#showTime"); if(st) st.onclick=()=>{state.timeShown=!state.timeShown;render()};
+  const wo=$("#wolfOpen"); if(wo) wo.onclick=()=>openWolf("lobo.html");
+  const wt=$("#wolfTeams"); if(wt) wt.onclick=()=>openWolf("lobo-equipos.html");
+  const tm_=$("#tMinus"), tp_=$("#tPlus");
+  const base=()=>corT!==null?corT:(autoNow()?.t??10);
+  if(tm_) tm_.onclick=()=>{corT=base()-1;saveT();render()};
+  if(tp_) tp_.onclick=()=>{corT=base()+1;saveT();render()};
+  const ta_=$("#tAuto"); if(ta_) ta_.onclick=()=>{corT=null;saveT();render()};
+  sc.querySelectorAll("[data-hc]").forEach(x=>x.onclick=()=>{state.hcourse=x.dataset.hc;hStart()});
+  const hn=$("#hNext"); if(hn) hn.onclick=helloNext;
+  const hp=$("#hPlay"); if(hp) hp.onclick=()=>{if(hTimer){hStop();render()}else{state.moodGo=true;hSchedule();render()}};
+  const ha=$("#hAgain"); if(ha) ha.onclick=hStart;
+  const hs=$("#hSwap"); if(hs) hs.onclick=()=>{state.hswap=!state.hswap;hStart()};
+  sc.querySelectorAll("[data-sp]").forEach(x=>x.onclick=()=>{state.hspeed=+x.dataset.sp;if(hTimer)hSchedule();render()});
+  const ch=$("#chat"); if(ch) ch.lastElementChild&&ch.lastElementChild.scrollIntoView({block:"nearest"});
+  const sd=$("#showDate"); if(sd) sd.onclick=()=>{state.dateShown=!state.dateShown;render()};
+  sc.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{const w=b.dataset.w;state.weather=state.weather.includes(w)?state.weather.filter(x=>x!==w):[...state.weather,w];render()});
+  sc.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{state.course=b.dataset.c;render()});
+  sc.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{state.shown[b.dataset.k]=!state.shown[b.dataset.k];render()});
+  const cc=CFG.courses.find(x=>x.id===state.course);
+  const dr=$("#draw"); if(dr) dr.onclick=()=>{const d=getDeck(cc);d.pos++;d.open=false;render()};
+  const rv=$("#reveal"); if(rv) rv.onclick=()=>{getDeck(cc).open=true;render()};
+  const rs=$("#rvSay"); if(rs) rs.onclick=()=>{const d=getDeck(cc),it=cc.items[d.order[d.pos]];speak(d.open?[it.q.includes("…")&&it.q.length<3?"":it.q,it.a.replace(/\[\[|\]\]/g,"")]:it.q)};
+  const sh=$("#shuffle"); if(sh) sh.onclick=()=>{delete state.deck[cc.id];render()};
+  sc.querySelectorAll("[data-pt]").forEach(x=>x.onclick=()=>{state.score[x.dataset.pt]++;render()});
+  const sr=$("#sReset"); if(sr) sr.onclick=()=>{state.score={A:0,B:0};render()};
+  actsBind(sc);
+  const aa=$("#allAns"); if(aa) aa.onclick=()=>{const c=CFG.courses.find(x=>x.id===state.course);c.items.forEach((_,i)=>state.shown[c.id+"-"+i]=true);render()};
+}
+
+let hTimer=null;
+const isMoodQ=t=>/how are you|how's it going/i.test(t);
+function moodIdx(L){for(let i=0;i<L.length-1;i++){if(L[i][0]==="T"&&isMoodQ(L[i][1]))return i+1}return -1}
+function hDelay(l){const base=l[0]==="T"?3200:5500;const words=l[1].split(/\s+/).length;return Math.round((base+words*180)*(state.hspeed||1))}
+function hStop(){if(hTimer){clearTimeout(hTimer);hTimer=null}}
+function hSchedule(){hStop();const L=DIALOGS[state.hcourse]||[];if(STEPS[state.step].id!=="hello"||state.hpos>=L.length-1)return;
+  if(state.hpos>=0&&state.hpos===moodIdx(L)&&!state.moodGo){return}
+  state.moodGo=false;
+  const wait=state.hpos<0?900:hDelay(L[state.hpos]);hTimer=setTimeout(()=>{hTimer=null;state.hpos++;render();hSchedule();render()},wait)}
+function hStart(){state.hpos=-1;state.mood=null;state.moodCount={};hSchedule();render()}
+function helloNext(){const L=DIALOGS[state.hcourse]||[];if(state.hpos<L.length-1){state.hpos++;const run=!!hTimer;hStop();render();if(run){hSchedule();render()}}}
+function openWolf(src){if(document.getElementById("wolfPop"))return;const d=document.createElement("div");d.id="wolfPop";d.className="wolfpop";d.innerHTML='<iframe src="'+src+'" title="Catch the Wolf!" allow="autoplay"></iframe>';document.body.appendChild(d);d.querySelector("iframe").focus()}
+function closeWolf(){const d=document.getElementById("wolfPop");if(d)d.remove()}
+window.addEventListener("message",e=>{if(e.data==="wolf-close")closeWolf()});
+function go(i){
+  state.pop=false;
+  if(i>=STEPS.length){ // reinicio
+    Object.assign(state,{step:0,mood:null,moodCount:{},weather:[],day:null,month:null,dateShown:false,timeShown:false,shown:{},deck:{},score:{A:0,B:0},hpos:-1,hswap:false,ax:{}});
+  } else state.step=Math.max(0,i);
+  hStop(); render(); $("main").scrollTop=0;
+  if(STEPS[state.step].id==="hello"&&state.hpos<0){hStart()}
+}
+$("#prev").onclick=()=>go(state.step-1);
+$("#next").onclick=()=>go(state.step+1);
+document.addEventListener("keydown",e=>{if(state.pop&&STEPS[state.step].id==="acts"){if(e.key==="Escape"){state.pop=false;render()}return}if(e.key===" "&&STEPS[state.step].id==="hello"&&!e.target.closest("button")){e.preventDefault();if(hTimer)hStop();else{state.moodGo=true;hSchedule()}render();return}if(e.key==="ArrowRight")go(state.step+1);if(e.key==="ArrowLeft"&&state.step>0)go(state.step-1)});
+
+// temporizador 5 min
+let left=300,tick=null;
+function drawT(){const m=Math.floor(left/60),s=left%60;$("#tm").textContent=m+":"+String(s).padStart(2,"0");$("#timer").classList.toggle("end",left<=30)}
+$("#tPlay").onclick=()=>{
+  if(tick){clearInterval(tick);tick=null;$("#tPlay").textContent="▶ Seguir";return}
+  if(left<=0)left=300;
+  tick=setInterval(()=>{left--;drawT();if(left<=0){clearInterval(tick);tick=null;$("#tPlay").textContent="▶ Empezar"}},1000);
+  $("#tPlay").textContent="⏸ Pausa";
+};
+$("#tReset").onclick=()=>{clearInterval(tick);tick=null;left=300;drawT();$("#tPlay").textContent="▶ Empezar"};
+drawT(); render(); if(STEPS[state.step].id==="hello") hStart();
+</script>
+
+
+</body></html>
