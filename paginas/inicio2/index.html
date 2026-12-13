@@ -5,31 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Morning Circle · Inicio</title>
 <!--
-  ÚNICA LÍNEA QUE HAY QUE CAMBIAR cuando hagas un Morning Circle nuevo:
-  pon aquí el nombre de su carpeta dentro de /paginas/
+  CUANDO HAGAS UN MORNING CIRCLE NUEVO, cambia solo estas dos líneas:
+  ULTIMO   = carpeta del nuevo (dentro de /paginas/)
+  ANTERIOR = la que antes estaba en ULTIMO
 -->
 <script>
-  const ULTIMO = "morning-cycle-13-12-2026";
-  const destino = "../" + ULTIMO + "/";
-  location.replace(destino);
+  const ULTIMO   = { carpeta: "morning-cycle-13-12-2026", nombre: "Morning Cycle 13-12-2026" };
+  const ANTERIOR = { carpeta: "morning-cycle-24-11-2026", nombre: "Morning Cycle 24-11-2026" };
 </script>
-<noscript><meta http-equiv="refresh" content="0; url=../morning-cycle-13-12-2026/"></noscript>
 <style>
-  :root { --bg:#eaf2f6; --ink:#15324a; --muted:#5b7488; --accent:#f26b3a; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#0e1c28; --ink:#e6f0f6; --muted:#9db3c4; --accent:#ff8a5c; } }
+  :root { --bg:#eaf2f6; --ink:#15324a; --muted:#5b7488; --accent:#f26b3a; --card:#ffffff; --line:#cddbe5; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0e1c28; --ink:#e6f0f6; --muted:#9db3c4; --accent:#ff8a5c; --card:#16293a; --line:#294257; } }
   html, body { height: 100%; margin: 0; }
   body { background: var(--bg); color: var(--ink); font: 18px "Nunito", "Segoe UI", system-ui, sans-serif;
          display: grid; place-items: center; text-align: center; padding: 16px; box-sizing: border-box; }
-  a { display: inline-block; margin-top: 12px; background: var(--accent); color: #fff; text-decoration: none;
-      font-weight: 800; border-radius: 14px; padding: 12px 22px; }
-  p { color: var(--muted); margin: 0; }
+  main { width: min(560px, 100%); }
+  h1 { font-size: 1.7rem; margin: 0 0 6px; }
+  p { color: var(--muted); margin: 0 0 22px; }
+  a { display: block; text-decoration: none; border-radius: 18px; padding: 18px 22px; margin: 0 0 14px;
+      font-weight: 800; font-size: 1.15rem; }
+  a small { display: block; font-weight: 700; font-size: .85rem; opacity: .85; margin-top: 4px; }
+  #ultimo { background: var(--accent); color: #fff; }
+  #anterior { background: var(--card); color: var(--ink); border: 2px solid var(--line); }
+  a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 </style>
 </head>
 <body>
   <main>
-    <p>Abriendo el último Morning Circle…</p>
-    <a id="ir" href="../morning-cycle-13-12-2026/">Abrir Morning Circle →</a>
+    <h1>Morning Circle</h1>
+    <p>Elige qué sesión abrir</p>
+    <a id="ultimo" href="../morning-cycle-13-12-2026/">▶ Morning Cycle 13-12-2026<small>Último</small></a>
+    <a id="anterior" href="../morning-cycle-24-11-2026/">↺ Morning Cycle 24-11-2026<small>Anterior</small></a>
   </main>
-  <script>document.getElementById("ir").href = destino;</script>
+  <script>
+    for (const [id, m, et] of [["ultimo", ULTIMO, "Último"], ["anterior", ANTERIOR, "Anterior"]]) {
+      const a = document.getElementById(id);
+      a.href = "../" + m.carpeta + "/";
+      a.innerHTML = (id === "ultimo" ? "▶ " : "↺ ") + m.nombre + "<small>" + et + "</small>";
+    }
+  </script>
 </body>
 </html>
